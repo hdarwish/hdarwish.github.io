@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-11-29",
+    "title": "Your dependency is a person, not a platform",
+    "category": null,
+    "tags": [
+      "open-source",
+      "dependency-management",
+      "self-hosting",
+      "pocketbase"
+    ],
+    "excerpt": "PocketBase moved off GitHub. The panic in the comments reveals that we confused the shelf with the book.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your dependency is a person, not a platform",
+    "social_teasers": {
+      "linkedin": "Your dependency is a person, not a platform\n\nYour dependency is a person, not a platform\n\nhttps://hafs.dev/blog/2026-11-29.html\n\n#open-source #dependency-management #self-hosting",
+      "x": "Your dependency is a person, not a platform\nhttps://hafs.dev/blog/2026-11-29.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-11-29.html"
+  },
+  {
     "date": "2026-11-28",
     "title": "Your 'Local-First' AI is a Trojan Horse",
     "category": null,

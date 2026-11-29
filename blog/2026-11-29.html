@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your dependency is a person, not a platform - Hafs Ibrahim</title>
+    <meta name="description" content="Your dependency is a person, not a platform">
+    <meta property="og:title" content="Your dependency is a person, not a platform">
+    <meta property="og:description" content="Your dependency is a person, not a platform">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-11-29.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your dependency is a person, not a platform">
+    <meta name="twitter:description" content="Your dependency is a person, not a platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-11-29">
+<header class="seminar__head"><p class="seminar__date">November 29, 2026</p><h1 class="seminar__title">Your dependency is a person, not a platform</h1><p class="seminar__deck">PocketBase moved off GitHub. The panic in the comments reveals that we confused the shelf with the book.</p></header>
+<div class="seminar__tags"><span>open-source</span><span>dependency-management</span><span>self-hosting</span><span>pocketbase</span></div>
+<div class="seminar__premise"><p>We treat code repositories as permanent, immutable artifacts. They are not. They are inboxes.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The code is open source. The hosting is a service.</p>
+<section class="seminar__section" id="sec-1-the-archive-that-wasn-t"><div class="seminar__section-index">01</div><h2>The Archive That Wasn&#x27;t</h2><p>On October 26, 2026, the PocketBase repository on GitHub was archived by its owner. It is now read-only. The issue title is stark: &quot;New home - https://ganigeorgiev.com/pocketbase&quot;. The body is brief: development happens only at the new link, and there will be no GitHub mirror maintained by the author. For anyone watching for security updates, the instruction is to &quot;resubscribe&quot; elsewhere. It is a polite, efficient, and completely disruptive move.</p>
+<p>The immediate reaction is understandable. Many developers treat <code>github.com</code> as the source of truth, the bedrock upon which their infrastructure rests. When the rock moves, the house shakes. But the shake is not because the code changed. The code is identical. The shake is because the *address* changed, and our tooling, our trust, and our mental models are all hardcoded to a specific URL pattern that no longer serves the master copy.</p></section>
+<section class="seminar__section" id="sec-2-the-illusion-of-the-permanent-ur"><div class="seminar__section-index">02</div><h2>The Illusion of the Permanent URL</h2><p>We have a dangerous habit in software engineering: we conflate the container with the contents. We say &quot;I use GitHub for version control,&quot; when GitHub is merely a service that hosts Git repositories. We say &quot;the code is on GitHub,&quot; when the code is in Git objects, which can live on a USB stick, a corporate server, or a personal domain like <code>ganigeorgiev.com</code>.</p>
+<p>The &quot;open source&quot; label is often treated as a legal guarantee of availability. It is not. Open source is a license. It grants you the right to copy, modify, and distribute. It does not grant you the right to expect a specific URL to remain live indefinitely. If you have not cloned the repository to your own infrastructure, you do not have the code. You have a pointer to someone else&#x27;s storage bucket. When that bucket moves, your pointer breaks.</p></section>
+<section class="seminar__section" id="sec-3-the-mechanism-of-dependency"><div class="seminar__section-index">03</div><h2>The Mechanism of Dependency</h2><p>Consider the mechanism of a standard <code>git clone</code>. It pulls objects from a remote. That remote is an HTTP endpoint. GitHub provides that endpoint. If the owner disables the repository or moves it, the endpoint returns a 404 or a redirect. The Git protocol does not care about the *brand* of the host; it cares about the *availability* of the objects.</p>
+<p>The metric here is not latency or throughput. It is <strong>continuity of access</strong>. For a project like PocketBase, which serves as a backend-as-a-service, continuity is critical. A break in access to the source code means a break in the ability to verify security patches. If you are running PocketBase in production, your security posture is now dependent on your ability to track a human&#x27;s personal website rather than a major tech company&#x27;s infrastructure.</p></section>
+<section class="seminar__section" id="sec-4-the-human-behind-the-repo"><div class="seminar__section-index">04</div><h2>The Human Behind the Repo</h2><p>This is the part we rarely want to admit: your dependencies are people. PocketBase is built by Georgi Ganichev (Ganigeorgiev). He is not a corporation. He does not have a legal obligation to host his code on GitHub. He has the right to choose where his work lives. When he moves, he is exercising that right. The community&#x27;s panic is not about the code; it is about the loss of convenience and the realization that their trust was misplaced in the platform, not the project.</p>
+<p>The trust was misplaced because we assumed the platform was the guarantor. It isn&#x27;t. The platform is a landlord. The project is the tenant. The landlord can change the rules, or the tenant can move out. In this case, the tenant moved out, and the landlord locked the old door.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The code is still open. The license is still permissive. The only thing that changed is where you have to go to get it. That is not a failure of open source. That is a failure of our dependency management. We built our supply chain on the assumption that the shelf would never move. We forgot that the shelf is made of glass, and the book is yours only if you take it off the shelf.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> It is like relying on a library for a book you need for your exam. The library is convenient, central, and well-stocked. But if the library burns down, or if they decide to stop lending that specific title, you are stuck. The book&#x27;s content is public domain, but your access to it was mediated by the library&#x27;s policies.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks because code is not physical. You can clone it. You can mirror it. You can keep a local copy. The risk is not that the code disappears; the risk is that you didn&#x27;t take the copy.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are integrating a third-party library or backend into a production system</dd><dt>Prefer</dt><dd>Clone the repository to a private, internal mirror or archive. Verify the checksum. Treat the upstream URL as a reference, not a dependency.</dd><dt>Avoid</dt><dd>Assuming that <code>github.com/owner/repo</code> is a permanent, immutable source of truth for your build pipeline.</dd></dl></div>
+<p class="seminar__finish">Stop trusting the URL. Start trusting the object. Clone it, verify it, and keep it. The code is yours. The address is not.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://github.com/pocketbase/pocketbase/issues/7872" target="_blank" rel="noopener">New home - https://ganigeorgiev.com/pocketbase · Issue #7872 · pocketbase/pocketbase · GitHub</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>
