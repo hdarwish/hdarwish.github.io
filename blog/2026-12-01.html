@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The math is safe; the migration is the hole - Hafs Ibrahim</title>
+    <meta name="description" content="The math is safe; the migration is the hole">
+    <meta property="og:title" content="The math is safe; the migration is the hole">
+    <meta property="og:description" content="The math is safe; the migration is the hole">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-01.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The math is safe; the migration is the hole">
+    <meta name="twitter:description" content="The math is safe; the migration is the hole">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-01">
+<header class="seminar__head"><p class="seminar__date">December 01, 2026</p><h1 class="seminar__title">The math is safe; the migration is the hole</h1><p class="seminar__deck">Anthropic&#x27;s new lattice attack isn&#x27;t a key to your vault. The real risk is that the post-quantum upgrade path is a supply chain attack vector because the math is too complex for most engineers to verify.</p></header>
+<div class="seminar__tags"><span>cryptography</span><span>post-quantum</span><span>supply-chain</span><span>security</span></div>
+<div class="seminar__premise"><p>Security is not a property of the algorithm on the whiteboard; it is a property of the code in the binary. When the underlying mathematics becomes too dense for the average implementer to audit, the surface area for subtle, exploitable errors expands faster than the theoretical security margin.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>Asymptotic threat (theoretical) vs. Implementation fragility (practical). The former changes the cost of a future attack; the latter breaks your system *today*.</p>
+<section class="seminar__section" id="sec-1-the-galactic-number"><div class="seminar__section-index">01</div><h2>The &#x27;Galactic&#x27; Number</h2><p>On November 30th, the Cryptography Incident Review Group (CIRG) released its assessment of Anthropic’s findings on lattice cryptography. The headline fact is a number so large it has a name: <strong>galactic</strong>. Anthropic proposed a quasi-polynomial-time quantum algorithm for certain module-lattice problems. For the current NIST standards (ML-KEM and ML-DSA), the cost of this attack is estimated to be far beyond 2^1000 quantum operations. That is not a threat that wakes you up at 3 AM. It is a threat that belongs in the realm of theoretical physics, not engineering.</p>
+<p>The significance of this result is strictly asymptotic. It demonstrates that if you scale up the parameters of these structured lattices in a specific way, the quantum security grows much more slowly than previously believed. It exploits the algebraic structure of the rings used in these standards. But for the fixed parameter sets you are deploying today, the attack is irrelevant. The math, in this specific instance, held.</p></section>
+<section class="seminar__section" id="sec-2-the-complexity-trap"><div class="seminar__section-index">02</div><h2>The Complexity Trap</h2><p>If the math holds, why are we worried? Because the *migration* to this math is where the security actually leaks. Lattice cryptography is dense. It involves module lattices, cyclotomic rings, and subtle number-theoretic constraints that are easy to get wrong in a constant-time implementation. The complexity of the mathematics is inversely proportional to the ability of a typical systems engineer to verify the implementation by eye.</p>
+<p>When the specification is this opaque, the code becomes a black box. You are trusting that the library author handled the side-channel mitigations, the constant-time arithmetic, and the exact parameter constraints correctly. If they didn&#x27;t, you don&#x27;t have a post-quantum system. You have a classical system with extra steps and a false sense of security. This is a supply chain attack vector: you don&#x27;t need to break the lattice; you just need to find the one bit of non-constant-time logic in the dependency tree.</p></section>
+<section class="seminar__section" id="sec-3-why-hybrid-is-the-only-honest-op"><div class="seminar__section-index">03</div><h2>Why &#x27;Hybrid&#x27; is the Only Honest Option</h2><p>CIRG’s recommendation is clear: continue the transition, but choose the highest security level your application can support. More importantly, they encourage <strong>hybrids</strong> that combine schemes based on different mathematical foundations. This is not just bureaucratic caution. It is an acknowledgment that no single implementation is trustworthy enough to carry the entire weight of your security model.</p>
+<p>A hybrid system means that an attacker must break *both* the classical and the post-quantum component. If the post-quantum implementation has a subtle bug, the classical component still holds. If the classical component is broken by a future quantum computer, the post-quantum component still holds. It is the only way to decouple your security from the correctness of a single, complex codebase.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>We treat cryptography like a fortress wall. We measure the thickness of the stone (the asymptotic complexity) and assume the wall is secure. We ignore the door. The door is the implementation. When the stone is made of a material so complex that the masons can’t see the cracks, the door is the only thing keeping you safe. And right now, we are building the door while the masons are still arguing about the geometry of the stone.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> Installing a new, ultra-secure lock on your front door. The lock is rated for a 10,000-year brute-force attack. But the lock is a complex digital mechanism with 500 interlocking parts. If the installer skips one step in the calibration, the lock is effectively open. The &#x27;galactic&#x27; security rating of the mechanism is meaningless if the installation process is fragile.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> Locks are mechanical; cryptographic implementations are software. Software bugs can be replicated infinitely and deployed globally in seconds, whereas a physical lock installation error is local and observable.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Adopting NIST PQC standards (ML-KEM/ML-DSA) for high-stakes systems</dd><dt>Prefer</dt><dd>Hybrid encryption schemes combining classical and post-quantum primitives; highest feasible security level</dd><dt>Avoid</dt><dd>Single-primitive PQC adoption; trusting vendor implementations without independent constant-time auditing</dd></dl></div>
+<p class="seminar__finish">The math is safe. The migration is the hole.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://cirg.org/statements/1" target="_blank" rel="noopener">Initial Assessment of Anthropic’s Findings on Lattice Cryptography</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-01",
+    "title": "The math is safe; the migration is the hole",
+    "category": null,
+    "tags": [
+      "cryptography",
+      "post-quantum",
+      "supply-chain",
+      "security"
+    ],
+    "excerpt": "Anthropic's new lattice attack isn't a key to your vault. The real risk is that the post-quantum upgrade path is a supply chain attack vector because the math is too complex for most engineers to verify.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The math is safe; the migration is the hole",
+    "social_teasers": {
+      "linkedin": "The math is safe; the migration is the hole\n\nThe math is safe; the migration is the hole\n\nhttps://hafs.dev/blog/2026-12-01.html\n\n#cryptography #post-quantum #supply-chain",
+      "x": "The math is safe; the migration is the hole\nhttps://hafs.dev/blog/2026-12-01.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-01.html"
+  },
+  {
     "date": "2026-11-30",
     "title": "Your Failover Plan Is a Fiction",
     "category": null,
