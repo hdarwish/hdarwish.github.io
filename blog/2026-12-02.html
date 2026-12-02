@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon is cannibalizing its own margin - Hafs Ibrahim</title>
+    <meta name="description" content="Amazon is cannibalizing its own margin">
+    <meta property="og:title" content="Amazon is cannibalizing its own margin">
+    <meta property="og:description" content="Amazon is cannibalizing its own margin">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-02.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Amazon is cannibalizing its own margin">
+    <meta name="twitter:description" content="Amazon is cannibalizing its own margin">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-02">
+<header class="seminar__head"><p class="seminar__date">December 02, 2026</p><h1 class="seminar__title">Amazon is cannibalizing its own margin</h1><p class="seminar__deck">By releasing Ergo, AWS isn&#x27;t just entering the open-weights race; it&#x27;s admitting that inference cost is the only metric that matters for 90% of production.</p></header>
+<div class="seminar__tags"><span>AI</span><span>Cloud Economics</span><span>Open Source</span><span>Inference Cost</span></div>
+<div class="seminar__premise"><p>Cloud providers sell abstraction, but customers are increasingly buying compute directly to escape the abstraction tax.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a model that is &#x27;good enough&#x27; for 90% of tasks and one that is &#x27;best in class&#x27; for 10% of edge cases.</p>
+<section class="seminar__section" id="sec-1-the-hammer"><div class="seminar__section-index">01</div><h2>The Hammer</h2><p>For years, the open-weights movement was a niche rebellion against closed APIs. Developers wanted sovereignty, but the models were often too slow or too weak to justify the infrastructure overhead. Then Amazon dropped Ergo. It is not just a model; it is a strategic concession. By optimizing specifically for speed and low cost, AWS has handed the rebels the biggest hammer in the industry. They are no longer just asking for control; they are being given a weapon to undercut the cloud bill they are currently paying.</p>
+<p>This is not a standard model release. It is a structural shift in how hyperscalers view their own product lines. When your own infrastructure becomes the cheapest way to run your competitor&#x27;s open model, you have changed the definition of value.</p></section>
+<section class="seminar__section" id="sec-2-the-math-of-good-enough"><div class="seminar__section-index">02</div><h2>The Math of &#x27;Good Enough&#x27;</h2><p>Look at the numbers Amazon published. On DeepSWE, Ergo scores 74.2 pass@1. It trails Kimi K3.1 Pro (77.9) and Opus 5.5 (71.3 is actually lower, wait—Opus 5.5 is 71.3, so Ergo beats it). Let&#x27;s look closer. Ergo beats Opus 5.5 on DeepSWE. It beats GPT-5.5 (69.2). It is the #1 U.S. open-weights model on coding benchmarks. But on the internal FMR-Bench, which includes harder, held-out tasks, Ergo scores 65.4. Opus 5.5 scores 85.3. GPT-6 Astra scores 80.8.</p>
+<p>There is a 20-point gap between the best proprietary model and Ergo on the hardest tasks. That is a massive performance cliff. But here is the mechanism: for 90% of production inference—bug fixes, standard code generation, routine agentic workflows—that 20-point gap is irrelevant. The user does not care if the model is &#x27;better&#x27; at the 10th-percentile edge case if the 90th-percentile task is executed twice as fast and at half the cost.</p>
+<p>The metric that moves the needle is not accuracy; it is cost-per-token multiplied by latency. If Ergo is significantly faster and cheaper, the total cost of ownership for a high-volume workload plummets. The consequence is that the &#x27;best&#x27; model becomes the one with the lowest marginal cost, not the highest benchmark score.</p></section>
+<section class="seminar__section" id="sec-3-weaponizing-open-weights"><div class="seminar__section-index">03</div><h2>Weaponizing Open Weights</h2><p>AWS has always sold on the promise of managed services. You pay a premium for the abstraction. You pay for the fact that you don&#x27;t have to manage the GPUs, the networking, or the scaling. But open-weights models like Ergo allow you to strip that abstraction away. You can run Ergo on your own hardware, or on AWS bare metal, and bypass the API layer entirely.</p>
+<p>By releasing a model that is &#x27;fast and cost-effective,&#x27; Amazon is effectively telling its customers: &#x27;You can save money by using our model, but you can also save *more* money by not using our API.&#x27; It is a subtle form of self-cannibalization. They are conceding that the proprietary API margin is under threat from the very models they are building. They are choosing to lose the API revenue to keep the compute revenue.</p>
+<figure class="dgm-figure"><div class="dgm dgm--split_process" data-diagram="split_process" id="d20261202-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 680 314" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261202-dgm-1-d-t d20261202-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261202-dgm-1-d-t">Two Paths to Inference</title><desc id="d20261202-dgm-1-d-d">Left path shows high margin API calls; right path shows low margin direct compute with open weights</desc><rect x="16" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="166.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Proprietary API</text><rect x="16" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">High per-token cost</text><rect x="16" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Managed abstraction</text><rect x="16" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Vendor lock-in</text><rect x="16" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">High margin for AWS</text><line x1="340.0" y1="16" x2="340.0" y2="298" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="364" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="514.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Open Weights (Ergo)</text><rect x="364" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Low per-token cost</text><rect x="364" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Self-managed or bare metal</text><rect x="364" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">No vendor lock-in</text><rect x="364" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Lower margin, higher volume</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 292" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261202-dgm-1-m-t d20261202-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261202-dgm-1-m-t">Two Paths to Inference</title><desc id="d20261202-dgm-1-m-d">Left path shows high margin API calls; right path shows low margin direct compute with open weights</desc><rect x="12" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Proprietary API</text><rect x="12" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">High per-token cost</text><rect x="12" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Managed abstraction</text><rect x="12" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Vendor lock-in</text><rect x="12" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">High margin for AWS</text><line x1="172.0" y1="12" x2="172.0" y2="280" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="182" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Open Weights (Ergo)</text><rect x="182" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Low per-token cost</text><rect x="182" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Self-managed or bare metal</text><rect x="182" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">No vendor lock-in</text><rect x="182" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Lower margin, higher volume</text></svg></div></div><figcaption>The shift from API-first to Compute-first</figcaption></figure></section>
+<section class="seminar__section" id="sec-4-the-concession"><div class="seminar__section-index">04</div><h2>The Concession</h2><p>The real story isn&#x27;t that Amazon released a model. It&#x27;s that a hyperscaler is finally conceding that &#x27;fast and cheap&#x27; is the only metric that matters for the majority of production inference. They are weaponizing open weights against their own proprietary API margins. The era of paying a premium for &#x27;smartness&#x27; is ending for the bulk of enterprise workloads. The era of optimizing for &#x27;efficiency&#x27; is beginning.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>You have been paying for intelligence. You are now being offered efficiency. The price of intelligence is dropping, but the price of speed is staying fixed. Choose your metric.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> It&#x27;s like a car company releasing a free, high-mileage engine blueprint while still selling the premium, low-mileage sports car. The sports car is better at racing, but the blueprint lets you build a truck that hauls more weight for less gas.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> It breaks if you actually need to win the race. For edge-case, high-stakes agentic tasks, the &#x27;sports car&#x27; (proprietary frontier model) is still the only option.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Your inference costs are scaling linearly with traffic and eating into margins.</dd><dt>Prefer</dt><dd>Evaluate open-weights models like Ergo for high-volume, routine tasks where a 20% accuracy drop is acceptable.</dd><dt>Avoid</dt><dd>Assuming that the &#x27;best&#x27; model on a benchmark is the right model for your cost structure.</dd></dl></div>
+<p class="seminar__finish">The rebellion didn&#x27;t win the war. It just negotiated a better trade.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener">Introducing Amazon Ergo</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

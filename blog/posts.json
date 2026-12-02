@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "Amazon is cannibalizing its own margin",
+    "category": null,
+    "tags": [
+      "AI",
+      "Cloud Economics",
+      "Open Source",
+      "Inference Cost"
+    ],
+    "excerpt": "By releasing Ergo, AWS isn't just entering the open-weights race; it's admitting that inference cost is the only metric that matters for 90% of production.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Amazon is cannibalizing its own margin",
+    "social_teasers": {
+      "linkedin": "Amazon is cannibalizing its own margin\n\nAmazon is cannibalizing its own margin\n\nhttps://hafs.dev/blog/2026-12-02.html\n\n#AI #CloudEconomics #OpenSource",
+      "x": "Amazon is cannibalizing its own margin\nhttps://hafs.dev/blog/2026-12-02.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-02.html"
+  },
+  {
     "date": "2026-12-01",
     "title": "The math is safe; the migration is the hole",
     "category": null,
