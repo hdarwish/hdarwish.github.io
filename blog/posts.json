@@ -1,6 +1,34 @@
 [
   {
     "date": "2026-12-02",
+    "slug": "2026-12-02-the-keyboard-was-the-tool-not-the-job",
+    "category": "deep_read",
+    "title": "The Keyboard Was the Tool, Not the Job",
+    "tags": [
+      "AI",
+      "Software Engineering",
+      "Career",
+      "DHH"
+    ],
+    "excerpt": "DHH says he has retired from being a professional programmer. The sentence is a trap. If you accept the premise, you have already lost the argument.",
+    "hn_refs": [],
+    "further_reading": [
+      {
+        "title": "DHH: “I have retired from being a professional programmer” (Rails World 2026, via acknowledge.ai)",
+        "url": "https://www.instagram.com/reel/DfOLy6Nh43M",
+        "kind": "article"
+      }
+    ],
+    "source_attribution": null,
+    "share_description": "DHH says he has retired from being a professional programmer. The sentence is a trap. If you accept the premise, you have already lost the argument.",
+    "social_teasers": {
+      "linkedin": "The Keyboard Was the Tool, Not the Job\n\nDHH says he has retired from being a professional programmer. The sentence is a trap. If you accept the premise, you have already lost the argument.\n\nhttps://hafs.dev/blog/2026-12-02-the-keyboard-was-the-tool-not-the-job.html\n\n#AI #SoftwareEngineering #Career",
+      "x": "The Keyboard Was the Tool, Not the Job\nhttps://hafs.dev/blog/2026-12-02-the-keyboard-was-the-tool-not-the-job.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-02-the-keyboard-was-the-tool-not-the-job.html"
+  },
+  {
+    "date": "2026-12-02",
     "title": "Amazon is cannibalizing its own margin",
     "category": null,
     "tags": [
