@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Your 2024 secrets are already in someone's pocket",
+    "category": null,
+    "tags": [
+      "cryptography",
+      "post-quantum",
+      "security",
+      "networking"
+    ],
+    "excerpt": "Waiting for 2027 to migrate to post-quantum cryptography isn't caution; it's a guaranteed loss. The 'Harvest Now, Decrypt Later' threat is an active arbitrage play, not a future risk.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your 2024 secrets are already in someone's pocket",
+    "social_teasers": {
+      "linkedin": "Your 2024 secrets are already in someone's pocket\n\nYour 2024 secrets are already in someone's pocket\n\nhttps://hafs.dev/blog/2026-12-04.html\n\n#cryptography #post-quantum #security",
+      "x": "Your 2024 secrets are already in someone's pocket\nhttps://hafs.dev/blog/2026-12-04.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-04.html"
+  },
+  {
     "date": "2026-12-03",
     "title": "Your patch is the bug",
     "category": null,
