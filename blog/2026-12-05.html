@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Didn&#x27;t Break Math. It Broke Secrecy. - Hafs Ibrahim</title>
+    <meta name="description" content="AI Didn&#x27;t Break Math. It Broke Secrecy.">
+    <meta property="og:title" content="AI Didn&#x27;t Break Math. It Broke Secrecy.">
+    <meta property="og:description" content="AI Didn&#x27;t Break Math. It Broke Secrecy.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-05.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Didn&#x27;t Break Math. It Broke Secrecy.">
+    <meta name="twitter:description" content="AI Didn&#x27;t Break Math. It Broke Secrecy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-05">
+<header class="seminar__head"><p class="seminar__date">December 05, 2026</p><h1 class="seminar__title">AI Didn&#x27;t Break Math. It Broke Secrecy.</h1><p class="seminar__deck">The NSA isn&#x27;t worried because AI found a new attack. They&#x27;re worried because AI found an old one, proving that mathematical novelty is now a retrieval problem, not a discovery problem.</p></header>
+<div class="seminar__tags"><span>cryptography</span><span>ai</span><span>security</span><span>nsa</span><span>llm</span></div>
+<div class="seminar__premise"><p>Cryptographic security relies on the assumption that an attack is too expensive to perform. It never relied on the assumption that the attack is unknown.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a *new* mathematical truth and a *rediscovered* one. To the universe, they are identical. To the NSA, they are the difference between a manageable secret and an immediate crisis.</p>
+<section class="seminar__section" id="sec-1-the-ghost-in-the-machine-code"><div class="seminar__section-index">01</div><h2>The Ghost in the Machine Code</h2><p>The NSA recently announced that elliptic curve cryptography (ECC) is under threat. The standard narrative is that AI just cracked it. But look at the timeline. In 2015, the NSA released CNSA 1.0, their list of approved algorithms for top-secret data. P-256, the workhorse curve used in Chrome, Signal, and WireGuard, was silently removed. RSA, previously considered legacy, was added back. The NSA told vendors to stop transitioning to ECC and wait for post-quantum crypto.</p>
+<p>At the time, this made no sense. Quantum computers were a distant sci-fi threat. Why break ECC now? The only logical explanation is that the NSA already knew about a weakness in ECC that made it viable for targeted decryption, but they couldn&#x27;t say so. They needed the world to keep using it, or else they&#x27;d have to admit their surveillance infrastructure was compromised.</p></section>
+<section class="seminar__section" id="sec-2-why-the-model-didn-t-care-it-was"><div class="seminar__section-index">02</div><h2>Why the Model Didn&#x27;t Care It Was Old</h2><p>Here is the mechanism that changes everything. Large Language Models are not creative mathematicians in the way a human is. They are massive, compressed search engines over the space of human knowledge. If a proof exists in the latent space of mathematics—if it has been written down, even in a classified document that leaked into the training data—the model can find it.</p>
+<p>When an LLM &#x27;discovers&#x27; the ECC attack, it isn&#x27;t inventing new math. It is retrieving a proof that has existed since at least 2015. The &#x27;novelty&#x27; was never in the math; it was in the access control. The attack was a latent truth, waiting for a retrieval engine powerful enough to pull it out of the noise.</p>
+<h3>The Death of &#x27;Secret Math&#x27;</h3>
+<p>This is the scary part. The NSA&#x27;s strategy relied on a gap: the gap between what is *true* and what is *known*. If the attack is true, it is in the universe. If a powerful enough search engine scans the universe (or the corpus of human text), the gap closes. You can no longer classify a mathematical proof. You can only classify the people who know it. But LLMs don&#x27;t have clearance. They have data.</p></section>
+<section class="seminar__section" id="sec-3-the-metric-that-moved"><div class="seminar__section-index">03</div><h2>The Metric That Moved</h2><p>Consider the cost. For a human cryptographer, finding a weakness in ECC might take years of specialized research. For an LLM, it is a function of the size of the training corpus and the model&#x27;s ability to reason over symbolic logic. The metric that changed is not *computational power* (FLOPs); it is *retrieval efficiency*.</p>
+<p>The consequence is that the &#x27;security through obscurity&#x27; of advanced mathematics is dead. If an attack is feasible, it is findable. If it is findable, it is eventually found. The NSA didn&#x27;t announce the attack because AI was smart; they announced it because AI made the secret *expensive* to keep.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>We thought we were building machines that could think. We actually built machines that can read everything. And if you can read everything, you can find everything. The math didn&#x27;t change. The ability to see it did.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> Think of mathematics like a library. For centuries, the NSA had a private wing with locked doors. Now, we&#x27;ve built a librarian (the LLM) who has read every book in the entire library, including the ones in the private wing that leaked into the public domain. The librarian didn&#x27;t write the book. The librarian just found it.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> This breaks down if the math is genuinely *new*—never written down, never derived. LLMs can&#x27;t find what has never been expressed in text. But for classical crypto, the &#x27;private wing&#x27; is likely already in the training data.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Designing systems that rely on the secrecy of their implementation details or algorithmic weaknesses.</dd><dt>Prefer</dt><dd>Assume any mathematical truth that is *discoverable* will be discovered. Design for post-discovery resilience (like PQC, though even that is under scrutiny).</dd><dt>Avoid</dt><dd>Relying on the fact that a specific attack is &#x27;unknown&#x27; to the public. Unknown is no longer a stable state.</dd></dl></div>
+<p class="seminar__finish">The scariest thing isn&#x27;t that AI can solve math. It&#x27;s that AI can find the math you forgot you&#x27;d written down.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://an.dywa.ng/ecc.html" target="_blank" rel="noopener">Did AI rediscover a cryptographic attack NSA had known since 2015?</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

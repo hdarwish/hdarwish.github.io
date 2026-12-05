@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-05",
+    "title": "AI Didn't Break Math. It Broke Secrecy.",
+    "category": null,
+    "tags": [
+      "cryptography",
+      "ai",
+      "security",
+      "nsa",
+      "llm"
+    ],
+    "excerpt": "The NSA isn't worried because AI found a new attack. They're worried because AI found an old one, proving that mathematical novelty is now a retrieval problem, not a discovery problem.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "AI Didn't Break Math. It Broke Secrecy.",
+    "social_teasers": {
+      "linkedin": "AI Didn't Break Math. It Broke Secrecy.\n\nAI Didn't Break Math. It Broke Secrecy.\n\nhttps://hafs.dev/blog/2026-12-05.html\n\n#cryptography #ai #security",
+      "x": "AI Didn't Break Math. It Broke Secrecy.\nhttps://hafs.dev/blog/2026-12-05.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-05.html"
+  },
+  {
     "date": "2026-12-04",
     "title": "Your 2024 secrets are already in someone's pocket",
     "category": null,
