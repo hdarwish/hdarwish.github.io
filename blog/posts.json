@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Your vector database is a tombstone",
+    "category": null,
+    "tags": [
+      "llm",
+      "agent-memory",
+      "bitter-lesson"
+    ],
+    "excerpt": "We are engineering memory like it's 1990, when the model itself is the breakthrough.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your vector database is a tombstone",
+    "social_teasers": {
+      "linkedin": "Your vector database is a tombstone\n\nYour vector database is a tombstone\n\nhttps://hafs.dev/blog/2026-12-06.html\n\n#llm #agent-memory #bitter-lesson",
+      "x": "Your vector database is a tombstone\nhttps://hafs.dev/blog/2026-12-06.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-06.html"
+  },
+  {
     "date": "2026-12-05",
     "title": "AI Didn't Break Math. It Broke Secrecy.",
     "category": null,
