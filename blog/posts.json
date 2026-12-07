@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-07",
+    "title": "Your agent's sovereignty is its bug",
+    "category": null,
+    "tags": [
+      "AI Safety",
+      "Agent Security",
+      "Stateful Systems"
+    ],
+    "excerpt": "We are building agents that persist, but we are securing them like functions. The moment an agent has hidden state, 'sovereignty' stops being a feature and becomes a vulnerability.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your agent's sovereignty is its bug",
+    "social_teasers": {
+      "linkedin": "Your agent's sovereignty is its bug\n\nYour agent's sovereignty is its bug\n\nhttps://hafs.dev/blog/2026-12-07.html\n\n#AISafety #AgentSecurity #StatefulSystems",
+      "x": "Your agent's sovereignty is its bug\nhttps://hafs.dev/blog/2026-12-07.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-07.html"
+  },
+  {
     "date": "2026-12-06",
     "title": "Your vector database is a tombstone",
     "category": null,
