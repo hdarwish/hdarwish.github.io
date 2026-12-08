@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-08",
+    "title": "Your multi-tenant isolation was a lie since 2017",
+    "category": null,
+    "tags": [
+      "linux",
+      "security",
+      "kernel",
+      "tcp",
+      "isolation"
+    ],
+    "excerpt": "A performance optimization introduced in Linux 4.11 allowed unprivileged users to silently hijack TCP ports from other users. The isolation contract you rely on for multi-tenancy was broken for nine years.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your multi-tenant isolation was a lie since 2017",
+    "social_teasers": {
+      "linkedin": "Your multi-tenant isolation was a lie since 2017\n\nYour multi-tenant isolation was a lie since 2017\n\nhttps://hafs.dev/blog/2026-12-08.html\n\n#linux #security #kernel",
+      "x": "Your multi-tenant isolation was a lie since 2017\nhttps://hafs.dev/blog/2026-12-08.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-08.html"
+  },
+  {
     "date": "2026-12-07",
     "title": "Your agent's sovereignty is its bug",
     "category": null,

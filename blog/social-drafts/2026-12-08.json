@@ -1,0 +1,18 @@
+{
+  "share_description": "Your multi-tenant isolation was a lie since 2017",
+  "social_teasers": {
+    "linkedin": "Your multi-tenant isolation was a lie since 2017\n\nYour multi-tenant isolation was a lie since 2017\n\nhttps://hafs.dev/blog/2026-12-08.html\n\n#linux #security #kernel",
+    "x": "Your multi-tenant isolation was a lie since 2017\nhttps://hafs.dev/blog/2026-12-08.html"
+  },
+  "url": "https://hafs.dev/blog/2026-12-08.html",
+  "title": "Your multi-tenant isolation was a lie since 2017",
+  "tags": [
+    "linux",
+    "security",
+    "kernel",
+    "tcp",
+    "isolation"
+  ],
+  "hn_refs": [],
+  "source_attribution": null
+}
