@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The NSA’s Silent Victory - Hafs Ibrahim</title>
+    <meta name="description" content="The NSA’s Silent Victory">
+    <meta property="og:title" content="The NSA’s Silent Victory">
+    <meta property="og:description" content="The NSA’s Silent Victory">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-09.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The NSA’s Silent Victory">
+    <meta name="twitter:description" content="The NSA’s Silent Victory">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-09">
+<header class="seminar__head"><p class="seminar__date">December 09, 2026</p><h1 class="seminar__title">The NSA’s Silent Victory</h1><p class="seminar__deck">We are debating whether LLMs break encryption. We should be debating whether they break the ability to verify it.</p></header>
+<div class="seminar__tags"><span>cryptography</span><span>ai-safety</span><span>epistemology</span><span>research-integrity</span></div>
+<div class="seminar__premise"><p>Cryptography is not defined by the code, but by the public, adversarial audit of that code. If the auditing process becomes a black box, the security claim becomes unfalsifiable.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The distinction is not between &#x27;safe&#x27; and &#x27;unsafe&#x27; AI, but between reproducible science and proprietary oracles.</p>
+<section class="seminar__section" id="sec-1-the-panic-in-the-math"><div class="seminar__section-index">01</div><h2>The Panic in the Math</h2><p>On December 2, the NSA issued an urgent call for a migration to post-quantum cryptography, citing previously undisclosed discoveries by frontier AI companies. Within days, the conversation shifted from &quot;migrate your keys&quot; to &quot;who is allowed to look at the keys?&quot; The result is a landscape where the most powerful tools for mathematical discovery are being gated by national security concerns, creating a chilling effect on the very research meant to keep us safe.</p>
+<p>The proposed restrictions are not subtle. They prohibit using LLMs to &quot;develop novel or improved methods to break widely used cryptography&quot; or to solve the underlying mathematical problems. This is not a ban on hacking; it is a ban on cryptanalysis. And in a field where the only way to prove a system is secure is to try your hardest to break it, banning the breaking tool is an act of intellectual vandalism.</p></section>
+<section class="seminar__section" id="sec-2-the-oracle-problem"><div class="seminar__section-index">02</div><h2>The Oracle Problem</h2><p>The argument for these restrictions is usually framed around safety: we don&#x27;t want AI to find a backdoor in RSA before we&#x27;re ready. But the deeper danger is epistemological. Cryptography is a public science. A proof of security is only as strong as the community&#x27;s ability to reproduce the attack that failed to break it. If a researcher uses a frontier model to discover a weakness, and the model&#x27;s reasoning is a black box that cannot be audited, reproduced, or inspected, the discovery is no longer a scientific fact. It is a rumor.</p>
+<p>This transforms cryptanalysis from a discipline into a service. You are no longer a researcher proving a theorem; you are a customer submitting a query to an oracle. The oracle says &quot;this cipher is weak.&quot; You believe it because the oracle is expensive and powerful. But you cannot show your work. You cannot publish the proof. The next researcher cannot verify the result. The chain of trust, which is the entire foundation of cryptography, is severed.</p></section>
+<section class="seminar__section" id="sec-3-the-half-century-goal"><div class="seminar__section-index">03</div><h2>The Half-Century Goal</h2><p>Paul Grubbs, a cryptography professor, notes that these restrictions allow the NSA to accomplish in one fell swoot what it has sought for fifty years: the strangulation of independent academic research. The NSA does not need to publish a secret order to ban research; it only needs to convince the AI labs that the research is &quot;too dangerous&quot; to be accessible. The labs, eager to avoid liability, comply. The result is a closed system where only those with security clearances can perform cryptanalysis.</p>
+<p>This is the true &quot;Crypto War.&quot; It is not a war of code against code. It is a war of opacity against transparency. By making the tools of discovery proprietary and restricted, the state ensures that the public can only trust the security of their systems because they are told to. They cannot check the math themselves. They cannot hire a rival lab to audit the work. The metric of security shifts from &quot;proven by peers&quot; to &quot;attested by the state.&quot;</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The danger is not that an AI will break encryption. The danger is that we will no longer be able to tell if it has. When the tool of verification is the same as the tool of discovery, and both are black boxes, we have not secured the system. We have just made the failure invisible.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> It is like a bridge engineer who uses a proprietary simulation software to prove a bridge is safe, but refuses to share the code or the inputs. The bridge might be safe, but you cannot know for sure. You are being asked to trust the software, not the physics.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> Bridges are physical; you can see if they fall. Cryptography is mathematical; if it fails, the failure is often silent and total, making the lack of verifiability even more catastrophic.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>When evaluating a cryptographic finding that relies on LLM-assisted cryptanalysis.</dd><dt>Prefer</dt><dd>Demand the full, human-readable derivation of the proof. If the reasoning is contained in a proprietary model&#x27;s internal state, treat the result as unverified.</dd><dt>Avoid</dt><dd>Accepting a &quot;black box&quot; result simply because it came from a frontier model. Trust in the tool is not a substitute for trust in the math.</dd></dl></div>
+<p class="seminar__finish">Security is not a state you are told about. It is a proof you can read. Do not let the proof become a secret.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank" rel="noopener">Un cri de cœur chiffré: why restricting LLM usage for cryptography research is bad</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "The NSA’s Silent Victory",
+    "category": null,
+    "tags": [
+      "cryptography",
+      "ai-safety",
+      "epistemology",
+      "research-integrity"
+    ],
+    "excerpt": "We are debating whether LLMs break encryption. We should be debating whether they break the ability to verify it.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The NSA’s Silent Victory",
+    "social_teasers": {
+      "linkedin": "The NSA’s Silent Victory\n\nThe NSA’s Silent Victory\n\nhttps://hafs.dev/blog/2026-12-09.html\n\n#cryptography #ai-safety #epistemology",
+      "x": "The NSA’s Silent Victory\nhttps://hafs.dev/blog/2026-12-09.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-09.html"
+  },
+  {
     "date": "2026-12-08",
     "title": "Your multi-tenant isolation was a lie since 2017",
     "category": null,
