@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The lock is safe. The hand picking it is not. - Hafs Ibrahim</title>
+    <meta name="description" content="The lock is safe. The hand picking it is not.">
+    <meta property="og:title" content="The lock is safe. The hand picking it is not.">
+    <meta property="og:description" content="The lock is safe. The hand picking it is not.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-10.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The lock is safe. The hand picking it is not.">
+    <meta name="twitter:description" content="The lock is safe. The hand picking it is not.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-10">
+<header class="seminar__head"><p class="seminar__date">December 10, 2026</p><h1 class="seminar__title">The lock is safe. The hand picking it is not.</h1><p class="seminar__deck">We spent decades assuming that if the math was right, the lock was safe. The new quantum locks are being designed with a specific user in mind: the intelligence community.</p></header>
+<div class="seminar__tags"><span>cryptography</span><span>geopolitics</span><span>post-quantum</span><span>security-policy</span></div>
+<div class="seminar__premise"><p>Cryptographic security has traditionally been a mathematical property. If the group theory holds, the key is safe. This premise is now obsolete because the bottleneck has shifted from computation to governance.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The distinction between a *technical vulnerability* (broken math) and a *procedural vulnerability* (captured standardization). The math is fine; the process is the backdoor.</p>
+<section class="seminar__section" id="sec-1-the-hint-economy"><div class="seminar__section-index">01</div><h2>The Hint Economy</h2><p>On December 2, 2026, the NSA advised an immediate transition to post-quantum cryptography. They did not say which algorithms were broken. They said which ones were *still safe*. This is not transparency. It is a hint economy. For decades, the intelligence community has operated on the principle that revealing a weakness is worse than the weakness itself, because it teaches the adversary how to exploit it. But when the same agency that discovered the weakness also controls the standardization process, the &quot;hint&quot; becomes a leash.</p>
+<p>The signs were there in 2015. Researchers noted that NSA might have a faster way to work out secret keys behind 256-bit elliptic-curve encryption. Alfred Menezes, a veteran cryptographer, now speculates that the signs fit an attack making those curves trillions of times easier to break than designed. The market didn&#x27;t listen. Why? Because the NSA&#x27;s approved list only includes elliptic curves that are 384 bits or more. Cryptographers read this silence as a confession: 256-bit is dead. Google announced Chrome will stop trusting those certificates by March 2027. The lock is changing. But who is holding the key to the new standard?</p></section>
+<section class="seminar__section" id="sec-2-locking-down-the-research"><div class="seminar__section-index">02</div><h2>Locking Down the Research</h2><p>NSA’s response to the AI-driven breakthroughs has been to lock the research down. At its request, Google, OpenAI, and Anthropic have paused AI-driven cryptography work. Anthropic has barred its customers, even vetted security professionals, from using its models to develop new codebreaking methods. The logic is defensive: if the math is fragile, don&#x27;t let the world know how fragile it is. But this creates a perverse incentive structure. By restricting access to frontier US models for cryptographic research, the agency is effectively pushing the world&#x27;s best cryptographers onto alternative tools.</p>
+<h3>The Self-Inflicted Wound</h3>
+<p>The most likely alternative is open-weight models, many of which are Chinese. These models trail the US frontier by months, not years, but they are freely available. No US agency can stop a researcher in Berlin, Tokyo, or London from downloading an open-weight model and running it on their own hardware. By restricting the US frontier, the NSA is inadvertently subsidizing the development of foreign cryptographic capabilities. AI companies use user interactions to train their next models. Pushing global cryptographers onto Chinese platforms hands those firms a steady supply of high-value expertise. For a policy meant to protect national security, this is a self-inflicted wound.</p></section>
+<section class="seminar__section" id="sec-3-the-crumple-zone"><div class="seminar__section-index">03</div><h2>The Crumple Zone</h2><p>Choosing encryption is a bet on the future. AI has exposed cracks in the encryption that protects the internet, and this won&#x27;t be the last time. Upgrading will cost a fortune, and as AI speeds up codebreaking, the frequency of these emergencies will increase. The engineering consequence is clear: we need a larger &quot;crumple zone.&quot; We should not just pick the algorithm that is safe *today*, but the one that gives us the most time to react when the next weakness is found. NSA’s current picks are fast, but they are not the safest bet. They are the *preferred* bet. There is a difference.</p>
+<figure class="dgm-figure"><div class="dgm dgm--pipeline" data-diagram="pipeline" id="d20261210-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 842 128" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261210-dgm-1-d-t d20261210-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261210-dgm-1-d-t">The Displacement Effect</title><desc id="d20261210-dgm-1-d-d">NSA restrictions on US AI labs cause global cryptographers to shift to open-weight models, which are often foreign, thereby transferring expertise to non-US entities.</desc><rect x="16" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="100.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">NSA Restriction</text><text x="100.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">US labs pause crypto research</text><line x1="184" y1="64.0" x2="222" y2="64.0" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M230 64.0 l-9 -5 v10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="230" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="314.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Displacement</text><text x="314.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Global researchers seek alternatives</text><line x1="398" y1="64.0" x2="436" y2="64.0" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M444 64.0 l-9 -5 v10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="444" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="528.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Open-Weight Shift</text><text x="528.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Adoption of non-US models</text><line x1="612" y1="64.0" x2="650" y2="64.0" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M658 64.0 l-9 -5 v10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="658" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="742.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Competitor Gain</text><text x="742.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Foreign firms receive training data</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 384" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261210-dgm-1-m-t d20261210-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261210-dgm-1-m-t">The Displacement Effect</title><desc id="d20261210-dgm-1-m-d">NSA restrictions on US AI labs cause global cryptographers to shift to open-weight models, which are often foreign, thereby transferring expertise to non-US entities.</desc><rect x="12" y="12" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="39.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">NSA Restriction</text><text x="28" y="58.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">US labs pause crypto research</text><line x1="172.0" y1="72" x2="172.0" y2="104" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M172.0 112 l-5 -9 h10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="12" y="112" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="139.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Displacement</text><text x="28" y="158.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Global researchers seek alternatives</text><line x1="172.0" y1="172" x2="172.0" y2="204" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M172.0 212 l-5 -9 h10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="12" y="212" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="239.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Open-Weight Shift</text><text x="28" y="258.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Adoption of non-US models</text><line x1="172.0" y1="272" x2="172.0" y2="304" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M172.0 312 l-5 -9 h10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="12" y="312" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="339.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Competitor Gain</text><text x="28" y="358.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Foreign firms receive training data</text></svg></div></div><figcaption>The feedback loop of restricted research</figcaption></figure></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The real threat to post-quantum migration isn&#x27;t the math or the performance cost—it&#x27;s the geopolitical capture of the standardization process, where &#x27;security&#x27; becomes a backdoor for state surveillance. We have built a machine that requires the world&#x27;s most secretive agency to pick its locks, while simultaneously hiding the blueprint from the very people who need to build them.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> It is like asking the manufacturer of a car&#x27;s airbags to also design the crash test standards, while hiding the crash test data from the public. The airbag works, but you don&#x27;t know how hard it was tested, or if the manufacturer has a way to disable it during a specific type of accident.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> Car manufacturers don&#x27;t have the legal authority to mandate which airbags you must buy, whereas the NSA&#x27;s influence on standards is structural and pervasive.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Selecting post-quantum algorithms for critical infrastructure</dd><dt>Prefer</dt><dd>Algorithms trusted by independent cryptographers, not just those on the NSA&#x27;s approved list</dd><dt>Avoid</dt><dd>Blindly following government hints that prioritize operational secrecy over long-term mathematical robustness</dd></dl></div>
+<p class="seminar__finish">The lock is safe. The hand picking it is not. Build the crumple zone now, but don&#x27;t let the hand that broke the old lock decide the shape of the new one.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://soghoian.net/blog/internet-needs-new-locks" target="_blank" rel="noopener">The Internet Needs New Locks. Don&#x27;t Let NSA Pick Them.</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

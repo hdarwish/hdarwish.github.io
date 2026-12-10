@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "The lock is safe. The hand picking it is not.",
+    "category": null,
+    "tags": [
+      "cryptography",
+      "geopolitics",
+      "post-quantum",
+      "security-policy"
+    ],
+    "excerpt": "We spent decades assuming that if the math was right, the lock was safe. The new quantum locks are being designed with a specific user in mind: the intelligence community.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The lock is safe. The hand picking it is not.",
+    "social_teasers": {
+      "linkedin": "The lock is safe. The hand picking it is not.\n\nThe lock is safe. The hand picking it is not.\n\nhttps://hafs.dev/blog/2026-12-10.html\n\n#cryptography #geopolitics #post-quantum",
+      "x": "The lock is safe. The hand picking it is not.\nhttps://hafs.dev/blog/2026-12-10.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-10.html"
+  },
+  {
     "date": "2026-12-09",
     "title": "The NSA’s Silent Victory",
     "category": null,
