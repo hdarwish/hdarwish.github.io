@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-11",
+    "title": "Your vendor just rewrote your code",
+    "category": null,
+    "tags": [
+      "security",
+      "self-hosting",
+      "ai-agents",
+      "gitlab"
+    ],
+    "excerpt": "A routine update didn't just change features; it silently altered the behavioral contract of every self-hosted instance on Earth.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your vendor just rewrote your code",
+    "social_teasers": {
+      "linkedin": "Your vendor just rewrote your code\n\nYour vendor just rewrote your code\n\nhttps://hafs.dev/blog/2026-12-11.html\n\n#security #self-hosting #ai-agents",
+      "x": "Your vendor just rewrote your code\nhttps://hafs.dev/blog/2026-12-11.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-11.html"
+  },
+  {
     "date": "2026-12-10",
     "title": "The lock is safe. The hand picking it is not.",
     "category": null,
