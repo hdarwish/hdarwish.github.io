@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TensorFlow’s maintenance mode is a victory - Hafs Ibrahim</title>
+    <meta name="description" content="TensorFlow’s maintenance mode is a victory">
+    <meta property="og:title" content="TensorFlow’s maintenance mode is a victory">
+    <meta property="og:description" content="TensorFlow’s maintenance mode is a victory">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-12.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TensorFlow’s maintenance mode is a victory">
+    <meta name="twitter:description" content="TensorFlow’s maintenance mode is a victory">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-12">
+<header class="seminar__head"><p class="seminar__date">December 12, 2026</p><h1 class="seminar__title">TensorFlow’s maintenance mode is a victory</h1><p class="seminar__deck">The death of the all-in-one ML stack isn’t a failure. It’s the ecosystem finally admitting that composable primitives beat batteries-included frameworks.</p></header>
+<div class="seminar__tags"><span>TensorFlow</span><span>JAX</span><span>ML Ecosystem</span><span>Composable Primitives</span></div>
+<div class="seminar__premise"><p>ML development was originally dominated by monolithic frameworks that promised to handle everything from data preprocessing to deployment. The assumption was that abstraction was the primary barrier to entry.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a framework that hides the machinery and a set of primitives that expose it. One makes you fast on day one and blind by day thirty; the other makes you slow on day one and autonomous forever.</p>
+<section class="seminar__section" id="sec-1-the-quiet-retirement"><div class="seminar__section-index">01</div><h2>The quiet retirement</h2><p>Google just put its most famous deep learning library in a coma, and the ML community is barely blinking. The announcement for TensorFlow 2.22 is polite, brief, and telling: &quot;we will continue to focus our resources exclusively towards fixing critical bugs and updating dependencies.&quot; No new features. No architectural overhauls. Just security patches and Python 3.14 support. This is the maintenance mode of a technology that has already lost its center of gravity.</p>
+<p>For a decade, TensorFlow was the default answer to &quot;how do I build a neural network?&quot; It was the safe choice, the enterprise choice, the choice that came with a whitepaper and a logo. But the blog post’s recommendation is the tell: &quot;we recommend exploring our latest updates for Keras 3, JAX, and TorchTPU for new work in Generative AI.&quot; Google is telling its own users to leave. The framework that defined the field is now a legacy artifact, a load-bearing wall in a building that’s being renovated around it.</p></section>
+<section class="seminar__section" id="sec-2-why-the-batteries-failed"><div class="seminar__section-index">02</div><h2>Why the batteries failed</h2><p>The original promise of &quot;batteries included&quot; was seductive. You install one package, and you get data pipelines, model definitions, training loops, and deployment targets. The metric it optimized for was time-to-first-prototype. You could go from idea to running code in an afternoon. But the consequence was a hidden tax: when something broke, you had to debug inside a black box. The framework’s abstractions were so deep that understanding a failure required reverse-engineering the framework’s internal state, not your own logic.</p>
+<p>JAX and PyTorch flipped this. They are not frameworks; they are primitives. JAX gives you <code>jax.numpy</code> and <code>jit</code>, and you build the training loop yourself. PyTorch gives you <code>nn.Module</code> and <code>autograd</code>, and you wire the pieces. The metric shifts from time-to-prototype to time-to-debug. When your loss spikes, you can open the exact line of code that caused it. You don’t have to guess which layer of abstraction swallowed your error. This is the real win: not speed, but legibility.</p>
+<figure class="dgm-figure"><div class="dgm dgm--split_process" data-diagram="split_process" id="d20261212-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 680 314" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261212-dgm-1-d-t d20261212-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261212-dgm-1-d-t">Framework vs. Primitives</title><desc id="d20261212-dgm-1-d-d">Left side shows a single opaque block labeled 'Framework' with hidden internals; right side shows three distinct blocks labeled 'JAX', 'Keras', and 'Data Pipeline' with visible connections between them, illustrating that primitives expose the seams where debugging happens.</desc><rect x="16" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="166.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Batteries Included</text><rect x="16" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Install one package</text><rect x="16" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Use high-level API</text><rect x="16" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Debug inside black box</text><rect x="16" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Wait for framework update</text><line x1="340.0" y1="16" x2="340.0" y2="298" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="364" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="514.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Composable Primitives</text><rect x="364" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Import JAX + Keras</text><rect x="364" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Write explicit training loop</text><rect x="364" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Debug your own code</text><rect x="364" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Swap components freely</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 292" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261212-dgm-1-m-t d20261212-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261212-dgm-1-m-t">Framework vs. Primitives</title><desc id="d20261212-dgm-1-m-d">Left side shows a single opaque block labeled 'Framework' with hidden internals; right side shows three distinct blocks labeled 'JAX', 'Keras', and 'Data Pipeline' with visible connections between them, illustrating that primitives expose the seams where debugging happens.</desc><rect x="12" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Batteries Included</text><rect x="12" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Install one package</text><rect x="12" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Use high-level API</text><rect x="12" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Debug inside black box</text><rect x="12" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Wait for framework update</text><line x1="172.0" y1="12" x2="172.0" y2="280" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="182" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Composable Primitives</text><rect x="182" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Import JAX + Keras</text><rect x="182" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Write explicit training loop</text><rect x="182" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Debug your own code</text><rect x="182" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Swap components freely</text></svg></div></div><figcaption>The shift from monolithic abstraction to composable primitives</figcaption></figure></section>
+<section class="seminar__section" id="sec-3-the-ecosystem-s-realignment"><div class="seminar__section-index">03</div><h2>The ecosystem’s realignment</h2><p>This isn’t just about TensorFlow. It’s about a broader pattern. The ML stack is fragmenting into lightweight, specialized tools: JAX for computation, Keras 3 for model definition, LiteRT for on-device inference, TorchTPU for TPU acceleration. Each one is smaller, faster to iterate on, and easier to debug. The consequence is that the &quot;stack&quot; is no longer a single product; it’s a composition. You choose the primitives that fit your problem, and you own the integration.</p>
+<p>The maintenance mode announcement is a concession. Google is acknowledging that the monolithic framework model is no longer competitive. The future belongs to developers who can read the source code of their tools, who can swap out a dependency without rewriting their project, and who can debug a failure because the failure is in their code, not in the framework’s internals. This is not a retreat. It’s a maturation.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The death of TensorFlow isn’t a failure of the framework. It’s a victory for the ecosystem. It proves that the &quot;batteries included&quot; ML stack is dead, and the future belongs to composable, lightweight primitives that developers can actually debug. The framework didn’t break; it became obsolete because the developers outgrew it. They wanted to see the gears, and the gears were finally handed to them.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> A monolithic framework is like a pre-assembled IKEA furniture set: fast to build, but when a leg wobbles, you can’t fix it because you don’t know which screw holds it. Primitives are like buying the wood, screws, and tools yourself: slower to start, but you can repair, modify, and understand every joint.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks down if you don’t have the skill to assemble the furniture. Primitives require more expertise; if you’re a beginner, the framework’s simplicity is still the right choice.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are starting a new ML project and wondering whether to use a monolithic framework or a set of primitives.</dd><dt>Prefer</dt><dd>Composable primitives like JAX and Keras 3, where you can trace every line of code and debug your own logic.</dd><dt>Avoid</dt><dd>Monolithic frameworks that hide the machinery, where debugging requires reverse-engineering the framework’s internal state.</dd></dl></div>
+<p class="seminar__finish">The gears are out in the open. You can finally see how the machine works, and that’s worth more than any feature list.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://developers.googleblog.com/whats-new-in-tensorflow-222" target="_blank" rel="noopener">What&#x27;s new in TensorFlow 2.22</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>
