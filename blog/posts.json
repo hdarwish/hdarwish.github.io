@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Your peer review is a blind spot",
+    "category": null,
+    "tags": [
+      "ai",
+      "science-integrity",
+      "peer-review"
+    ],
+    "excerpt": "AI didn't break science by lying. It broke it by making the lie look exactly like the truth.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your peer review is a blind spot",
+    "social_teasers": {
+      "linkedin": "Your peer review is a blind spot\n\nYour peer review is a blind spot\n\nhttps://hafs.dev/blog/2026-12-13.html\n\n#ai #science-integrity #peer-review",
+      "x": "Your peer review is a blind spot\nhttps://hafs.dev/blog/2026-12-13.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-13.html"
+  },
+  {
     "date": "2026-12-12",
     "title": "TensorFlow’s maintenance mode is a victory",
     "category": null,
