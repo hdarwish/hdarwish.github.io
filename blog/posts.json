@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-14",
+    "title": "Your SSH Key Is Leaking One Bit at a Time",
+    "category": null,
+    "tags": [
+      "ssh",
+      "side-channel",
+      "dropbear",
+      "constant-time",
+      "cve"
+    ],
+    "excerpt": "A timing side-channel in Dropbear’s ECDSA implementation proves that 'secure by default' is a lie when the crypto is written in C without constant-time guarantees.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your SSH Key Is Leaking One Bit at a Time",
+    "social_teasers": {
+      "linkedin": "Your SSH Key Is Leaking One Bit at a Time\n\nYour SSH Key Is Leaking One Bit at a Time\n\nhttps://hafs.dev/blog/2026-12-14.html\n\n#ssh #side-channel #dropbear",
+      "x": "Your SSH Key Is Leaking One Bit at a Time\nhttps://hafs.dev/blog/2026-12-14.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-14.html"
+  },
+  {
     "date": "2026-12-13",
     "title": "Your peer review is a blind spot",
     "category": null,

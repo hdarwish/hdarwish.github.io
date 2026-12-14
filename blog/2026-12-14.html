@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your SSH Key Is Leaking One Bit at a Time - Hafs Ibrahim</title>
+    <meta name="description" content="Your SSH Key Is Leaking One Bit at a Time">
+    <meta property="og:title" content="Your SSH Key Is Leaking One Bit at a Time">
+    <meta property="og:description" content="Your SSH Key Is Leaking One Bit at a Time">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-14.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your SSH Key Is Leaking One Bit at a Time">
+    <meta name="twitter:description" content="Your SSH Key Is Leaking One Bit at a Time">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-14">
+<header class="seminar__head"><p class="seminar__date">December 14, 2026</p><h1 class="seminar__title">Your SSH Key Is Leaking One Bit at a Time</h1><p class="seminar__deck">A timing side-channel in Dropbear’s ECDSA implementation proves that &#x27;secure by default&#x27; is a lie when the crypto is written in C without constant-time guarantees.</p></header>
+<div class="seminar__tags"><span>ssh</span><span>side-channel</span><span>dropbear</span><span>constant-time</span><span>cve</span></div>
+<div class="seminar__premise"><p>We treat SSH as the unbreakable perimeter, but a timing side-channel in a lightweight implementation proves that &#x27;secure by default&#x27; is a lie when the crypto is implemented in C without constant-time guarantees.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The distinction is not between &#x27;secure&#x27; and &#x27;insecure&#x27; code, but between code that is correct and code that is constant-time. Correctness verifies the math; constant-time ensures the time taken doesn&#x27;t depend on the secret.</p>
+<section class="seminar__section" id="sec-1-the-nanosecond-that-breaks-perim"><div class="seminar__section-index">01</div><h2>The Nanosecond That Breaks Perimeter</h2><p>The most dangerous vulnerability in your infrastructure isn&#x27;t a SQL injection or a misconfigured S3 bucket. It&#x27;s the nanosecond delay in your SSH daemon that reveals your private key one bit at a time. This is CVE-2026-146431, a timing leak in Dropbear&#x27;s ECDSA implementation that allows an attacker to extract the private key by measuring response times.</p>
+<p>Dropbear is the lightweight SSH implementation you find on embedded devices, IoT gear, and resource-constrained systems. It’s chosen because it’s small, not because it’s battle-tested against side-channel attacks. The leak works because the time it takes to perform an ECDSA signature operation varies slightly depending on the bits of the private key. Over thousands of observations, an attacker can reconstruct the key.</p></section>
+<section class="seminar__section" id="sec-2-why-c-is-a-constant-time-nightma"><div class="seminar__section-index">02</div><h2>Why C Is a Constant-Time Nightmare</h2><p>The mechanism is simple but devastating: in C, the compiler and the CPU are not your friends when it comes to secret data. A branch like <code>if (secret_bit)</code> can create a measurable timing difference. A loop that runs <code>secret_value</code> times leaks the value of <code>secret_value</code>. Even memory access patterns can leak information through cache timing.</p>
+<p>Constant-time programming requires that every operation takes the same amount of time, regardless of the input. This is hard in C. It’s not a bug you can find with a unit test. It’s a property of the entire execution path, from source code to CPU pipeline. You have to design for it, prove it, and verify it. Most C code is not designed for this.</p></section>
+<section class="seminar__section" id="sec-3-the-metric-you-can-t-measure"><div class="seminar__section-index">03</div><h2>The Metric You Can’t Measure</h2><p>The metric here is not latency in the traditional sense. It’s the variance in response time correlated with secret bits. A 10-nanosecond difference, averaged over thousands of requests, is enough to extract a 256-bit key. The consequence is total compromise of the SSH channel. You don’t need to brute-force anything. You just need to watch the clock.</p>
+<p>This is why side-channel attacks are so feared. They don’t break the math. They break the assumption that the implementation is a black box. The math of ECDSA is sound. The implementation of that math in Dropbear was not constant-time.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The pivot is this: we have been treating &#x27;secure by default&#x27; as a property of the algorithm, not the implementation. But the algorithm is only half the story. The other half is the code that runs it, and that code is written in C, on a CPU that leaks information through every branch, every loop, and every memory access. The perimeter wasn’t broken. It was never secure to begin with.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> Think of the private key as a combination lock. The math is the lock mechanism. The implementation is the way the lock is built. If the lock clicks differently when you turn the dial to 1 versus 2, an attacker can listen to the clicks and figure out the combination. The lock is still a lock. It’s just a leaky one.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks down in that a physical lock’s clicks are mechanical, while a CPU’s timing differences are electrical and statistical. You need thousands of samples to see the pattern, not just one listen.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are running Dropbear (or any lightweight SSH implementation) on a device that is exposed to the network or to untrusted users.</dd><dt>Prefer</dt><dd>Upgrade to a patched version, or migrate to a constant-time implementation. If you cannot migrate, treat the device as compromised and rotate all keys.</dd><dt>Avoid</dt><dd>Assuming that because the crypto is &#x27;standard,&#x27; it’s safe. The standard is only as strong as its weakest implementation.</dd></dl></div>
+<p class="seminar__finish">The lesson is not to stop using SSH. It’s to stop assuming that &#x27;secure&#x27; means &#x27;correct.&#x27; It means &#x27;correct and constant-time.&#x27; And that second part is the one we keep forgetting.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://nvd.nist.gov/vuln/detail/cve-2026-146431" target="_blank" rel="noopener">CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "share_description": "Your SSH Key Is Leaking One Bit at a Time",
+  "social_teasers": {
+    "linkedin": "Your SSH Key Is Leaking One Bit at a Time\n\nYour SSH Key Is Leaking One Bit at a Time\n\nhttps://hafs.dev/blog/2026-12-14.html\n\n#ssh #side-channel #dropbear",
+    "x": "Your SSH Key Is Leaking One Bit at a Time\nhttps://hafs.dev/blog/2026-12-14.html"
+  },
+  "url": "https://hafs.dev/blog/2026-12-14.html",
+  "title": "Your SSH Key Is Leaking One Bit at a Time",
+  "tags": [
+    "ssh",
+    "side-channel",
+    "dropbear",
+    "constant-time",
+    "cve"
+  ],
+  "hn_refs": [],
+  "source_attribution": null
+}
