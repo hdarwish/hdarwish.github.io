@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-15",
+    "title": "Your laptop is feeling your fingers",
+    "category": null,
+    "tags": [
+      "security",
+      "side-channel",
+      "hardware",
+      "privacy"
+    ],
+    "excerpt": "The most dangerous side channel isn't the microphone or the camera. It's the inertial measurement unit designed to detect orientation, not intent.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your laptop is feeling your fingers",
+    "social_teasers": {
+      "linkedin": "Your laptop is feeling your fingers\n\nYour laptop is feeling your fingers\n\nhttps://hafs.dev/blog/2026-12-15.html\n\n#security #side-channel #hardware",
+      "x": "Your laptop is feeling your fingers\nhttps://hafs.dev/blog/2026-12-15.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-15.html"
+  },
+  {
     "date": "2026-12-14",
     "title": "Your SSH Key Is Leaking One Bit at a Time",
     "category": null,
