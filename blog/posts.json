@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Your security isn't broken; it's just no longer slow enough",
+    "category": null,
+    "tags": [
+      "security",
+      "ai",
+      "tech-debt",
+      "automation"
+    ],
+    "excerpt": "The 'margin call' metaphor is financially wrong but strategically perfect. It's not a liquidity crisis; it's a solvency event where the debt was always there, and AI just removed the time buffer that allowed us to pretend otherwise.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your security isn't broken; it's just no longer slow enough",
+    "social_teasers": {
+      "linkedin": "Your security isn't broken; it's just no longer slow enough\n\nYour security isn't broken; it's just no longer slow enough\n\nhttps://hafs.dev/blog/2026-12-16.html\n\n#security #ai #tech-debt",
+      "x": "Your security isn't broken; it's just no longer slow enough\nhttps://hafs.dev/blog/2026-12-16.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-16.html"
+  },
+  {
     "date": "2026-12-15",
     "title": "Your laptop is feeling your fingers",
     "category": null,
