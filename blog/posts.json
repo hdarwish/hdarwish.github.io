@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "The password was just the string MD5",
+    "category": null,
+    "tags": [
+      "security",
+      "databases",
+      "pgbouncer",
+      "cve"
+    ],
+    "excerpt": "PgBouncer 1.26.2 fixed ten CVEs, including one where you could log in as a valid user with the literal password 'MD5'. It reveals a quiet failure in how we trust default paths.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The password was just the string MD5",
+    "social_teasers": {
+      "linkedin": "The password was just the string MD5\n\nThe password was just the string MD5\n\nhttps://hafs.dev/blog/2026-12-17.html\n\n#security #databases #pgbouncer",
+      "x": "The password was just the string MD5\nhttps://hafs.dev/blog/2026-12-17.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-17.html"
+  },
+  {
     "date": "2026-12-16",
     "title": "Your security isn't broken; it's just no longer slow enough",
     "category": null,

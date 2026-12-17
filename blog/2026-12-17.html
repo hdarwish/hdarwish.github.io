@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The password was just the string MD5 - Hafs Ibrahim</title>
+    <meta name="description" content="The password was just the string MD5">
+    <meta property="og:title" content="The password was just the string MD5">
+    <meta property="og:description" content="The password was just the string MD5">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-17.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The password was just the string MD5">
+    <meta name="twitter:description" content="The password was just the string MD5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-17">
+<header class="seminar__head"><p class="seminar__date">December 17, 2026</p><h1 class="seminar__title">The password was just the string MD5</h1><p class="seminar__deck">PgBouncer 1.26.2 fixed ten CVEs, including one where you could log in as a valid user with the literal password &#x27;MD5&#x27;. It reveals a quiet failure in how we trust default paths.</p></header>
+<div class="seminar__tags"><span>security</span><span>databases</span><span>pgbouncer</span><span>cve</span></div>
+<div class="seminar__premise"><p>Security vulnerabilities are often viewed as exotic edge cases requiring sophisticated attacks. In reality, the most dangerous flaws hide in the boring, standard configuration paths that every production system uses because they are &#x27;default&#x27;.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a security mechanism that is theoretically sound and one that has been tested against the specific, mundane inputs of a default configuration.</p>
+<section class="seminar__section" id="sec-1-the-string-that-unlocked-the-doo"><div class="seminar__section-index">01</div><h2>The string that unlocked the door</h2><p>In PgBouncer 1.26.2, the changelog entry for CVE-2026-145678 describes a flaw that feels almost like a typo in the universe&#x27;s source code. When <code>auth_query</code> returned a NULL password for a user, PgBouncer versions 1.6.0 through 1.26.1 stored the literal string <code>md5</code> as that user’s password. It then accepted <code>md5</code> as a valid password for that user. This is not a hash collision. This is not a buffer overflow. This is the system looking at an empty value and deciding that the name of the algorithm itself is the correct credential.</p>
+<p>The trigger is mundane: a role whose password has expired (<code>VALID UNTIL</code> in the past) or a role that simply has no password. An unauthenticated attacker who knew the name of such a role could log in as that role using the password <code>md5</code>. It defeats the fix for CVE-2025-2291, a previous security patch, by exploiting a gap in how the system handles the &quot;absence&quot; of a secret.</p></section>
+<section class="seminar__section" id="sec-2-why-the-default-is-the-danger"><div class="seminar__section-index">02</div><h2>Why the default is the danger</h2><p>The mechanism here is not complex, but the consequence is severe. The flaw exists in the <strong>default</strong> <code>auth_query</code> path. Most production systems use PgBouncer for connection pooling to manage database load. They use the default configuration because it is standard, tested, and recommended. When a security flaw lives in the default path, it is not an edge case; it is the main case.</p>
+<p>The metric that moves here is not latency or throughput, but <strong>trust</strong>. The assumption is that if you are using a standard tool with a standard config, your authentication is secure. The flaw breaks that assumption. The consequence is that an attacker doesn&#x27;t need to find a bug in your custom code; they just need to find a user in your system who has an expired password or no password, a state that is common in large, evolving organizations.</p>
+<p>This is one of ten CVEs fixed in 1.26.2. Others include a double-free in prepared statements, a race condition in login resumption, and a use-after-free when a database is killed. But the <code>md5</code> password bug stands out because it is so simple. It is a reminder that the most dangerous code is often the code that is never written: the error handling for the &quot;normal&quot; case that was assumed to be impossible.</p></section>
+<section class="seminar__section" id="sec-3-the-hidden-cost-of-standard"><div class="seminar__section-index">03</div><h2>The hidden cost of &#x27;standard&#x27;</h2><p>We treat &#x27;standard&#x27; as a synonym for &#x27;safe&#x27;. We assume that if a configuration is the default, it has been vetted by thousands of users and auditors. But defaults are also the path of least resistance for developers. They are the path taken by the majority of systems, which means they are the path least likely to be scrutinized for unusual failure modes. The <code>md5</code> bug persisted from 1.6.0 to 1.26.1. That is nearly a decade of versions where a default configuration could be trivially compromised by a literal string.</p>
+<p>The fix is simple: check for NULL before storing the password. But the lesson is not about NULL checks. It is about the <strong>assumption</strong> that the default path is the safe path. It is not. The default path is the path of highest exposure. It is the path that every system takes, and therefore the path that an attacker will first explore.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The most dangerous security flaws are not in the exotic edge cases. They are in the boring, default configuration paths that every production system uses because they are &#x27;standard&#x27;. The <code>md5</code> password bug is a symptom of a deeper issue: we trust the default, but the default is not the secure path. It is the path of least resistance, and least scrutiny.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> The default configuration is like the front door of a house. It is the door everyone uses, so it is the door an intruder will try first. If the lock on the front door is broken, it doesn&#x27;t matter how many locks you have on the back door. The <code>md5</code> bug is a broken lock on the front door that everyone assumed was working because it was the standard door.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks down because a house has a physical perimeter, while a software system has a logical perimeter that can be bypassed by network access. The &#x27;front door&#x27; of a software system is not a single point of entry, but a set of default behaviors that can be triggered by any client.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are configuring a new production system with a standard tool like PgBouncer.</dd><dt>Prefer</dt><dd>Treat the default configuration as a starting point for review, not a finish line. Audit the default paths for edge cases, especially those involving NULL values, empty states, or expired credentials.</dd><dt>Avoid</dt><dd>Assuming that because a configuration is &#x27;standard&#x27; or &#x27;default&#x27;, it is secure. The default is the most exposed path.</dd></dl></div>
+<p class="seminar__finish">Security is not about finding the bug. It is about assuming the bug is in the default, and testing for it there.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://www.pgbouncer.org/changelog.html" target="_blank" rel="noopener">PgBouncer Changelog</a><span class="kind">DOCS</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

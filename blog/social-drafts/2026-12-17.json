@@ -1,0 +1,17 @@
+{
+  "share_description": "The password was just the string MD5",
+  "social_teasers": {
+    "linkedin": "The password was just the string MD5\n\nThe password was just the string MD5\n\nhttps://hafs.dev/blog/2026-12-17.html\n\n#security #databases #pgbouncer",
+    "x": "The password was just the string MD5\nhttps://hafs.dev/blog/2026-12-17.html"
+  },
+  "url": "https://hafs.dev/blog/2026-12-17.html",
+  "title": "The password was just the string MD5",
+  "tags": [
+    "security",
+    "databases",
+    "pgbouncer",
+    "cve"
+  ],
+  "hn_refs": [],
+  "source_attribution": null
+}
