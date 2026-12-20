@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Your Model Is Inefficient, Not Expensive",
+    "category": null,
+    "tags": [
+      "AI",
+      "Cost Optimization",
+      "LLM Pricing",
+      "Platform Economics"
+    ],
+    "excerpt": "Anthropic’s API isn’t priced like a platform. It’s priced like a luxury app, and the math proves it.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your Model Is Inefficient, Not Expensive",
+    "social_teasers": {
+      "linkedin": "Your Model Is Inefficient, Not Expensive\n\nYour Model Is Inefficient, Not Expensive\n\nhttps://hafs.dev/blog/2026-12-20.html\n\n#AI #CostOptimization #LLMPricing",
+      "x": "Your Model Is Inefficient, Not Expensive\nhttps://hafs.dev/blog/2026-12-20.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-20.html"
+  },
+  {
     "date": "2026-12-19",
     "title": "Your verified parser is lying to you",
     "category": null,
