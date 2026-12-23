@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "The silence is the policy",
+    "category": null,
+    "tags": [
+      "ai-privacy",
+      "cloudflare",
+      "data-governance"
+    ],
+    "excerpt": "When a guarantee disappears without a press release, it wasn't retracted. It was re-evaluated. And you were never the customer.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The silence is the policy",
+    "social_teasers": {
+      "linkedin": "The silence is the policy\n\nThe silence is the policy\n\nhttps://hafs.dev/blog/2026-12-23.html\n\n#ai-privacy #cloudflare #data-governance",
+      "x": "The silence is the policy\nhttps://hafs.dev/blog/2026-12-23.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-23.html"
+  },
+  {
     "date": "2026-12-22",
     "title": "Price wars end in lobbies, not labs",
     "category": null,
