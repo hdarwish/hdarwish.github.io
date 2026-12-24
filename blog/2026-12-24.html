@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your team size is now a liability - Hafs Ibrahim</title>
+    <meta name="description" content="Your team size is now a liability">
+    <meta property="og:title" content="Your team size is now a liability">
+    <meta property="og:description" content="Your team size is now a liability">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-24.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your team size is now a liability">
+    <meta name="twitter:description" content="Your team size is now a liability">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-24">
+<header class="seminar__head"><p class="seminar__date">December 24, 2026</p><h1 class="seminar__title">Your team size is now a liability</h1><p class="seminar__deck">When AI writes 100% of the code, the engineer stops being a builder and becomes a high-stakes auditor. This breaks every management model built on headcount.</p></header>
+<div class="seminar__tags"><span>AI</span><span>software engineering</span><span>management</span><span>quality control</span><span>automation</span></div>
+<div class="seminar__premise"><p>Software development is a friction-reduction game: every layer of abstraction (machine code → high-level languages → prompts) lowers the transaction cost between human intent and machine execution.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The shift is not about AI writing code faster; it is the collapse of the human role from architect to quality control, which breaks every existing engineering management model.</p>
+<section class="seminar__section" id="sec-1-the-friction-curve"><div class="seminar__section-index">01</div><h2>The friction curve</h2><p>In 1948, the era of software began. We moved from punch cards to machine code, then to high-level languages. Each step reduced the friction between what a person wants and what a machine does. By 2024, that friction dropped again, by another order of magnitude, as LLMs enabled us to create programs through prompting rather than writing source code by hand.</p>
+<p>The metric that matters is not lines of code per hour. It is the length of task a model can finish on its own, measured in skilled human time. In March 2025, that was about fifty minutes. Now it is roughly thirty to forty hours, and often significantly longer in practice.</p>
+<figure class="dgm-figure"><div class="dgm dgm--timeline" data-diagram="timeline" id="d20261224-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 472 150" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261224-dgm-1-d-t d20261224-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261224-dgm-1-d-t">Eras of Software Programming</title><desc id="d20261224-dgm-1-d-d">Timeline showing three distinct eras of software programming, with friction decreasing at each step from 1948 to present</desc><line x1="60" y1="78" x2="412" y2="78" stroke="var(--dgm-line, #b9a894)" stroke-width="2"/><circle cx="60" cy="78" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="60" y="58" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">1948</text><text x="60" y="108" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Machine code</text><circle cx="236" cy="78" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="236" y="58" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">1957</text><text x="236" y="108" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">High-level languages</text><circle cx="412" cy="78" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="412" y="58" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">2024</text><text x="412" y="108" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Prompting AI</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 180" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261224-dgm-1-m-t d20261224-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261224-dgm-1-m-t">Eras of Software Programming</title><desc id="d20261224-dgm-1-m-d">Timeline showing three distinct eras of software programming, with friction decreasing at each step from 1948 to present</desc><line x1="34" y1="24" x2="34" y2="148" stroke="var(--dgm-line, #b9a894)" stroke-width="2"/><circle cx="34" cy="24" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="54" y="20" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">1948</text><text x="54" y="39" font-size="15" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Machine code</text><circle cx="34" cy="86" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="54" y="82" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">1957</text><text x="54" y="101" font-size="15" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">High-level languages</text><circle cx="34" cy="148" r="7" fill="var(--dgm-accent, #b5541f)" stroke="var(--dgm-paper, #faf5ea)" stroke-width="2"/><text x="54" y="144" font-size="13" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">2024</text><text x="54" y="163" font-size="15" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Prompting AI</text></svg></div></div><figcaption>The friction curve: from punch cards to prompts</figcaption></figure></section>
+<section class="seminar__section" id="sec-2-the-100-threshold"><div class="seminar__section-index">02</div><h2>The 100% threshold</h2><p>When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100%, and I haven’t written a line by hand in over a year. At Google, the share of new code written by AI tripled, to three-quarters, in about a year and a half.</p>
+<p>This is not a productivity boost. It is a role change. The engineer is no longer the one who types the code. The engineer is the one who decides whether the code is correct, secure, and maintainable. The job doesn’t disappear; it becomes a high-stakes audit of machine-generated logic.</p>
+<p>The output of one product engineer at Anthropic is what the output of 10-100 engineers used to be a couple of years ago, and the rate of increase in output is itself accelerating. Very small teams, sometimes just one or two people, are building new programming languages, browsers, and operating systems.</p></section>
+<section class="seminar__section" id="sec-3-the-audit-problem"><div class="seminar__section-index">03</div><h2>The audit problem</h2><p>In March, I shipped a bug that made Claude forgetful for two weeks. A change that made it past every human and automated check we had. When we replayed the review afterward with all of the code in view, Opus 4.6 still missed it, and Opus 4.7, released ten weeks later, caught it.</p>
+<p>This is the core tension: as AI writes more code, the surface area for subtle, hard-to-detect errors grows. The human auditor is no longer checking syntax or obvious logic errors. They are checking for the 1% of cases where the model’s probabilistic reasoning produces a plausible but wrong solution. The metric here is not speed; it is the rate of undetected defects per million lines of AI-generated code.</p>
+<p>The consequence is that quality control becomes the bottleneck. If you have a team of ten engineers, and each one is auditing 100x the code they used to, the review process becomes the critical path. Not the coding. The review.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>You have been building your management model around headcount. Around the assumption that more people mean more output. Around the idea that a senior engineer is worth more because they write more code. That model is now broken. The value of an engineer is no longer their throughput; it is their judgment. And judgment does not scale linearly with headcount. It scales with the clarity of the audit criteria, the automation of the checks, and the cultural permission to experiment without red tape.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> The engineer is no longer a bricklayer; they are an inspector on a construction site where the robots are laying bricks at 100x the speed. The inspector doesn’t need to be able to lay bricks faster; they need to be able to spot the one brick that’s slightly off, the one joint that’s weak, the one load-bearing wall that’s in the wrong place.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks because the inspector can’t just spot the bad brick; they have to understand the entire structural logic of the building to know if the brick is in the right place. And the building is changing design in real time, as the robots are laying the bricks.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are planning your engineering team for the next 12 months</dd><dt>Prefer</dt><dd>Hire for judgment and audit capability, not coding speed. Invest in automated review tools and clear criteria for what constitutes a correct, secure, and maintainable solution. Empower small teams to own large product areas with little unnecessary red tape.</dd><dt>Avoid</dt><dd>Scaling headcount to increase output. Assuming that more engineers will lead to more software. Treating AI-generated code as a black box that doesn’t need rigorous review.</dd></dl></div>
+<p class="seminar__finish">The singularity isn’t coming. It’s already here, and it’s not about machines thinking. It’s about humans learning to audit.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener">We are entering the software singularity</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

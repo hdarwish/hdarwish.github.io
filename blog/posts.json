@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-24",
+    "title": "Your team size is now a liability",
+    "category": null,
+    "tags": [
+      "AI",
+      "software engineering",
+      "management",
+      "quality control",
+      "automation"
+    ],
+    "excerpt": "When AI writes 100% of the code, the engineer stops being a builder and becomes a high-stakes auditor. This breaks every management model built on headcount.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your team size is now a liability",
+    "social_teasers": {
+      "linkedin": "Your team size is now a liability\n\nYour team size is now a liability\n\nhttps://hafs.dev/blog/2026-12-24.html\n\n#AI #softwareengineering #management",
+      "x": "Your team size is now a liability\nhttps://hafs.dev/blog/2026-12-24.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-24.html"
+  },
+  {
     "date": "2026-12-23",
     "title": "The silence is the policy",
     "category": null,
