@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your convenience feature is a zero-click backdoor - Hafs Ibrahim</title>
+    <meta name="description" content="Your convenience feature is a zero-click backdoor">
+    <meta property="og:title" content="Your convenience feature is a zero-click backdoor">
+    <meta property="og:description" content="Your convenience feature is a zero-click backdoor">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-25.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your convenience feature is a zero-click backdoor">
+    <meta name="twitter:description" content="Your convenience feature is a zero-click backdoor">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-25">
+<header class="seminar__head"><p class="seminar__date">December 25, 2026</p><h1 class="seminar__title">Your convenience feature is a zero-click backdoor</h1><p class="seminar__deck">Apple&#x27;s AirDrop was designed to be frictionless. A new TLS bug turns that frictionlessness into a silent, unconsented data exfiltration channel that requires no user interaction at all.</p></header>
+<div class="seminar__tags"><span>security</span><span>ios</span><span>tls</span><span>zero-click</span></div>
+<div class="seminar__premise"><p>Security systems often fail not because they are too complex, but because they are too convenient. When a protocol removes friction to improve user experience, it simultaneously removes the user&#x27;s ability to consent to the data flow.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a bug that leaks data (1-click) and a bug that removes the user from the loop entirely (0-click) is not the severity of the exploit, but the presence or absence of a user decision point.</p>
+<section class="seminar__section" id="sec-1-the-frictionless-trap"><div class="seminar__section-index">01</div><h2>The Frictionless Trap</h2><p>AirDrop is supposed to make sharing easy. You hold your phone up, you see a card, you share. It is designed to be invisible until you decide it is visible. But a recent research paper from Calif reveals a flaw in <code>libboringssl</code> that breaks this fundamental assumption. The bug doesn&#x27;t just let an attacker read your traffic; it lets them impersonate you to the system that is supposed to protect you.</p>
+<p>The attack chain is five links long. First, a TLS bug allows a laptop to pass as the phone&#x27;s owner. Second, because the phone believes the laptop is a trusted contact, AirDrop accepts a PDF. Third, the PDF exploits the viewer. Fourth, a second stage escapes the sandbox. Fifth, a kernel exploit takes over the phone. No one touches the phone. No one clicks anything. The snow falling on the home screen in the demo is drawn by the attacker&#x27;s code.</p></section>
+<section class="seminar__section" id="sec-2-how-the-tls-glue-code-broke"><div class="seminar__section-index">02</div><h2>How the TLS Glue Code Broke</h2><p>The root cause is in <code>boringssl_helper_copy_certificates_from_CRYPTO_BUFFERs</code>. Apple uses BoringSSL in &quot;buffers mode,&quot; which skips standard X.509 validation and relies on a verify callback. However, the handshake still needs the peer&#x27;s public key to verify signatures. So BoringSSL opens the first certificate in the chain to extract the Subject Public Key Info (SPKI).</p>
+<p>The bug was in how the glue code handled a malformed certificate at position 0 (the leaf). In the old code, if the leaf certificate failed to parse, it was dropped from the list. This caused certificate number 1 (an intermediate or valid certificate) to shift into position 0. The rest of the system then treated this shifted certificate as the leaf. The patch makes a parse failure at position 0 fatal, preventing the shift.</p>
+<figure class="dgm-figure"><div class="dgm dgm--split_process" data-diagram="split_process" id="d20261225-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 680 314" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261225-dgm-1-d-t d20261225-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261225-dgm-1-d-t">Certificate Parsing Logic</title><desc id="d20261225-dgm-1-d-d">Left side shows old logic where malformed leaf is dropped and intermediate shifts to leaf position; right side shows new logic where malformed leaf causes immediate failure</desc><rect x="16" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="166.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Old Logic (Vulnerable)</text><rect x="16" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf cert (pos 0) is malformed</text><rect x="16" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf is dropped from list</text><rect x="16" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Intermediate (pos 1) shifts to pos 0</text><rect x="16" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">System treats Intermediate as Leaf</text><line x1="340.0" y1="16" x2="340.0" y2="298" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="364" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="514.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">New Logic (Patched)</text><rect x="364" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf cert (pos 0) is malformed</text><rect x="364" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Parse failure is fatal</text><rect x="364" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Handshake terminates</text><rect x="364" y="252" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="280.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">No shift occurs</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 292" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261225-dgm-1-m-t d20261225-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261225-dgm-1-m-t">Certificate Parsing Logic</title><desc id="d20261225-dgm-1-m-d">Left side shows old logic where malformed leaf is dropped and intermediate shifts to leaf position; right side shows new logic where malformed leaf causes immediate failure</desc><rect x="12" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Old Logic (Vulnerable)</text><rect x="12" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf cert (pos 0) is malformed</text><rect x="12" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf is dropped from list</text><rect x="12" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Intermediate (pos 1) shifts to pos 0</text><rect x="12" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">System treats Intermediate as Leaf</text><line x1="172.0" y1="12" x2="172.0" y2="280" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="182" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">New Logic (Patched)</text><rect x="182" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Leaf cert (pos 0) is malformed</text><rect x="182" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Parse failure is fatal</text><rect x="182" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Handshake terminates</text><rect x="182" y="234" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="261.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">No shift occurs</text></svg></div></div><figcaption>The certificate shift that allowed impersonation</figcaption></figure></section>
+<section class="seminar__section" id="sec-3-from-network-to-kernel"><div class="seminar__section-index">03</div><h2>From Network to Kernel</h2><p>The TLS bug is just the key. It unlocks the door. Once the laptop is authenticated as a trusted contact, AirDrop’s &quot;Contacts Only&quot; setting is bypassed. The PDF is delivered and opened automatically. This is the 0-click part. The PDF then exploits the viewer, escapes the sandbox, and uses a kernel exploit to take over the iOS 27.3 device.</p>
+<p>The consequence is total compromise. An attacker doesn&#x27;t need you to click a link. They don&#x27;t need you to open a file. They just need you to be in range of a malicious laptop. The convenience feature that was meant to make sharing easy became a silent, unconsented data exfiltration channel.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The most dangerous security flaws aren&#x27;t the ones that require user interaction; they are the ones that turn a convenience feature into a silent, unconsented data exfiltration channel via a protocol mismatch. You can&#x27;t consent to what you don&#x27;t see.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> It&#x27;s like a bouncer at a club checking IDs. If the bouncer&#x27;s scanner is broken and accepts a fake ID for the guest list, the bouncer lets them in. The club&#x27;s policy of &#x27;Guests Only&#x27; is irrelevant if the ID scanner is compromised. The policy is the UI setting; the scanner is the TLS verification.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> The analogy breaks down because the bouncer doesn&#x27;t know the scanner is broken, whereas in software, the system might log the error but still proceed if the error handling is not fatal.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Designing or auditing a feature that relies on trust assumptions from lower-level protocols</dd><dt>Prefer</dt><dd>Isolate the trust boundary. Ensure that a failure in one protocol (like TLS) cannot silently upgrade the trust level in another (like AirDrop).</dd><dt>Avoid</dt><dd>Assuming that &quot;Contacts Only&quot; or similar UI settings are sufficient safeguards if the underlying identity verification is compromised.</dd></dl></div>
+<p class="seminar__finish">Friction is not just an inconvenience; it is a consent mechanism. Remove it, and you remove the user&#x27;s power.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">AirDrop Me If You Can | Calif</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

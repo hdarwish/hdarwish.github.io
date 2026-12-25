@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Your convenience feature is a zero-click backdoor",
+    "category": null,
+    "tags": [
+      "security",
+      "ios",
+      "tls",
+      "zero-click"
+    ],
+    "excerpt": "Apple's AirDrop was designed to be frictionless. A new TLS bug turns that frictionlessness into a silent, unconsented data exfiltration channel that requires no user interaction at all.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your convenience feature is a zero-click backdoor",
+    "social_teasers": {
+      "linkedin": "Your convenience feature is a zero-click backdoor\n\nYour convenience feature is a zero-click backdoor\n\nhttps://hafs.dev/blog/2026-12-25.html\n\n#security #ios #tls",
+      "x": "Your convenience feature is a zero-click backdoor\nhttps://hafs.dev/blog/2026-12-25.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-25.html"
+  },
+  {
     "date": "2026-12-24",
     "title": "Your team size is now a liability",
     "category": null,
