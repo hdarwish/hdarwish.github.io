@@ -1,0 +1,5 @@
+GitHub Pages build re-trigger marker.
+incident: t_2aa740ba (Daily Insights 2026-12-26 artifact stale)
+cause: Pages build for 84613dea stuck in building ~2.5h
+action: no-op commit to force fresh build
+created: 2026-12-26T08:30:07Z UTC
