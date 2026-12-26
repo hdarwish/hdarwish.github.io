@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-12-26",
+    "title": "The 25-year bug that finally compiled",
+    "category": null,
+    "tags": [
+      "distributed-systems",
+      "freenet",
+      "decentralization",
+      "software-engineering",
+      "long-tail"
+    ],
+    "excerpt": "Freenet 1.0 proves that decentralized systems don't fail from bad architecture, but from the inability to survive their own development time.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The 25-year bug that finally compiled",
+    "social_teasers": {
+      "linkedin": "The 25-year bug that finally compiled\n\nThe 25-year bug that finally compiled\n\nhttps://hafs.dev/blog/2026-12-26.html\n\n#distributed-systems #freenet #decentralization",
+      "x": "The 25-year bug that finally compiled\nhttps://hafs.dev/blog/2026-12-26.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-26.html"
+  },
+  {
     "date": "2026-12-25",
     "title": "Your convenience feature is a zero-click backdoor",
     "category": null,
