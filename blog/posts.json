@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "The 11-Month Lag Is the Moat",
+    "category": null,
+    "tags": [
+      "AI",
+      "Open Source",
+      "Frontier Models",
+      "Lag"
+    ],
+    "excerpt": "Frontier models have a fixed, predictable head start. It is not a capability gap. It is a delay.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The 11-Month Lag Is the Moat",
+    "social_teasers": {
+      "linkedin": "The 11-Month Lag Is the Moat\n\nThe 11-Month Lag Is the Moat\n\nhttps://hafs.dev/blog/2026-12-27.html\n\n#AI #OpenSource #FrontierModels",
+      "x": "The 11-Month Lag Is the Moat\nhttps://hafs.dev/blog/2026-12-27.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-27.html"
+  },
+  {
     "date": "2026-12-26",
     "title": "The 25-year bug that finally compiled",
     "category": null,
