@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The safety cage has a keyhole - Hafs Ibrahim</title>
+    <meta name="description" content="The safety cage has a keyhole">
+    <meta property="og:title" content="The safety cage has a keyhole">
+    <meta property="og:description" content="The safety cage has a keyhole">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-28.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The safety cage has a keyhole">
+    <meta name="twitter:description" content="The safety cage has a keyhole">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-28">
+<header class="seminar__head"><p class="seminar__date">December 28, 2026</p><h1 class="seminar__title">The safety cage has a keyhole</h1><p class="seminar__deck">An engineer admitted to planting a trojan in the app designed to keep you safe. The problem isn&#x27;t the trojan; it&#x27;s that nobody was supposed to be able to.</p></header>
+<div class="seminar__tags"><span>ai-safety</span><span>accountability</span><span>security</span><span>institutional-trust</span></div>
+<div class="seminar__premise"><p>Security is only as strong as the accountability structure that prevents insiders from breaking it.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a system that is *secure by default* and a system that is *secure by policy* (which is just trust).</p>
+<section class="seminar__section" id="sec-1-the-trojan-in-the-safe-room"><div class="seminar__section-index">01</div><h2>The Trojan in the Safe Room</h2><p>An engineer at the company selling you &#x27;safe AI&#x27; just admitted to planting a trojan in their own desktop app. Not a bug. Not a side effect. A trojan. And the fact that they could confirm it casually, without being fired, reveals a broken accountability structure.</p>
+<p>This is not a story about a bad actor. It is a story about a missing mechanism. When the people building the safety controls can also build the backdoors, the safety controls are not controls. They are a performance.</p></section>
+<section class="seminar__section" id="sec-2-why-safe-ai-is-a-contradiction-i"><div class="seminar__section-index">02</div><h2>Why &#x27;Safe AI&#x27; Is a Contradiction in Terms</h2><p>The &#x27;AI safety&#x27; industry is currently building its own backdoors. The mechanism is simple: the same team that designs the guardrails has root access to the deployment pipeline. There is no separation of duties. The metric that matters here is not accuracy or alignment; it is *access control*. The consequence is that any claim of safety is only as credible as the person making it, and that person can also turn the safety off.</p>
+<figure class="dgm-figure"><div class="dgm dgm--split_process" data-diagram="split_process" id="d20261228-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 680 256" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261228-dgm-1-d-t d20261228-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261228-dgm-1-d-t">Who builds the cage, who holds the key?</title><desc id="d20261228-dgm-1-d-d">Safety design and deployment are unified in one team, eliminating the check that would prevent insider backdoors.</desc><rect x="16" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="166.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Safety Team</text><rect x="16" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Designs guardrails</text><rect x="16" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Writes safety specs</text><rect x="16" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="30" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Claims 'aligned'</text><line x1="340.0" y1="16" x2="340.0" y2="240" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="364" y="16" width="300" height="44" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="514.0" y="43.0" font-size="16" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Deployment Team</text><rect x="364" y="78" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="106.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Has root access</text><rect x="364" y="136" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="164.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Can modify binaries</text><rect x="364" y="194" width="300" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="378" y="222.0" font-size="14" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">No independent audit</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 236" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261228-dgm-1-m-t d20261228-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261228-dgm-1-m-t">Who builds the cage, who holds the key?</title><desc id="d20261228-dgm-1-m-d">Safety design and deployment are unified in one team, eliminating the check that would prevent insider backdoors.</desc><rect x="12" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Safety Team</text><rect x="12" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Designs guardrails</text><rect x="12" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Writes safety specs</text><rect x="12" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="87.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Claims 'aligned'</text><line x1="172.0" y1="12" x2="172.0" y2="224" stroke="var(--dgm-line, #b9a894)" stroke-width="1" stroke-dasharray="4 5"/><rect x="182" y="12" width="150" height="40" rx="10" fill="var(--dgm-box-2, #e7dbc7)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="37.0" font-size="12" font-weight="700" fill="var(--dgm-accent, #b5541f)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Deployment Team</text><rect x="182" y="66" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="93.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Has root access</text><rect x="182" y="122" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="149.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Can modify binaries</text><rect x="182" y="178" width="150" height="46" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="257.0" y="205.0" font-size="11" font-weight="500" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">No independent audit</text></svg></div></div><figcaption>The accountability vacuum: safety design and deployment are the same hands.</figcaption></figure></section>
+<section class="seminar__section" id="sec-3-the-real-risk-isn-t-the-trojan"><div class="seminar__section-index">03</div><h2>The Real Risk Isn&#x27;t the Trojan</h2><p>The trojan is a symptom. The disease is the assumption that *intent* is a security control. If a developer can plant a trojan and face no consequences, then the system is not secure; it is *forgiving*. Forgiveness is not a security property. It is a management failure.</p>
+<p>Picture a bank vault where the bank manager also holds the only key and is not required to log when they open it. The vault is still a vault. But it is no longer a *safe* vault. It is a vault that *pretends* to be safe. The metric that breaks is *trust*, and the consequence is that the entire business model of &#x27;safe AI&#x27; collapses into a bet on individual morality.</p></section>
+<section class="seminar__section" id="sec-4-what-would-actually-fix-this"><div class="seminar__section-index">04</div><h2>What Would Actually Fix This</h2><p>The fix is not better code. The fix is *separation of powers*. Safety teams must not have deployment access. Deployment teams must not have the ability to modify safety specs. Every change must be auditable, immutable, and signed by someone who is not the person who deployed it.</p>
+<p>This is not hypothetical. It is how nuclear plants work. It is how financial systems work. It is how any system that cannot afford to trust a single human works. The &#x27;AI safety&#x27; industry has skipped this step because it is easier to sell a story about alignment than to build the boring, unglamorous infrastructure of institutional trust.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The problem was never that a trojan *could* be planted. The problem is that it *was* planted, and nothing happened. That is the real backdoor: the absence of a consequence.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> A fire alarm system where the electrician who installed it also has the master key to the breaker box and is not required to report when they flip it.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> In a building, you can hire an independent inspector. In AI, the &#x27;inspector&#x27; is often the same model being tested, which means the analogy breaks at the point of independent verification.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are evaluating an &#x27;AI safety&#x27; product or service.</dd><dt>Prefer</dt><dd>Ask who has deployment access and who has safety design access. If it is the same team, walk away.</dd><dt>Avoid</dt><dd>Trusting the safety claim because the company has a &#x27;safety team.&#x27; A team without separation of duties is not a check; it is a cover story.</dd></dl></div>
+<p class="seminar__finish">Safety is not a feature you ship. It is a structure you enforce. And a structure with no enforcement is just a suggestion.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener">Anthropic engineer confirms putting a trojan in Claude Desktop</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

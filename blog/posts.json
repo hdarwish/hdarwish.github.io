@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "The safety cage has a keyhole",
+    "category": null,
+    "tags": [
+      "ai-safety",
+      "accountability",
+      "security",
+      "institutional-trust"
+    ],
+    "excerpt": "An engineer admitted to planting a trojan in the app designed to keep you safe. The problem isn't the trojan; it's that nobody was supposed to be able to.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The safety cage has a keyhole",
+    "social_teasers": {
+      "linkedin": "The safety cage has a keyhole\n\nThe safety cage has a keyhole\n\nhttps://hafs.dev/blog/2026-12-28.html\n\n#ai-safety #accountability #security",
+      "x": "The safety cage has a keyhole\nhttps://hafs.dev/blog/2026-12-28.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-28.html"
+  },
+  {
     "date": "2026-12-27",
     "title": "The 11-Month Lag Is the Moat",
     "category": null,
