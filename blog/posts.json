@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Your Infrastructure Trusts the Wrong Address",
+    "category": null,
+    "tags": [
+      "supply-chain-security",
+      "ansible",
+      "devops",
+      "infrastructure-as-code"
+    ],
+    "excerpt": "The Ansible Galaxy breach isn't a hacking story. It's a failure of architectural assumption that treats dynamic code execution like static file storage.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your Infrastructure Trusts the Wrong Address",
+    "social_teasers": {
+      "linkedin": "Your Infrastructure Trusts the Wrong Address\n\nYour Infrastructure Trusts the Wrong Address\n\nhttps://hafs.dev/blog/2026-12-29.html\n\n#supply-chain-security #ansible #devops",
+      "x": "Your Infrastructure Trusts the Wrong Address\nhttps://hafs.dev/blog/2026-12-29.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-29.html"
+  },
+  {
     "date": "2026-12-28",
     "title": "The safety cage has a keyhole",
     "category": null,

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Infrastructure Trusts the Wrong Address - Hafs Ibrahim</title>
+    <meta name="description" content="Your Infrastructure Trusts the Wrong Address">
+    <meta property="og:title" content="Your Infrastructure Trusts the Wrong Address">
+    <meta property="og:description" content="Your Infrastructure Trusts the Wrong Address">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2026-12-29.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Infrastructure Trusts the Wrong Address">
+    <meta name="twitter:description" content="Your Infrastructure Trusts the Wrong Address">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2026-12-29">
+<header class="seminar__head"><p class="seminar__date">December 29, 2026</p><h1 class="seminar__title">Your Infrastructure Trusts the Wrong Address</h1><p class="seminar__deck">The Ansible Galaxy breach isn&#x27;t a hacking story. It&#x27;s a failure of architectural assumption that treats dynamic code execution like static file storage.</p></header>
+<div class="seminar__tags"><span>supply-chain-security</span><span>ansible</span><span>devops</span><span>infrastructure-as-code</span></div>
+<div class="seminar__premise"><p>We design supply chains for artifacts that are inert until deployed, but we consume them as if they are inert during retrieval.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The difference between a *file* (static data) and a *dependency* (executable logic with trust implications).</p>
+<section class="seminar__section" id="sec-1-the-registry-is-not-a-drive"><div class="seminar__section-index">01</div><h2>The Registry Is Not a Drive</h2><p>On December 26, 2026, Lava discovered that an attacker had exploited a zero-day to compromise Ansible Galaxy’s production infrastructure. Galaxy, the official registry for Ansible collections, went offline. But the scary part wasn&#x27;t the offline status. It was that between December 7 and December 26, the registry was serving potentially malicious updates to hundreds of millions of downloads. The breach wasn&#x27;t a security failure in the traditional sense; it was a supply chain failure that exposed the absurdity of treating infrastructure-as-code repositories like static file storage.</p>
+<p>When we talk about &#x27;supply chain security,&#x27; we usually mean checking signatures. We verify that the jar file hasn&#x27;t been tampered with. But Ansible collections are not jar files. They are playbooks. They are logic. They are the hands that configure your servers, manage your networking equipment, and deploy your applications. A compromised collection doesn&#x27;t just crash your app; it inherits the highest privileges in your organization.</p></section>
+<section class="seminar__section" id="sec-2-the-privilege-inheritance-trap"><div class="seminar__section-index">02</div><h2>The Privilege Inheritance Trap</h2><p>Here is the mechanism that makes this breach so dangerous. Ansible operates with some of the highest privileges in an IT stack. A single automation workflow can make changes across thousands of servers, network devices, and storage systems. If a malicious collection runs within that workflow, it doesn&#x27;t need to &#x27;hack&#x27; its way into your root account. It is already there. It is running *as* your root user because your CI/CD pipeline trusted the source.</p>
+<figure class="dgm-figure"><div class="dgm dgm--pipeline" data-diagram="pipeline" id="d20261229-dgm-1"><div class="dgm__desktop"><svg class="dgm__svg dgm__svg--desktop" role="img" viewBox="0 0 628 128" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261229-dgm-1-d-t d20261229-dgm-1-d-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261229-dgm-1-d-t">The Unintended Execution Path</title><desc id="d20261229-dgm-1-d-d">Code flows from registry to CI pipeline to production infrastructure, inheriting full admin privileges at each step.</desc><rect x="16" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="100.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Galaxy Registry</text><text x="100.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Compromised zero-day allows malicious c…</text><line x1="184" y1="64.0" x2="222" y2="64.0" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M230 64.0 l-9 -5 v10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="230" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="314.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">CI/CD Pipeline</text><text x="314.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Automatically pulls latest version, tru…</text><line x1="398" y1="64.0" x2="436" y2="64.0" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M444 64.0 l-9 -5 v10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="444" y="27" width="168" height="74" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="528.0" y="60.0" font-size="15" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Production Infra</text><text x="528.0" y="80.0" font-size="12" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace">Code executes with root/admin privilege…</text></svg></div><div class="dgm__mobile"><svg class="dgm__svg dgm__svg--mobile" role="img" viewBox="0 0 344 284" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" aria-labelledby="d20261229-dgm-1-m-t d20261229-dgm-1-m-d" xmlns="http://www.w3.org/2000/svg" focusable="false"><title id="d20261229-dgm-1-m-t">The Unintended Execution Path</title><desc id="d20261229-dgm-1-m-d">Code flows from registry to CI pipeline to production infrastructure, inheriting full admin privileges at each step.</desc><rect x="12" y="12" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="39.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Galaxy Registry</text><text x="28" y="58.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Compromised zero-day allows malicious c…</text><line x1="172.0" y1="72" x2="172.0" y2="104" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M172.0 112 l-5 -9 h10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="12" y="112" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="139.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">CI/CD Pipeline</text><text x="28" y="158.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Automatically pulls latest version, tru…</text><line x1="172.0" y1="172" x2="172.0" y2="204" stroke="var(--dgm-accent, #b5541f)" stroke-width="2"/><path d="M172.0 212 l-5 -9 h10 z" fill="var(--dgm-accent, #b5541f)"/><rect x="12" y="212" width="320" height="60" rx="8" fill="var(--dgm-box, #f4ecdf)" stroke="var(--dgm-line, #b9a894)" stroke-width="1.5"/><text x="28" y="239.0" font-size="17" font-weight="600" fill="var(--dgm-ink, #241a12)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Production Infra</text><text x="28" y="258.0" font-size="13" font-weight="400" fill="var(--dgm-muted, #6b5b4d)" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace">Code executes with root/admin privilege…</text></svg></div></div><figcaption>The trust flow: The registry is treated as a trusted source, but the code it serves is executable logic.</figcaption></figure>
+<p>The source notes that even version pinning is not a silver bullet. If you pinned to version 1.0.0, you might think you are safe. But if the registry itself is compromised, the *content* of that version could have been swapped, or the metadata could be manipulated to point to a malicious artifact. Version pinning protects against *unintended upgrades*, not against *registry compromise*.</p></section>
+<section class="seminar__section" id="sec-3-why-official-is-a-dangerous-word"><div class="seminar__section-index">03</div><h2>Why &#x27;Official&#x27; Is a Dangerous Word</h2><p>The word &#x27;official&#x27; does a lot of heavy lifting in our mental models. We assume that &#x27;official&#x27; means &#x27;vetted,&#x27; &#x27;secure,&#x27; and &#x27;static.&#x27; But in a dynamic code registry, &#x27;official&#x27; just means &#x27;the primary distribution channel.&#x27; It is a trust anchor, not a security boundary. The breach of Ansible Galaxy reveals that we have conflated *distribution* with *integrity*.</p>
+<p>Lava reported the compromise to Red Hat on December 26. Red Hat acknowledged it. The Ansible Community team confirmed the incident on December 28. The speed of the attacker’s activity raised the possibility that AI tools were used. This isn&#x27;t just a human error; it&#x27;s a systemic vulnerability in how we build our infrastructure. We are building castles on sand, and we are calling the sand &#x27;official.&#x27;</p></section>
+<section class="seminar__section" id="sec-4-the-verification-gap"><div class="seminar__section-index">04</div><h2>The Verification Gap</h2><p>The source recommends that organizations verify the integrity of downloaded collections using SHA-256 checksums. But here is the rub: a fresh download only shows what Galaxy serves *today*. If you saved the archive, you compare it with the checksum you recorded when you approved the release. If you kept only the installed files, you compare them with a trusted copy from an approved build. This is forensic accounting. It is slow, it is manual, and it is reactive.</p>
+<p>We need a shift from *post-hoc verification* to *pre-execution attestation*. The metric that matters is not just the checksum, but the *provenance*. Can you prove that the code that ran on your servers is the exact same code that was reviewed by your team? If the answer is &#x27;we trust the registry,&#x27; you are not secure. You are just lucky.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The breach isn&#x27;t a security failure; it&#x27;s a supply chain failure that exposes the absurdity of treating infrastructure-as-code repositories like static file storage. You are not downloading files. You are downloading *power*.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> A registry is not a library; it is a port. Libraries lend books. Ports let ships in. If you don&#x27;t inspect the cargo, you are not a reader; you are a smuggler.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> This analogy breaks because code can *act*, whereas books cannot. A malicious book might inspire you to do something bad, but a malicious collection can *do* the bad thing for you.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>Your CI/CD pipeline pulls dependencies from a central registry</dd><dt>Prefer</dt><dd>Treat every dependency as untrusted code that must be attested before execution, not just checksummed after download</dd><dt>Avoid</dt><dd>Assuming that &#x27;official&#x27; registries provide a security boundary against code injection</dd></dl></div>
+<p class="seminar__finish">Stop trusting the address. Start verifying the payload.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">Lava Uncovers Breach of Ansible’s Official Registry</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>
