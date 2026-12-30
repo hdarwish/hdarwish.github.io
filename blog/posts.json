@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "The C library is not a bedrock; it is a liability",
+    "category": null,
+    "tags": [
+      "security",
+      "glibc",
+      "linux",
+      "vulnerability"
+    ],
+    "excerpt": "For 26 years, a missing line of code in glibc allowed any local user to become root by simply changing the font of an error message. We treat foundational dependencies as immutable, but they are just code that forgot to clean up.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The C library is not a bedrock; it is a liability",
+    "social_teasers": {
+      "linkedin": "The C library is not a bedrock; it is a liability\n\nThe C library is not a bedrock; it is a liability\n\nhttps://hafs.dev/blog/2026-12-30.html\n\n#security #glibc #linux",
+      "x": "The C library is not a bedrock; it is a liability\nhttps://hafs.dev/blog/2026-12-30.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-30.html"
+  },
+  {
     "date": "2026-12-29",
     "title": "Your Infrastructure Trusts the Wrong Address",
     "category": null,
