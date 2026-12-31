@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "The binary on your server is a moving target",
+    "category": null,
+    "tags": [
+      "security",
+      "ai-ethics",
+      "supply-chain",
+      "telemetry"
+    ],
+    "excerpt": "Enterprise trust isn't broken by a single leak. It's eroded by the silent, unannounced rotation of telemetry binaries that makes auditing a cat-and-mouse game you can't win.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "The binary on your server is a moving target",
+    "social_teasers": {
+      "linkedin": "The binary on your server is a moving target\n\nThe binary on your server is a moving target\n\nhttps://hafs.dev/blog/2026-12-31.html\n\n#security #ai-ethics #supply-chain",
+      "x": "The binary on your server is a moving target\nhttps://hafs.dev/blog/2026-12-31.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2026-12-31.html"
+  },
+  {
     "date": "2026-12-30",
     "title": "The C library is not a bedrock; it is a liability",
     "category": null,
