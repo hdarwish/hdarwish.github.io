@@ -10,7 +10,7 @@
 
     function build(data) {
         first = Math.min(...data.posts.map((p) => num(p[0])));
-        const end = Math.max(...data.posts.map((p) => num(p[0])));
+        const end = Math.max(...data.posts.map((p) => num(p[0])), ...data.tube.map((v) => num(v[0])));
         days = Array.from({ length: end - first + 1 }, () => ({ posts: [], shorts: [], videos: [] }));
         data.posts.forEach((p) => days[num(p[0]) - first].posts.push(p));
         data.tube.forEach((v) => { const d = days[num(v[0]) - first]; if (d) d[v[1] ? 'videos' : 'shorts'].push(v); });
@@ -35,22 +35,25 @@
     const needle = () => strip.clientWidth * parseFloat(getComputedStyle(strip).getPropertyValue('--needle')) / 100;
     const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } return a; };
 
+    const watch = (v) => 'https://www.youtube.com/' + (v[1] ? 'watch?v=' : 'shorts/') + v[2];
+
     function show(i) {
         i = Math.max(0, Math.min(days.length - 1, i));
         if (i === at) return;
         at = i;
-        const d = days[i], p = d.posts[0], time = $('#r-day'), title = $('#r-post');
+        const d = days[i], p = d.posts[0], v = d.videos[0] || d.shorts[0], time = $('#r-day'), title = $('#r-post');
         time.dateTime = new Date((first + i) * MS).toISOString().slice(0, 10);
         time.textContent = say(first + i, LONG);
         if (p) { title.textContent = p[1]; title.href = 'blog/' + (p[2] || p[0]) + '.html'; }
+        else if (v) { title.textContent = v[3]; title.href = watch(v); }
         else { title.textContent = 'A missed beat'; title.removeAttribute('href'); }
         $('#r-tube').replaceChildren(...[
             ...d.posts.slice(1).map((q) => ['Also: ', 'blog/' + (q[2] || q[0]) + '.html', q[1]]),
-            ...d.videos.map((v) => ['Video: ', 'https://www.youtube.com/watch?v=' + v[2], v[3]]),
-            ...d.shorts.map((v) => ['Short: ', 'https://www.youtube.com/shorts/' + v[2], v[3]]),
+            ...d.videos.map((t) => ['Video: ', watch(t), t[3]]),
+            ...d.shorts.map((t) => ['Short: ', watch(t), t[3]]),
         ].slice(0, 3).map(([kind, href, text]) => { const li = document.createElement('li'); li.append(kind, link(href, text)); return li; }));
         strip.setAttribute('aria-valuenow', i);
-        strip.setAttribute('aria-valuetext', say(first + i, LONG) + ': ' + (p ? p[1] : 'a missed beat'));
+        strip.setAttribute('aria-valuetext', say(first + i, LONG) + ': ' + (p ? p[1] : v ? v[3] : 'a missed beat'));
         $('#first').disabled = i === 0;
         $('#today').disabled = i === days.length - 1;
     }
@@ -73,6 +76,7 @@
         };
         running = requestAnimationFrame(tick);
     }
+    new IntersectionObserver(([e]) => { if (running && !e.isIntersecting) { stop(); go(days.length - 1, 'instant'); } }).observe(strip);
     function stop() { cancelAnimationFrame(running); running = 0; quiet = false; }
 
     let held = null;
@@ -114,12 +118,14 @@
         strip.setAttribute('aria-valuemax', days.length - 1);
     }
     function start(data) { build(data); draw(); sum(); }
+    $('.top').classList.add('live');
     start(PULSE);
     if (calm.matches) { show(days.length - 1); go(days.length - 1); } else run();
     new ResizeObserver(() => { const keep = at; draw(); if (!running) { strip.scrollLeft = keep * DAY; } }).observe(strip);
     addEventListener('fresh', (e) => {
-        const { posts, tube } = e.detail, newest = posts[0]?.date;
-        if (!newest || num(newest) <= first + days.length - 1) return;
+        const { posts, tube } = e.detail;
+        const had = days.reduce((n, d) => n + d.posts.length + d.shorts.length + d.videos.length, 0);
+        if (posts.length + tube.length <= had) return;
         $$('.days li').forEach((li) => {
             const v = tube.find((t) => t.kind === 'short' && t.date === $('time', li).dateTime);
             const parts = $$(':scope > :not(.sh)', li);

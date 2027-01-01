@@ -26,6 +26,7 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; } img
 #mode { background: var(--raised); border: 0; border-radius: 10px; padding: 0 1rem; min-height: 2.75rem; } #mode:hover { color: var(--red); }
 
 /* ---- the strip ---- */
+.top:not(.live) .monitor, .top:not(.live) .how { visibility: hidden; }
 .intro { display: grid; grid-template-columns: auto minmax(0, 36rem); gap: 1rem clamp(2rem, 5vw, 5rem); align-items: end; justify-content: space-between; padding: clamp(1rem, 2.4vw, 2rem) var(--side) clamp(1.25rem, 2.4vw, 2rem); }
 .intro h1 { font-size: clamp(3.1rem, 7.6vw, 7.5rem); line-height: .92; letter-spacing: -.05em; }
 .monitor { position: relative; --needle: 64%; --day: 58px; --tall: clamp(190px, 35svh, 360px); background: var(--paper); border-block: 2px solid var(--grid-5); }
@@ -64,5 +65,5 @@ footer { padding-bottom: 4rem; } .ways { display: flex; flex-wrap: wrap; align-i
     .intro, .reading, .trip, .about, .consult { grid-template-columns: minmax(0, 1fr); } .reading { min-height: 0; } .map { position: static; } .card, .card.wide, .card.half, .card.side, .stack { grid-column: 1 / -1; }
     .days li { grid-template-columns: minmax(0, 1fr); gap: .35rem; } .days .sh { grid-column: 1; margin-top: .5rem; } .pic video { max-width: 15rem; } .quiz, .ask { min-height: 0; }
 }
-@media (max-width: 600px) { .nav .home, .links [href^="services"] { display: none; } .nav { gap: 1rem; } .links { margin: 0 auto 0 0; gap: 1rem; } .monitor { --needle: 60%; --tall: 190px; } .legend { position: static; padding: .1rem var(--side) .5rem; justify-content: space-between; } .reading .now { min-height: 9.5rem; } .skills div { grid-template-columns: minmax(0, 1fr); } .stop text { font-size: 38px; } .intro h1 { font-size: 15.4vw; white-space: nowrap; } }
+@media (max-width: 600px) { .nav .home, .links [href*="services/"] { display: none; } .nav { gap: .6rem; } .links { margin: 0 auto 0 0; gap: clamp(.55rem, 3.4vw, 1rem); } #mode { padding: 0 .75rem; } .monitor { --needle: 60%; --tall: 190px; } .legend { position: static; padding: .1rem var(--side) .5rem; justify-content: space-between; } .reading .now { min-height: 9.5rem; } .skills div { grid-template-columns: minmax(0, 1fr); } .stop text { font-size: 38px; } .intro h1 { font-size: 15.4vw; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
