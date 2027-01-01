@@ -3,7 +3,7 @@
 (function () {
     const { $, $$, calm, animate } = home;
     const data = JSON.parse($('#boxes').textContent);
-    const stage = $('.stage'), plan = $('#plan'), panel = $('.panel');
+    const view = $('.view'), plan = $('#plan'), panel = $('.panel');
     const typed = $('.typed'), heard = $('.heard'), open = $('#open'), knock = $('#knock');
     const boxes = Object.fromEntries($$('[data-box]').map((b) => [b.dataset.box, b]));
     const wires = $$('[data-wire]'), total = Object.keys(boxes).length;
@@ -52,13 +52,18 @@
     }
     for (const k in boxes) {
         const b = boxes[k];
-        let wasChosen = false;
+        let wasChosen = false, touch = false;
         b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') choose(k); });
-        b.addEventListener('pointerdown', () => { wasChosen = chosen === k; });
-        b.addEventListener('focus', () => choose(k));
+        b.addEventListener('pointerdown', (e) => { wasChosen = chosen === k; touch = e.pointerType !== 'mouse'; });
+        b.addEventListener('focus', () => {
+            choose(k);
+            if (at !== 'all' && b.matches(':focus-visible')) { at = data[k].on; to = frame(spot[at]); if (calm.matches) look(cam = to); else wake(); }
+        });
         // The first tap tells, the second one opens. A mouse has already pointed.
         b.addEventListener('click', (e) => {
-            if (busy || (e.pointerType === 'touch' && !wasChosen)) {
+            const first = touch && !wasChosen;
+            touch = false;
+            if (busy || first) {
                 e.preventDefault();
                 choose(k);
                 if (at !== 'all') $('#p-' + k).scrollIntoView();
@@ -72,17 +77,15 @@
         if (busy) return;
         if (!chosen) choose('herald');
         busy = true;
-        knock.disabled = true;
+        knock.setAttribute('aria-disabled', 'true');
         const key = chosen, b = boxes[key], name = data[key].n, mine = wires.filter((w) => w.classList.contains('on'));
-        const log = [[name + ' is gone.', 'bad']];
+        write([[name + ' is gone.', 'bad'], ['A demonstration. Nothing real went down.']]);
         b.classList.add('hit');
-        write(log);
         await wait(450);
         b.classList.add('down');
         mine.forEach((w) => w.classList.replace('on', 'cut'));
         await wait(1100);
-        log.push(['The plan has ' + total + ' boxes. ' + (total - 1) + ' are standing. 1 to add.']);
-        write(log.slice(-1));
+        write([['The plan has ' + total + ' boxes. ' + (total - 1) + ' are standing. 1 to add.']]);
         b.classList.add('planned');
         await wait(1900);
         b.classList.remove('hit', 'down');
@@ -90,10 +93,10 @@
         void b.getBoundingClientRect();
         b.classList.remove('above', 'planned');
         mine.forEach((w) => w.classList.replace('cut', 'on'));
-        write([[name + ' is back. ' + total + ' of ' + total + ' standing, and nothing else stopped.', 'good'], ['A demonstration. Nothing real went down.']]);
+        write([[name + ' is back. ' + total + ' of ' + total + ' standing; nothing else stopped.', 'good']]);
         await wait(700);
         busy = false;
-        knock.disabled = false;
+        knock.removeAttribute('aria-disabled');
     });
 
     // ---- the camera follows the area being read ----
@@ -102,17 +105,17 @@
     $$('[data-plate]').forEach((g) => { const r = g.getBBox(); spot[g.dataset.plate] = [r.x + r.width / 2, r.y + r.height / 2 - 18, r.width + 70, r.height + 95]; });
     let cam = null, to = null, at = '';
     function frame([cx, cy, w, h]) {
-        const r = stage.clientWidth / stage.clientHeight;
+        const r = view.clientWidth / view.clientHeight;
         const W = Math.max(w, h * r), H = W / r;
         return [cx - W / 2, cy - H / 2, W, H];
     }
     function look(v) {
         plan.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
-        const u = v[2] / stage.clientWidth;
+        const u = v[2] / view.clientWidth;
         plan.style.setProperty('--u', u.toFixed(3));
         plan.classList.toggle('far', u > 1.75);
     }
-    const wake = animate(stage, (dt) => {
+    const wake = animate(view, (dt) => {
         if (!cam || !to) return false;
         const k = 1 - Math.exp(-dt / 210);
         cam = cam.map((n, i) => n + (to[i] - n) * k);
@@ -130,7 +133,7 @@
         if (jump || calm.matches) { cam = to; look(cam); } else wake();
     }
     addEventListener('scroll', () => aim(), { passive: true });
-    new ResizeObserver(() => aim(true)).observe(stage);
+    new ResizeObserver(() => aim(true)).observe(view);
     aim(true);
 
     addEventListener('fresh', (e) => { const p = e.detail.posts[0]; if (p) data.journal.t = 'A new note most mornings. Latest: ' + p.title.replace(/[.?!]$/, ''); });
