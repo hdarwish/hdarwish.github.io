@@ -60,6 +60,7 @@ class El {
 }
 
 let page;
+let selection = '';
 function load() {
   const doc = new El('document');
   const wrap = new El('journey-map-wrap', { id: 'journey-map-wrap' }, doc);
@@ -84,6 +85,7 @@ function load() {
     requestAnimationFrame: (fn) => frames.push(fn),
     IntersectionObserver: class { observe() {} unobserve() {} },
     setTimeout,
+    getSelection: () => selection,
   });
   const fire = (el, type, props = {}) => {
     let stopped = false;
@@ -161,6 +163,38 @@ test('a click inside the card keeps it open', () => {
   OPEN['a click'](p, 'dubai');
   p.fire(p.card.dubai, 'click');
   assert.deepStrictEqual(shown(p), ['dubai']);
+});
+
+test('a double-click opens the card, wherever its second click lands', () => {
+  for (const second of ['city', 'map']) {
+    const p = load();
+    p.fire(p.city.cairo, 'click', { detail: 1 });
+    p.fire(second === 'city' ? p.city.cairo : p.svg, 'click', { detail: 2 });
+    assert.deepStrictEqual(shown(p), ['cairo'], 'second click on the ' + second);
+  }
+});
+
+test('dragging a selection out of the card keeps it open, and the next click outside closes it', () => {
+  for (const next of ['svg', 'outside']) {
+    const p = load();
+    OPEN['a click'](p, 'cairo');
+    p.fire(p.card.cairo, 'pointerdown');
+    p.fire(p.svg, 'click', { detail: 1 });
+    assert.deepStrictEqual(shown(p), ['cairo']);
+    p.fire(p[next], 'pointerdown');
+    p.fire(p[next], 'click', { detail: 1 });
+    assert.deepStrictEqual(shown(p), []);
+  }
+});
+
+test('a click outside closes the card while text is selected', () => {
+  const p = load();
+  OPEN['a click'](p, 'london');
+  selection = 'London';
+  p.fire(p.svg, 'pointerdown');
+  p.fire(p.svg, 'click', { detail: 1 });
+  selection = '';
+  assert.deepStrictEqual(shown(p), []);
 });
 
 test('choosing another city swaps the card', () => {

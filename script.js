@@ -192,6 +192,7 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     cities.forEach(city => {
         city.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (e.detail > 1) return; // a double-click would close it again
             zoomToCity(city.getAttribute('data-city'));
         });
         city.addEventListener('keydown', (e) => {
@@ -214,15 +215,20 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     });
 
     // Click outside the card to zoom out. The map needs its own listener:
-    // iOS does not pass a tap on it up to the document.
+    // iOS does not pass a tap on it up to the document. Dragging a selection
+    // out of the card, or double-clicking a city, also ends in a click outside.
+    let pressedInCard = false;
+    document.addEventListener('pointerdown', (e) => { pressedInCard = !!e.target.closest('.journey-card'); });
     function closeOutside(e) {
-        if (activeCity && !e.target.closest('.journey-city, .journey-card')) zoomOut();
+        if (!activeCity || pressedInCard || e.detail > 1 || e.target.closest('.journey-city, .journey-card')) return;
+        zoomOut();
     }
     svg.addEventListener('click', closeOutside);
     document.addEventListener('click', closeOutside);
 
     // Escape key
     document.addEventListener('keydown', (e) => {
+        pressedInCard = false;
         if (e.key === 'Escape' && activeCity) zoomOut();
     });
 
