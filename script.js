@@ -225,12 +225,44 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     }
 })();
 
-/* Theme cycling is owned by theme.js (single source of truth, 9-theme set,
-   'portfolio-theme' key, top-right #theme-cycle switcher) on every page
-   that loads script.js (index.html, blog.html). The old v1 5-theme cycler
-   that used to live here was removed: its .thm/__setTheme guard no longer
-   fired once the dedicated theme-row was removed, so it double-advanced the
-   theme on every click by binding a second listener to the same button. */
+// Theme button for pages without theme.js: /hire, /services and the other
+// side pages, plus older posts. They keep their choice under 'theme'.
+(function() {
+    if (window.__theme) return;
+
+    var themes = [
+        { id: 'dark',  icon: '🌑', name: 'dark' },
+        { id: 'light', icon: '🌞', name: 'light' },
+        { id: 'eink',  icon: '📰', name: 'eink' },
+        { id: 'xterm', icon: '💻', name: 'xterm' },
+        { id: 'drunk', icon: '🥴', name: 'drunk' }
+    ];
+
+    var saved = localStorage.getItem('theme') || 'dark';
+    var idx = Math.max(0, themes.findIndex(function(t) { return t.id === saved; }));
+    if (idx === -1) idx = 0;
+    document.documentElement.setAttribute('data-theme', themes[idx].id);
+
+    var btn = document.getElementById('theme-cycle');
+    if (!btn) return;
+
+    var iconEl = btn.querySelector('.theme-icon');
+    var nameEl = btn.querySelector('.theme-name');
+
+    function update() {
+        if (iconEl) iconEl.textContent = themes[idx].icon;
+        if (nameEl) nameEl.textContent = themes[idx].name;
+    }
+
+    update();
+
+    btn.addEventListener('click', function() {
+        idx = (idx + 1) % themes.length;
+        document.documentElement.setAttribute('data-theme', themes[idx].id);
+        localStorage.setItem('theme', themes[idx].id);
+        update();
+    });
+})();
 
 /* ------------------------------------------------------------------------
    UTM attribution beacon  (card t_8af9487b, 2026-08-16)
