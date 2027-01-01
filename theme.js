@@ -21,9 +21,8 @@
        users' choice survives).
      - An explicit ?theme= query param wins and is persisted, so
        themed preview links work.
-   Default: 'lumen' (paper-and-ink editorial, light). 'lumen-ink' is its
-   dark companion (OS dark visitors / dark-preferring users pick it; it is
-   in the switcher cycle so it is one tap away).
+   Default: 'lumen', or 'lumen-ink' when the system is dark. The inline
+   head scripts in index.html and blog.html must pick the same default.
    ============================================================ */
 (function () {
     'use strict';
@@ -45,7 +44,7 @@
         { id: 'xterm',     label: 'XTERM',     icon: '💻' },
         { id: 'drunk',     label: 'DRUNK',     icon: '🥴' }
     ];
-    var DEFAULT = 'lumen';
+    var DEFAULT = matchMedia('(prefers-color-scheme: dark)').matches ? 'lumen-ink' : 'lumen';
 
     function validIds() {
         return THEMES.map(function (t) { return t.id; });

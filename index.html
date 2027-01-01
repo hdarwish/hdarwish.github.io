@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="lumen">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,14 +35,14 @@
                 t = localStorage.getItem(T);
             }
         } catch (e) {}
-        if (valid.indexOf(t) === -1) t = 'lumen';
+        if (valid.indexOf(t) === -1) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'lumen-ink' : 'lumen';
         document.documentElement.setAttribute('data-theme', t);
     })();
     </script>
     <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;600&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="v2.css">
     <style>
     /* ============================================================
@@ -424,8 +424,6 @@
         letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);
     }
 
-    /* no-js fallback: :root already carries the default (seminar) palette. */
-
     /* ---- scroll fade-in (safe: only hidden when .pre is present) -------- */
     .fade-in.pre { opacity: 0; transform: translateY(14px); }
     .fade-in { transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -456,8 +454,8 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="theme-cycle" id="theme-cycle" aria-label="Switch theme" title="Switch theme">
-                <span class="theme-icon">🌑</span>
-                <span class="theme-name">dark</span>
+                <span class="theme-icon">📜</span>
+                <span class="theme-name">LUMEN</span>
             </button>
         </div>
     </nav>

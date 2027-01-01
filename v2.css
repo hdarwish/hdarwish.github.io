@@ -53,10 +53,8 @@
    rhythm. Switching = swapping one data-theme attribute.
    ============================================================ */
 
-/* ---- Default fallback: SEMINAR palette on :root -------------------
-   Hafs keeps Seminar as the default. :root carries the fallback so a
-   no-js / pre-boot paint is already dark (seminar), not a paper flash.
-   The full [data-theme="seminar"] block below is the same palette. */
+/* ---- Fallback on :root: SEMINAR palette ----
+   Only used without data-theme; the pages ship with "lumen" set. */
 :root {
   --bg:          #161009;
   --bg-raised:   #1e160c;
@@ -476,17 +474,7 @@
     repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(110,200,255,0.07) 38px, rgba(110,200,255,0.07) 40px);
 }
 
-/* ---- LUMEN — paper-and-ink editorial (jonathanlhuang.com/llms) ----------
-   THE DEFAULT (light). Literary paper-and-ink: warm near-white paper ground,
-   warm near-black ink, ONE saturated blue as the sole accent, Newsreader
-   serif for body + display, IBM Plex Mono kickers, flat surfaces (no card
-   shadow), narrow prose measure. Its dark companion is [data-theme="lumen-ink"]
-   below (option (b) — two explicit themes; the reference used CSS light-dark(),
-   but we ship the explicit-pair form so the OS-following dark variant is
-   guaranteed across engines).
-   Exact reference values: paper #fefdfb / ink #222220 / muted #686761 /
-   interactive #224fe4; type body 19/30, section head 22/30, title 28/36.
-   The 9 other theme blocks are untouched. */
+/* ---- LUMEN — paper and ink, after jonathanlhuang.com/llms. The default. */
 [data-theme="lumen"] {
   --bg:          #fefdfb;   /* paper ground */
   --bg-raised:   #f5f1e9;   /* hover / lifted surfaces */
@@ -495,7 +483,7 @@
   --ink:         #222220;   /* primary text */
   --ink-strong:  #191917;   /* headings */
   --ink-soft:    #686761;   /* secondary / muted */
-  --ink-faint:   #8c8a83;   /* tertiary / labels */
+  --ink-faint:   #686761;   /* tertiary / labels */
   --accent:      #224fe4;   /* the sole interactive blue */
   --accent-soft: rgba(34, 79, 228, 0.08);
   --btn-fg:      #fefdfb;
@@ -524,17 +512,14 @@
   /* status badges: accent blue for live, muted grays otherwise */
   --st-live:      #224fe4;
   --st-oss:       #4a5568;
-  --st-building:  #686761;
+  --st-building:  #5f5e58;
   --st-offer:     #4a5568;
-  --st-waitlist:  #8c8a83;
+  --st-waitlist:  #5f5e58;
 
   --bg-texture: none;
 }
 
-/* ---- LUMEN-INK — dark companion to LUMEN ------------------------------
-   Same paper-and-ink editorial, dark: near-black ground #191a1c, warm
-   off-white ink #edebe6, muted #b3b2ac, periwinkle interactive #8eadff
-   (the reference dark values). Same Newsreader / IBM Plex Mono type. */
+/* ---- LUMEN-INK — lumen for dark systems ---- */
 [data-theme="lumen-ink"] {
   --bg:          #191a1c;   /* near-black paper */
   --bg-raised:   #222327;
@@ -570,10 +555,24 @@
   --st-oss:       #9aa3b2;
   --st-building:  #b3b2ac;
   --st-offer:     #9aa3b2;
-  --st-waitlist:  #94938d;
+  --st-waitlist:  #b3b2ac;
 
   --bg-texture: none;
 }
+
+/* Reading text in both lumen themes; grids and cards keep their own width. */
+[data-theme^="lumen"] :is(
+  .hero-definition, .about-text p, .timeline-details li, .consulting-content p,
+  .contact-box > p, .project-card > p:not(.project-what),
+  .journal-hero__deck, .post-card__deck
+) {
+  font-size: var(--body-size);
+  line-height: var(--body-lh);
+  max-width: var(--measure);
+}
+/* One more line, so the larger text shows as much of each summary. */
+[data-theme^="lumen"] .post-card__deck { -webkit-line-clamp: 3; }
+[data-theme^="lumen"] .about-stats { align-self: start; }
 
 /* Drunk wobble (v1 chaos). Gated behind the theme so it never runs
    under any other theme; reduced-motion kills it via the :root rule. */
