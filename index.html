@@ -210,40 +210,45 @@
     .journey-landmass { stroke: var(--line-strong); }
     .journey-flight-path, .journey-flight-seg { stroke: var(--accent); }
     .journey-dot, .journey-dot-glow, .journey-dot-pulse { fill: var(--accent); }
+    .journey-city { cursor: pointer; outline: none; }
+    .journey-city:focus-visible .journey-dot { stroke: var(--ink-strong); stroke-width: 2.5; }
+    /* Abu Dhabi's glow lies over Dubai's dot. */
+    .journey-city-current .journey-dot-glow { pointer-events: none; }
     .journey-label {
         fill: var(--ink-soft); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em;
     }
     @media (max-width: 760px) { .journey-map-wrap { display: none; } }
     .journey-card-overlay {
-        position: absolute; inset: 0; display: none; pointer-events: none;
+        position: absolute; inset: 0; pointer-events: none;
     }
     .journey-card {
-        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        width: min(26rem, 92%); max-height: 86%; overflow: auto;
+        display: none; position: absolute; top: 50%; right: 4%; transform: translateY(-50%);
+        width: min(28rem, 50%); max-height: min(90%, calc(100vh - 6.5rem)); overflow: auto;
+        scroll-margin: 5rem 0 1rem;
         background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 6px;
-        box-shadow: 0 18px 50px rgba(0,0,0,0.45); padding: 1.4rem 1.5rem; pointer-events: auto;
+        box-shadow: var(--card-shadow); padding: 1.4rem 1.5rem; pointer-events: auto;
     }
-    .journey-card[data-open="true"] { display: block; }
+    .journey-card.visible { display: block; }
     .journey-card-close {
-        position: absolute; top: 0.6rem; right: 0.8rem; background: none; border: 0;
-        color: var(--ink-soft); font-size: 1.4rem; line-height: 1; cursor: pointer;
+        position: absolute; top: 0.2rem; right: 0.4rem; background: none; border: 0;
+        color: var(--ink-soft); font-size: 1.4rem; line-height: 1; padding: 0.4rem 0.7rem; cursor: pointer;
     }
     .journey-card-close:hover { color: var(--accent); }
     .journey-card-header {
         display: flex; align-items: baseline; justify-content: space-between;
-        border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 1rem;
+        border-bottom: 1px solid var(--line); padding: 0 1.6rem 0.7rem 0; margin-bottom: 1rem;
     }
     .journey-card-city { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--ink-strong); }
-    .journey-card-years { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--kicker); }
+    .journey-card-years { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); }
     .journey-card-role { margin-bottom: 1.3rem; }
     .journey-card-role h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 0.2rem; }
     .journey-card-company { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); display: block; }
-    .journey-card-period { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-faint); display: block; margin: 0.2rem 0 0.5rem; }
+    .journey-card-period { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); display: block; margin: 0.2rem 0 0.5rem; }
     .journey-card-role p { font-size: 0.92rem; color: var(--ink-soft); margin: 0.4rem 0 0; line-height: 1.6; }
     .journey-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
     .journey-card-tags span {
         font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
-        padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-faint); background: var(--bg-raised);
+        padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-soft); background: var(--bg-raised);
     }
     /* mobile journey */
     .journey-mobile { display: none; }
@@ -259,10 +264,10 @@
     .journey-mobile-current { border-color: var(--accent); }
     .journey-mobile-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-bottom: 0.7rem; }
     .journey-mobile-city { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink-strong); }
-    .journey-mobile-period { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--kicker); display: block; margin: 0.15rem 0 0.8rem; }
+    .journey-mobile-period { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); display: block; margin: 0.15rem 0 0.8rem; }
     .journey-mobile-role { margin-bottom: 0.9rem; }
     .journey-mobile-role strong { font-family: var(--font-display); font-weight: 700; color: var(--ink-strong); display: block; }
-    .journey-mobile-role span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-faint); display: block; margin: 0.1rem 0 0.35rem; }
+    .journey-mobile-role span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-soft); display: block; margin: 0.1rem 0 0.35rem; }
     .journey-mobile-role p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; line-height: 1.55; }
     .journey-mobile-connector { flex: 0 0 24px; align-self: center; height: 1px; background: var(--line-strong); }
 
@@ -519,7 +524,7 @@
 
         <!-- Desktop: Interactive SVG Map -->
         <div class="journey-map-wrap" id="journey-map-wrap">
-            <svg id="journey-map" class="journey-map" viewBox="0 0 1000 556" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map showing career journey from Cairo to London to Dubai to Abu Dhabi">
+            <svg id="journey-map" class="journey-map" viewBox="0 0 1000 556" preserveAspectRatio="xMidYMid meet" role="group" aria-label="World map showing career journey from Cairo to London to Dubai to Abu Dhabi">
                 <defs>
                     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                         <feGaussianBlur stdDeviation="4" result="blur"/>
@@ -662,7 +667,7 @@
 
             <!-- Experience cards overlay -->
             <div class="journey-card-overlay" id="journey-card-overlay">
-                <div class="journey-card" id="journey-card-cairo" data-city="cairo">
+                <div class="journey-card" id="journey-card-cairo" data-city="cairo" role="dialog" aria-label="Cairo">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Cairo</span>
@@ -688,7 +693,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-london" data-city="london">
+                <div class="journey-card" id="journey-card-london" data-city="london" role="dialog" aria-label="London">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">London</span>
@@ -705,7 +710,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-dubai" data-city="dubai">
+                <div class="journey-card" id="journey-card-dubai" data-city="dubai" role="dialog" aria-label="Dubai">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Dubai</span>
@@ -731,7 +736,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-abudhabi" data-city="abudhabi">
+                <div class="journey-card" id="journey-card-abudhabi" data-city="abudhabi" role="dialog" aria-label="Abu Dhabi">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Abu Dhabi</span>

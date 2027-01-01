@@ -55,6 +55,7 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     const flightPath = document.getElementById('flight-path');
     let activeCity = null;
     let animationTriggered = false;
+    let zoomRun = 0;
 
     // City center coordinates in SVG space
     const cityCoords = {
@@ -134,17 +135,25 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
             }
         });
 
-        // Smooth viewBox zoom
+        const card = document.getElementById('journey-card-' + cityId);
+        card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        card.querySelector('.journey-card-close').focus({ preventScroll: true });
+
+        // Smooth viewBox zoom, with the city to the left of its card
         const coords = cityCoords[cityId];
         if (coords) {
-            const zoomW = 400, zoomH = 250;
-            const vx = Math.max(0, Math.min(coords.x - zoomW / 2, 1000 - zoomW));
+            const zoomW = 400, zoomH = 222.4;
+            const vx = coords.x - zoomW * 0.25;
             const vy = Math.max(0, Math.min(coords.y - zoomH / 2, 556 - zoomH));
             animateViewBox(svg, vx, vy, zoomW, zoomH, 500);
         }
     }
 
     function zoomOut() {
+        const card = document.getElementById('journey-card-' + activeCity);
+        if (card.contains(document.activeElement)) {
+            svg.querySelector('[data-city="' + activeCity + '"]').focus({ preventScroll: true });
+        }
         activeCity = null;
         mapWrap.classList.remove('zoomed');
 
@@ -164,8 +173,10 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
         const vb = svgEl.viewBox.baseVal;
         const sx = vb.x, sy = vb.y, sw = vb.width, sh = vb.height;
         const start = performance.now();
+        const run = ++zoomRun;
 
         function tick(now) {
+            if (run !== zoomRun) return;
             const t = Math.min((now - start) / duration, 1);
             const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; // easeInOut
             vb.x = sx + (tx - sx) * ease;
@@ -202,12 +213,13 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
         }
     });
 
-    // Click on SVG background to zoom out
-    svg.addEventListener('click', (e) => {
-        if (activeCity && !e.target.closest('.journey-city')) {
-            zoomOut();
-        }
-    });
+    // Click outside the card to zoom out. The map needs its own listener:
+    // iOS does not pass a tap on it up to the document.
+    function closeOutside(e) {
+        if (activeCity && !e.target.closest('.journey-city, .journey-card')) zoomOut();
+    }
+    svg.addEventListener('click', closeOutside);
+    document.addEventListener('click', closeOutside);
 
     // Escape key
     document.addEventListener('keydown', (e) => {
