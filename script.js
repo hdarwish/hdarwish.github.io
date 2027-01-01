@@ -228,7 +228,8 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
 // Theme button for pages without theme.js: /hire, /services and the other
 // side pages, plus older posts. They keep their choice under 'theme'.
 (function() {
-    if (window.__theme) return;
+    // .thm: the previous home page, which a browser can still have cached.
+    if (window.__theme || document.querySelector('.thm')) return;
 
     var themes = [
         { id: 'dark',  icon: '🌑', name: 'dark' },
