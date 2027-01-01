@@ -56,12 +56,13 @@
     function fill(kind, items) {
         const slots = $$('[data-' + kind + ']');
         const newest = slots.map((s) => $('time', s).dateTime).sort().pop();
-        if (!newest || !items[0] || items[0].date <= newest) return;
+        if (!newest || !items[0] || items[0].date < newest) return;
         slots.forEach((slot) => {
             const it = items[+slot.dataset[kind]];
-            if (!it) return;
+            const a = slot.matches('a') ? slot : $('a', slot);
+            if (!it || a.getAttribute('href') === it.url) return;
             $('[data-t]', slot).textContent = it.title;
-            (slot.matches('a') ? slot : $('a', slot)).href = it.url;
+            a.href = it.url;
             $$('time', slot).forEach((t) => { t.dateTime = it.date; t.textContent = day(it.date); });
             const x = $('[data-x]', slot), img = $('img', slot);
             if (x) x.textContent = it.excerpt || '';

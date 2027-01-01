@@ -73,7 +73,7 @@
     sheet.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.target.closest('.out')) follow(e); });
     lens.addEventListener('pointerdown', (e) => { lens.setPointerCapture(e.pointerId); });
     lens.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && lens.hasPointerCapture(e.pointerId)) follow(e); });
-    // The lens sits on top of the links it reads, so a plain click goes through.
+    // On touch the lens sits on top of the links it reads, so a tap goes through.
     lens.addEventListener('click', (e) => {
         lens.style.pointerEvents = 'none';
         const a = document.elementFromPoint(e.clientX, e.clientY)?.closest('a');
