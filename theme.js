@@ -21,16 +21,20 @@
        users' choice survives).
      - An explicit ?theme= query param wins and is persisted, so
        themed preview links work.
-   Default: 'seminar' (Hafs keeps it).
+   Default: 'lumen' (paper-and-ink editorial, light). 'lumen-ink' is its
+   dark companion (OS dark visitors / dark-preferring users pick it; it is
+   in the switcher cycle so it is one tap away).
    ============================================================ */
 (function () {
     'use strict';
 
     var KEY = 'portfolio-theme';
 
-    // Single source of truth: the 9-theme set, in cycle order.
-    // Cycle: seminar → swiss → paper → blueprint → dark → light → eink → xterm → drunk
+    // Single source of truth: the 11-theme set, in cycle order.
+    // Cycle: lumen → lumen-ink → seminar → swiss → paper → blueprint → dark → light → eink → xterm → drunk
     var THEMES = [
+        { id: 'lumen',     label: 'LUMEN',     icon: '📜' },
+        { id: 'lumen-ink', label: 'LUMEN·INK', icon: '🌙' },
         { id: 'seminar',   label: 'SEMINAR',   icon: '◑' },
         { id: 'swiss',     label: 'SWISS',     icon: '◼' },
         { id: 'paper',     label: 'PAPER',     icon: '▤' },
@@ -41,7 +45,7 @@
         { id: 'xterm',     label: 'XTERM',     icon: '💻' },
         { id: 'drunk',     label: 'DRUNK',     icon: '🥴' }
     ];
-    var DEFAULT = 'seminar';
+    var DEFAULT = 'lumen';
 
     function validIds() {
         return THEMES.map(function (t) { return t.id; });

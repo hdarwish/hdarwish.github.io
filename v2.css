@@ -476,6 +476,105 @@
     repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(110,200,255,0.07) 38px, rgba(110,200,255,0.07) 40px);
 }
 
+/* ---- LUMEN — paper-and-ink editorial (jonathanlhuang.com/llms) ----------
+   THE DEFAULT (light). Literary paper-and-ink: warm near-white paper ground,
+   warm near-black ink, ONE saturated blue as the sole accent, Newsreader
+   serif for body + display, IBM Plex Mono kickers, flat surfaces (no card
+   shadow), narrow prose measure. Its dark companion is [data-theme="lumen-ink"]
+   below (option (b) — two explicit themes; the reference used CSS light-dark(),
+   but we ship the explicit-pair form so the OS-following dark variant is
+   guaranteed across engines).
+   Exact reference values: paper #fefdfb / ink #222220 / muted #686761 /
+   interactive #224fe4; type body 19/30, section head 22/30, title 28/36.
+   The 9 other theme blocks are untouched. */
+[data-theme="lumen"] {
+  --bg:          #fefdfb;   /* paper ground */
+  --bg-raised:   #f5f1e9;   /* hover / lifted surfaces */
+  --bg-card:     #f7f4ec;   /* card / figure paper */
+  --nav-bg:      #fefdfb;
+  --ink:         #222220;   /* primary text */
+  --ink-strong:  #191917;   /* headings */
+  --ink-soft:    #686761;   /* secondary / muted */
+  --ink-faint:   #8c8a83;   /* tertiary / labels */
+  --accent:      #224fe4;   /* the sole interactive blue */
+  --accent-soft: rgba(34, 79, 228, 0.08);
+  --btn-fg:      #fefdfb;
+  --line:        #e4e0d6;   /* hairlines, dividers */
+  --line-strong: #d5d0c5;   /* interactive borders */
+  --kicker:      #224fe4;   /* mono kicker labels */
+  --code-bg:     #f0ece2;
+  --code-ink:    #224fe4;
+  /* flat surfaces — editorial has no card shadows */
+  --card-shadow: none;
+
+  /* reference type: Newsreader body + display, IBM Plex Mono kickers */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body:    'Newsreader', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* reference sizes: body 19/30, section head 22/30, page title 28/36 */
+  --hero-size:  clamp(2rem, 4vw, 2.2rem);       /* page title 28px/36px */
+  --hero-lh:    1.28;
+  --hero-ls:    -0.01em;
+  --title-size: clamp(1.375rem, 2.2vw, 1.5rem); /* section head 22px/30px */
+  --h2-size:    1.375rem;
+  --body-size:  1.1875rem;                      /* body 19px */
+  --body-lh:    1.5789;                         /* body 30px */
+  --section-gap: 4rem;
+
+  /* status badges: accent blue for live, muted grays otherwise */
+  --st-live:      #224fe4;
+  --st-oss:       #4a5568;
+  --st-building:  #686761;
+  --st-offer:     #4a5568;
+  --st-waitlist:  #8c8a83;
+
+  --bg-texture: none;
+}
+
+/* ---- LUMEN-INK — dark companion to LUMEN ------------------------------
+   Same paper-and-ink editorial, dark: near-black ground #191a1c, warm
+   off-white ink #edebe6, muted #b3b2ac, periwinkle interactive #8eadff
+   (the reference dark values). Same Newsreader / IBM Plex Mono type. */
+[data-theme="lumen-ink"] {
+  --bg:          #191a1c;   /* near-black paper */
+  --bg-raised:   #222327;
+  --bg-card:     #202125;
+  --nav-bg:      #191a1c;
+  --ink:         #edebe6;   /* warm off-white text */
+  --ink-strong:  #f5f3ee;   /* headings */
+  --ink-soft:    #b3b2ac;   /* secondary / muted */
+  --ink-faint:   #94938d;   /* tertiary / labels */
+  --accent:      #8eadff;   /* periwinkle interactive */
+  --accent-soft: rgba(142, 173, 255, 0.14);
+  --btn-fg:      #191a1c;
+  --line:        #2c2d31;   /* hairlines */
+  --line-strong: #3a3b40;   /* interactive borders */
+  --kicker:      #8eadff;   /* mono kicker labels */
+  --code-bg:     #202125;
+  --code-ink:    #8eadff;
+  --card-shadow: none;
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body:    'Newsreader', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --hero-size:  clamp(2rem, 4vw, 2.2rem);
+  --hero-lh:    1.28;
+  --hero-ls:    -0.01em;
+  --title-size: clamp(1.375rem, 2.2vw, 1.5rem);
+  --h2-size:    1.375rem;
+  --body-size:  1.1875rem;
+  --body-lh:    1.5789;
+  --section-gap: 4rem;
+
+  --st-live:      #8eadff;
+  --st-oss:       #9aa3b2;
+  --st-building:  #b3b2ac;
+  --st-offer:     #9aa3b2;
+  --st-waitlist:  #94938d;
+
+  --bg-texture: none;
+}
+
 /* Drunk wobble (v1 chaos). Gated behind the theme so it never runs
    under any other theme; reduced-motion kills it via the :root rule. */
 @keyframes v2-wobble {

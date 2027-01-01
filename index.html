@@ -24,7 +24,7 @@
        localStorage; else the default. Full cycle list lives in theme.js. */
     (function () {
         var T = 'portfolio-theme';
-        var valid = ['seminar','swiss','paper','blueprint','dark','light','eink','xterm','drunk'];
+        var valid = ['lumen','lumen-ink','seminar','swiss','paper','blueprint','dark','light','eink','xterm','drunk'];
         var q = null, t = null;
         try {
             q = new URLSearchParams(location.search).get('theme');
@@ -35,14 +35,14 @@
                 t = localStorage.getItem(T);
             }
         } catch (e) {}
-        if (valid.indexOf(t) === -1) t = 'seminar';
+        if (valid.indexOf(t) === -1) t = 'lumen';
         document.documentElement.setAttribute('data-theme', t);
     })();
     </script>
     <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:wght@400;600&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="v2.css">
     <style>
     /* ============================================================
