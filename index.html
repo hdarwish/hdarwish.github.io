@@ -215,6 +215,8 @@
     .journey-city:focus-visible .journey-dot { stroke: var(--ink-strong); stroke-width: 2.5; }
     /* Abu Dhabi's glow lies over Dubai's dot. */
     .journey-city-current .journey-dot-glow { pointer-events: none; }
+    /* Where a press counts. Abu Dhabi's is small so that it stays off Dubai's dot. */
+    .journey-hit { fill: none; pointer-events: all; }
     .journey-label {
         fill: var(--ink-soft); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em;
     }
@@ -640,6 +642,7 @@
                         <circle class="journey-dot-glow" cx="569" cy="334" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="569" cy="334" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="569" cy="334" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="569" cy="334" r="12"/>
                         <text class="journey-label" x="569" y="360" text-anchor="middle">Cairo</text>
                     </g>
                     <!-- London -->
@@ -647,6 +650,7 @@
                         <circle class="journey-dot-glow" cx="221" cy="95" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="221" cy="95" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="221" cy="95" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="221" cy="95" r="12"/>
                         <text class="journey-label" x="221" y="78" text-anchor="middle">London</text>
                     </g>
                     <!-- Dubai -->
@@ -654,6 +658,7 @@
                         <circle class="journey-dot-glow" cx="837" cy="387" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="837" cy="387" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="837" cy="387" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="837" cy="387" r="12"/>
                         <text class="journey-label" x="837" y="378" text-anchor="middle">Dubai</text>
                     </g>
                     <!-- Abu Dhabi -->
@@ -661,6 +666,7 @@
                         <circle class="journey-dot-glow" cx="827" cy="395" r="14" fill="var(--accent)" opacity="0.2"/>
                         <circle class="journey-dot-pulse" cx="827" cy="395" r="9" fill="var(--accent)" opacity="0.35"/>
                         <circle class="journey-dot" cx="827" cy="395" r="6" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="827" cy="395" r="6.8"/>
                         <text class="journey-label" x="827" y="420" text-anchor="middle">Abu Dhabi</text>
                     </g>
                 </g>
@@ -1030,7 +1036,7 @@
             </h3>
             <div class="projects-grid featured-grid">
 
-                <div class="project-card featured">
+                <div class="project-card featured c1">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1048,7 +1054,7 @@
                     </div>
                 </div>
 
-                <div class="project-card featured">
+                <div class="project-card featured c5">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1076,7 +1082,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener" class="project-card">
+                <a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1094,7 +1100,7 @@
                     </div>
                 </a>
 
-                <a href="https://herald.hafs.dev/" target="_blank" rel="noopener" class="project-card">
+                <a href="https://herald.hafs.dev/" target="_blank" rel="noopener" class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1119,7 +1125,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="services/index.html" class="project-card">
+                <a href="services/index.html" class="project-card c3">
                     <div class="project-status">
                         <span class="status-badge status-offer">Offer</span>
                     </div>
@@ -1137,7 +1143,7 @@
                     </div>
                 </a>
 
-                <a href="dataaudit/index.html" class="project-card">
+                <a href="dataaudit/index.html" class="project-card c1">
                     <div class="project-status">
                         <span class="status-badge status-offer">Offer</span>
                     </div>
@@ -1162,7 +1168,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener" class="project-card">
+                <a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener" class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1177,7 +1183,7 @@
                     </div>
                 </a>
 
-                <a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener" class="project-card">
+                <a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1192,7 +1198,7 @@
                     </div>
                 </a>
 
-                <div class="project-card">
+                <div class="project-card c5">
                     <div class="project-status">
                         <span class="status-badge status-wip">Building</span>
                     </div>
@@ -1210,7 +1216,7 @@
                     </div>
                 </div>
 
-                <a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener" class="project-card">
+                <a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener" class="project-card c3">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1228,7 +1234,7 @@
                     </div>
                 </a>
 
-                <a href="codereview/index.html" class="project-card">
+                <a href="codereview/index.html" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-waitlist">Waitlist</span>
                     </div>
@@ -1246,7 +1252,7 @@
                     </div>
                 </a>
 
-                <div class="project-card">
+                <div class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-wip">Building</span>
                     </div>
@@ -1445,6 +1451,7 @@
 
 
     <script src="script.js?v=lumen"></script>
+    <script src="lively.js?v=lumen"></script>
 
     <!--
       Zero-infra YouTube inquiry attribution. No cookie, no localStorage, no pixel,

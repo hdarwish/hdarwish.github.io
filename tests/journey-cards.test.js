@@ -197,6 +197,20 @@ test('a click outside closes the card while text is selected', () => {
   assert.deepStrictEqual(shown(p), []);
 });
 
+test("no city's press area reaches the dot of another city", () => {
+  const circle = (id, cls) => {
+    const group = html.slice(html.indexOf(`class="journey-city`, html.indexOf(`data-city="${id}" tabindex`) - 60)).split('</g>')[0];
+    const m = group.match(new RegExp(`class="${cls}" cx="([\\d.]+)" cy="([\\d.]+)" r="([\\d.]+)"`));
+    assert.ok(m, id + ' has no ' + cls);
+    return m.slice(1).map(Number);
+  };
+  for (const a of CITIES) for (const b of CITIES) {
+    if (CITIES.indexOf(a) <= CITIES.indexOf(b)) continue; // a is drawn over b
+    const [x, y, reach] = circle(a, 'journey-hit'), [u, v, r] = circle(b, 'journey-dot');
+    assert.ok(Math.hypot(x - u, y - v) >= reach + r + 0.5, `${a} covers part of ${b}`);
+  }
+});
+
 test('choosing another city swaps the card', () => {
   const p = load();
   OPEN['a click'](p, 'dubai');
