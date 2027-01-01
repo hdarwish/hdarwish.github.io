@@ -303,24 +303,6 @@
         <a href="index.html">Portfolio ↗</a>
     </footer>
 
-    <script>
-    /* Mobile nav */
-    (function () {
-        var toggle = document.getElementById('nav-toggle');
-        var links = document.getElementById('nav-links');
-        if (!toggle || !links) return;
-        toggle.addEventListener('click', function () {
-            var open = links.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(open));
-        });
-        links.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () {
-                links.classList.remove('open');
-                toggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-    })();
-    </script>
     <script src="script.js?v=lumen"></script>
     <script>
         /* Journal index — renders posts.json into the notebook card list.

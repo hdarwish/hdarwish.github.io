@@ -8,18 +8,16 @@ window.addEventListener('scroll', () => {
 const toggle = document.getElementById('nav-toggle');
 const links = document.getElementById('nav-links');
 
-toggle.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    links.classList.toggle('open');
-});
+function setMenu(open) {
+    toggle.classList.toggle('open', open);
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+}
+
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
 
 // Close mobile nav on link click
-links.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        links.classList.remove('open');
-    });
-});
+links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 
 // Scroll animations
 const observer = new IntersectionObserver((entries) => {
