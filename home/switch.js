@@ -117,6 +117,8 @@
     addEventListener('modechange', paint);
     new IntersectionObserver(([e]) => $('.nav').classList.toggle('plain', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(stage);
 
+    stage.classList.add('live');
+
     // Open on trouble, then show once what the switch does.
     size();
     on = calm.matches;

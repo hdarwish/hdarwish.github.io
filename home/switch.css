@@ -32,6 +32,7 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 #mode { background: none; border: 0; padding: 0 0 0 .5rem; min-height: 2.75rem; min-width: 3.25rem; text-align: right; font-weight: 600; } #mode:hover { text-decoration: underline; }
 
 /* ---- the stage ---- */
+.stage:not(.live) .tape, .stage:not(.live) .board { visibility: hidden; }
 .stage { background: var(--ground); display: flex; flex-direction: column; min-height: calc(100svh - 3.25rem); padding-top: clamp(.5rem, 1.5vw, 1.25rem); }
 .stage, .nav { color: color-mix(in srgb, var(--trouble-ink) calc(var(--fail) * 100%), var(--ink)); }
 .nav.plain { background: var(--bg); color: var(--ink); }
@@ -78,7 +79,7 @@ footer { padding-bottom: 4rem; } .ways { display: flex; flex-wrap: wrap; align-i
 @media (max-width: 1000px) { .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gist { grid-column: 1 / -1; grid-row: 2; min-height: 3em; } }
 @media (max-width: 860px) { .row.with, .about, .consult { grid-template-columns: minmax(0, 1fr); } .reel { grid-template-columns: repeat(3, 1fr); } .reel .video { grid-column: 1 / -1; } }
 @media (max-width: 600px) {
-    .nav .home, .links [href^="services"] { display: none; } .nav { gap: 1rem; } .links { margin: 0 auto 0 0; gap: 1rem; } .stage h1 { font-size: 16.2vw; } .who { font-size: 1.0625rem; } .stop text { font-size: 38px; }
+    .nav .home, .links [href*="services/"] { display: none; } .nav { gap: .6rem; } .links { margin: 0 auto 0 0; gap: clamp(.6rem, 3.6vw, 1rem); } .stage h1 { font-size: 16.2vw; } .who { font-size: 1.0625rem; } .stop text { font-size: 38px; }
     .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .gist { grid-row: auto; font-size: 1rem; line-height: 1.4; min-height: 5.6em; align-items: start; } .break button { flex: 1 1 auto; padding: 0 .7rem; } .tape { min-height: 5.5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; }
     .skills div, .gantt summary, .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
