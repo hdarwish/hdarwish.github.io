@@ -6,6 +6,7 @@
     const view = $('.view'), plan = $('#plan'), panel = $('.panel');
     const typed = $('.typed'), heard = $('.heard'), open = $('#open'), knock = $('#knock');
     const boxes = Object.fromEntries($$('[data-box]').map((b) => [b.dataset.box, b]));
+    const words = Object.fromEntries($$('[data-word]').map((w) => [w.dataset.word, w]));
     const wires = $$('[data-wire]'), total = Object.keys(boxes).length;
     const START = 'Point at a box, or tap one. The dashed lines join projects built with the same thing.';
     let chosen = null, busy = false, typing = 0;
@@ -26,8 +27,26 @@
             if (i === lines.length) clearInterval(typing);
         }, speed);
     }
+    const mark = (key, name, yes) => { boxes[key].classList.toggle(name, yes); words[key].classList.toggle(name, yes); };
+
+    // On a phone the panel scrolls away under the plan, so a chosen box brings it back to the bottom edge.
+    const narrow = matchMedia('(max-width: 860px)');
+    let dock = null, reached = false;
+    function reveal(key) {
+        if (!narrow.matches) return;
+        if (at === 'all' && !dock) { panel.scrollIntoView({ block: 'nearest' }); return; }
+        if (!dock) panel.parentElement.style.setProperty('--gap', panel.offsetHeight + 16 + 'px');
+        dock = $('#p-' + key);
+        reached = false;
+        panel.classList.add('dock');
+    }
+    function undock() { dock = null; panel.classList.remove('dock'); }
+    const inView = () => { const r = panel.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; };
+
     function choose(key) {
-        if (busy || key === chosen) return;
+        if (busy) return;
+        reveal(key);
+        if (key === chosen) return;
         chosen = key;
         const d = data[key], ties = new Set();
         wires.forEach((w) => {
@@ -36,8 +55,8 @@
             if (on) ends.forEach((k) => ties.add(k));
         });
         for (const k in boxes) {
-            boxes[k].classList.toggle('on', k === key);
-            boxes[k].classList.toggle('tied', k !== key && ties.has(k));
+            mark(k, 'on', k === key);
+            mark(k, 'tied', k !== key && ties.has(k));
         }
         $$('.here').forEach((li) => li.classList.remove('here'));
         $('#p-' + key).classList.add('here');
@@ -52,9 +71,15 @@
     }
     for (const k in boxes) {
         const b = boxes[k];
-        let wasChosen = false, touch = false;
-        b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') choose(k); });
-        b.addEventListener('pointerdown', (e) => { wasChosen = chosen === k; touch = e.pointerType !== 'mouse'; });
+        let wasChosen = false, touch = false, rest = 0;
+        // Only a resting mouse changes the choice, so the way to the panel does not.
+        b.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            clearTimeout(rest);
+            if (chosen) rest = setTimeout(choose, 70, k); else choose(k);
+        });
+        b.addEventListener('pointerleave', () => clearTimeout(rest));
+        b.addEventListener('pointerdown', (e) => { wasChosen = chosen === k && inView(); touch = e.pointerType !== 'mouse'; });
         b.addEventListener('focus', () => {
             choose(k);
             if (at !== 'all' && b.matches(':focus-visible')) { at = data[k].on; to = frame(spot[at]); if (calm.matches) look(cam = to); else wake(); }
@@ -78,20 +103,22 @@
         if (!chosen) choose('herald');
         busy = true;
         knock.setAttribute('aria-disabled', 'true');
-        const key = chosen, b = boxes[key], name = data[key].n, mine = wires.filter((w) => w.classList.contains('on'));
+        const key = chosen, name = data[key].n, mine = wires.filter((w) => w.classList.contains('on'));
         write([[name + ' is gone.', 'bad'], ['A demonstration. Nothing real went down.']]);
-        b.classList.add('hit');
+        mark(key, 'hit', true);
         await wait(450);
-        b.classList.add('down');
+        mark(key, 'down', true);
         mine.forEach((w) => w.classList.replace('on', 'cut'));
         await wait(1100);
         write([['The plan has ' + total + ' boxes. ' + (total - 1) + ' are standing. 1 to add.']]);
-        b.classList.add('planned');
+        mark(key, 'planned', true);
         await wait(1900);
-        b.classList.remove('hit', 'down');
-        b.classList.add('above');
-        void b.getBoundingClientRect();
-        b.classList.remove('above', 'planned');
+        mark(key, 'hit', false);
+        mark(key, 'down', false);
+        mark(key, 'above', true);
+        void plan.getBoundingClientRect();
+        mark(key, 'above', false);
+        mark(key, 'planned', false);
         mine.forEach((w) => w.classList.replace('cut', 'on'));
         write([[name + ' is back. ' + total + ' of ' + total + ' standing; nothing else stopped.', 'good']]);
         await wait(700);
@@ -127,6 +154,11 @@
     function aim(jump) {
         const line = innerWidth > 860 ? innerHeight * 0.55 : innerHeight * 0.72;
         const now = areas.filter((a) => a.getBoundingClientRect().top < line).pop() || areas[0];
+        if (dock) {
+            const r = dock.getBoundingClientRect(), v = view.getBoundingClientRect(), seen = r.bottom > v.bottom && r.top < innerHeight;
+            reached ||= seen;
+            if ((reached && !seen) || !narrow.matches || v.top < $('.nav').offsetHeight - 1) undock();
+        }
         if (now.dataset.area === at && !jump) return;
         at = now.dataset.area;
         to = frame(spot[at]);

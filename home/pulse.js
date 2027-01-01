@@ -79,9 +79,11 @@
     new IntersectionObserver(([e]) => { if (running && !e.isIntersecting) { stop(); go(days.length - 1, 'instant'); } }).observe(strip);
     function stop() { cancelAnimationFrame(running); running = 0; quiet = false; }
 
-    let held = null;
+    const under = (x) => Math.round((strip.scrollLeft + x - strip.getBoundingClientRect().left - needle() + LAG) / DAY);
+    let held = null, touch = false;
     strip.addEventListener('pointerdown', (e) => {
         stop();
+        touch = e.pointerType !== 'mouse';
         if (e.pointerType !== 'mouse' || e.button) return;
         held = { x: e.clientX, left: strip.scrollLeft, moved: false };
         strip.setPointerCapture(e.pointerId);
@@ -94,11 +96,11 @@
     });
     strip.addEventListener('pointerup', (e) => {
         if (!held) return;
-        const r = strip.getBoundingClientRect();
-        go(Math.round((strip.scrollLeft + (held.moved ? 0 : e.clientX - r.left - needle() + LAG)) / DAY));
+        go(held.moved ? Math.round(strip.scrollLeft / DAY) : under(e.clientX));
         held = null;
         strip.classList.remove('held');
     });
+    strip.addEventListener('click', (e) => { if (touch) go(under(e.clientX)); });
     strip.addEventListener('pointercancel', () => { held = null; strip.classList.remove('held'); });
     strip.addEventListener('wheel', stop, { passive: true });
     strip.addEventListener('keydown', (e) => {
