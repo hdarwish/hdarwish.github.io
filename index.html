@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="accent.css">
     <link rel="preload" href="home/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <noscript><style>
-    #mode, .nav-toggle, .scene, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; } html #layer span { background: none; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
+    #mode, .nav-toggle, .scene, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; } html #layer span { background: none; } html h1 { --bar: .12em; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
     html .nav { position: static; flex-wrap: wrap; } html .nav-links { position: static; display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding: 0; border: 0; } html .nav-links a { padding: .6rem 0; font-size: 1.0625rem; }
     </style></noscript>
     <style>
@@ -78,10 +78,10 @@
     /* ---- the switch ---- */
     .stage { --fail: 0; --tone: color-mix(in srgb, var(--pale) calc(var(--fail) * 100%), var(--ink)); display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); padding-top: clamp(.25rem, 1vw, .8rem); }
     .who { padding: 0 var(--side); font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; } .who b { font-weight: 800; font-size: 1.35em; margin-right: .35em; }
-    h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 13.7svh), 13rem); margin: .1em 0 .2em; line-height: calc(var(--rise) + var(--gap)); color: var(--tone); --rise: .724em; --gap: .13em; --bar: .28em; }
+    h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 13.7svh), 13rem); margin: .1em 0 .2em; line-height: calc(var(--rise) + var(--gap)); color: var(--tone); --rise: .724em; --gap: .13em; --bar: .29em; }
     /* --rise is the height of a d, --bar how far the underline reaches below the line. Its room goes below the words only, so the gaps between the lines stay equal. On a phone the words wrap, and each line needs that room. */
     #layer { display: block; width: fit-content; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0 0 var(--bar); text-align: left; color: inherit; outline: none; }
-    #layer span { --line: currentColor; padding: 0 .03em .07em 0; background: linear-gradient(var(--line), var(--line)) .042em 100% / calc(100% - .062em) .045em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #layer[aria-checked="true"] span { --line: var(--mark); }
+    #layer span { --line: currentColor; padding: 0 .03em .08em 0; background: linear-gradient(var(--line), var(--line)) .042em 100% / calc(100% - .062em) .045em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #layer[aria-checked="true"] span { --line: var(--mark); }
     #layer i { display: inline-block; vertical-align: -.015em; margin-right: .13em; position: relative; width: 1.06em; height: .56em; border: .05em solid currentColor; border-radius: 1em; color: var(--ink); }
     #layer i::before { content: 'off'; position: absolute; right: .5em; top: 0; font: 800 .26em/1.72 var(--font); font-stretch: 85%; letter-spacing: 0; }
     #layer i::after { content: ''; position: absolute; top: .07em; left: .07em; width: .32em; height: .32em; border-radius: 50%; border: .06em solid currentColor; transition: transform .25s cubic-bezier(.3, 1.4, .6, 1); }
@@ -89,10 +89,10 @@
     #layer[aria-checked="true"] i::after { transform: translateX(.5em); background: var(--mark-ink); border-color: var(--mark-ink); }
     #layer:focus-visible:not([data-pointed]) i { outline: max(3px, .03em) solid var(--ink); outline-offset: max(3px, .03em); }
     .scene { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding: 0 var(--side) .6rem; line-height: 1.4; }
-    .tape { flex: 1 1 7rem; min-height: 6rem; max-height: 20rem; width: 100%; height: 0; display: block; }
+    .tape { flex: 1 1 6rem; min-height: 6rem; max-height: 20rem; width: 100%; height: 0; display: block; }
     .board { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem clamp(1.5rem, 4vw, 4rem); padding: .9rem var(--side) 1rem; align-items: center; }
     .rate { --size: clamp(3rem, 5.6vw, 5.8rem); display: flex; align-items: center; gap: .8rem; min-width: calc(1.45 * var(--size) + 11.3rem); font-weight: 700; line-height: 1.2; } .rate strong { font-size: var(--size); font-weight: 850; font-stretch: 72%; line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--tone); } .rate span { max-width: 10.5rem; }
-    .gist { max-width: 34rem; min-height: 4.5em; } .gist b { font-weight: 800; }
+    .gist { max-width: 34rem; min-height: 4.5em; text-wrap: pretty; } .gist b { font-weight: 800; }
     .break { display: flex; flex-direction: column; gap: .6rem; } .break button { min-height: 3rem; padding: 0 1.1rem; border: 2px solid currentColor; background: none; font-weight: 700; } .break button:hover, .break [data-on] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .key { display: flex; flex-wrap: wrap; gap: 0 1.1rem; } .key svg { display: inline-block; width: .8em; height: 1em; vertical-align: -.1em; margin: 0 .3em 0 .1em; fill: none; stroke: currentColor; stroke-width: 2; } .key .full { fill: var(--tone); stroke: var(--tone); } .key .saved { stroke: var(--mark); stroke-width: 4; }
     .paths { display: flex; flex-wrap: wrap; gap: .2rem clamp(1.2rem, 3vw, 2.6rem); padding: .55rem var(--side) .9rem; border-top: 2px solid currentColor; font-weight: 700; } .paths a { padding: .45rem 0; }
@@ -138,8 +138,9 @@
 
     @media (max-width: 1080px) {
         .nav-links { margin-left: auto; } .nav-toggle { display: block; } .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: .5rem var(--side) 1.2rem; background: var(--bg); color: var(--ink); border-bottom: var(--rule); } .nav-links.open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; } .nav-links a { display: block; font-size: 1.35rem; font-weight: 800; font-stretch: 78%; } .nav-logo { margin-right: auto; }
-        .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gist { grid-column: 1 / -1; grid-row: 2; min-height: 3em; }
+        .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gist { grid-column: 1 / -1; grid-row: 2; min-height: 3em; } .break { flex-flow: wrap; }
     }
+    @media (min-width: 1081px) and (max-height: 790px) { h1 { font-size: clamp(3.55rem, min(11.6vw, 12.6svh), 13rem); } .tape { flex-basis: 4rem; min-height: 4rem; } .break { gap: .4rem; } .break button { min-height: 2.6rem; } }
     /* On a phone the plan stays on top while the projects pass under it. */
     @media (max-width: 860px) {
         .walk { display: flex; flex-direction: column; } .intro { min-height: 0; padding-top: 2.5rem; } .walk > .stand { display: contents; } .view { flex: none; position: sticky; z-index: 5; top: var(--nav); height: min(37svh, 21rem); margin: 1rem calc(var(--side) * -1) 0; background: var(--bg); border-bottom: 1px solid var(--line); } .panel { margin-top: 1rem; max-width: none; }
@@ -147,7 +148,7 @@
         .area { padding-top: 3.5rem; } .area li { scroll-margin-top: min(37svh, 21rem); } .two { grid-template-columns: minmax(0, 1fr); } .reel { grid-template-columns: repeat(3, 1fr); } .reel .video { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
-        h1 { font-size: min(16.2vw, (100vw - 2 * var(--side)) * .178); } #layer { line-height: calc(var(--rise) + var(--gap) + var(--bar)); margin: calc(var(--bar) / -2) 0 calc(var(--bar) / 2); padding: 0; } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .rate { min-width: 0; } .rate span { max-width: 15rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; } .tape { flex-basis: 5rem; min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
+        h1 { font-size: min(16.2vw, (100vw - 2 * var(--side)) * .178); } #layer { line-height: calc(var(--rise) + var(--gap) + var(--bar)); margin: calc(var(--bar) / -2) 0 calc(var(--bar) / 2); padding: 0; } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .break { flex-flow: column; } .rate { min-width: 0; } .rate span { max-width: 15rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; } .tape { flex-basis: 5rem; min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
         .tools dl div, .jobs summary, .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -478,7 +479,7 @@
     </script>
 <script defer src="script.js?v=lumen"></script>
 <script defer src="home/home.js?v=1"></script>
-<script defer src="home/switch.js?v=1"></script>
+<script defer src="home/switch.js?v=2"></script>
 <script defer src="home/floor.js?v=1"></script>
 </body>
 </html>

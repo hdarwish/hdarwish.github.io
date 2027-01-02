@@ -12,9 +12,9 @@
     const CROWD = 500;
     const FLIPS_ITSELF_AFTER = 7000;
 
-    let on = true, touched = false, clock = 0, due = 0, busy = [], queue = [], tape = [], shown = 0, sent = 0, left = 0, saved = 0, W = 0, H = 0, sinceText = 0, open = 0, fail = -1, ink = '', pale = '', mark = '';
+    let on = true, touched = false, clock = 0, due = 0, busy = [], queue = [], tape = [], shown = 0, batch = null, before = '', W = 0, H = 0, sinceText = 0, open = 0, fail = -1, ink = '', pale = '', mark = '';
     const dead = () => 'on' in outage.dataset;
-    const workers = () => (on ? 24 + queue.length / 4 : 15);
+    const workers = () => 24 + queue.length / 4;
 
     // One model call: how long it takes, and whether it fails or takes too long.
     function call(second) {
@@ -34,9 +34,9 @@
     }
     function finish(r) {
         tape.push(r);
-        if (!r.guest || !left) return;
-        if (r.kind !== LOST) saved++;
-        if (!--left) explain();
+        if (!r.guest) return;
+        if (r.kind !== LOST) r.guest.saved++;
+        if (!--r.guest.left && r.guest === batch) explain();
     }
     function arrive(guest) {
         if (busy.length < workers()) busy.push(serve(0, guest));
@@ -50,7 +50,7 @@
         due -= dt;
         while (due <= 0) {
             due += -Math.log(1 - Math.random()) * 45;
-            arrive(false);
+            arrive(null);
         }
         if (tape.length > 1200) { shown -= tape.length - 900; tape.splice(0, tape.length - 900); }
     }
@@ -105,17 +105,19 @@
         rate.textContent = Math.round(a * WINDOW);
     }
     function story() {
-        const many = sent.toLocaleString('en');
-        if (left) return on ? `${many} customers came at once. They are waiting in line.` : `${many} customers came at once.`;
-        if (sent) return saved === sent ? `${many} customers came at once. They waited in line, and all of them got an answer.`
-            : `${many} customers came at once. ${saved.toLocaleString('en')} got an answer, ${(sent - saved).toLocaleString('en')} were lost.`;
+        if (batch) {
+            const [sent, saved, lost] = [batch.sent, batch.saved, batch.sent - batch.saved].map((n) => n.toLocaleString('en'));
+            const came = `${sent} customers came at once.`;
+            if (batch.left) return on ? `${came} They are waiting in line.` : came;
+            return batch.saved === batch.sent ? `${came} They waited in line, and all of them got an answer.` : `${came} ${saved} got an answer, ${lost} were lost.`;
+        }
         if (dead()) return on ? 'The AI broke. The backup took over, and customers still get an answer.' : 'The AI broke. Nothing takes over, so every question is lost.';
         return on ? 'If the AI is slow, we ask again. If it fails, a backup answers. If everyone comes at once, they wait in line.' : 'Just the AI, nothing around it. Slow or failed questions are lost.';
     }
     function explain() {
         const part = document.createElement('b');
         part.textContent = `My part, the production layer: ${on ? 'on' : 'off'}.`;
-        gist.replaceChildren(part, ' ' + story());
+        gist.replaceChildren(part, ` ${before}${story()}`);
         outage.textContent = dead() ? 'Fix the AI' : 'Break the AI';
     }
     const wake = scene(stage, (dt) => {
@@ -129,8 +131,7 @@
         paint();
     });
     function rehearse() {
-        const crowded = left;
-        for (let t = 0; t < 26000 && (left || !crowded); t += 8) step(8);
+        for (let t = 0; t < 26000 && !(batch && !batch.left); t += 8) step(8);
         shown = tape.length - 1;
         tell(true);
         paint();
@@ -140,18 +141,20 @@
     function flip(to) {
         on = to;
         layer.setAttribute('aria-checked', on);
-        sent = left = 0;
+        batch = null;
+        before = !on && queue.length ? `${queue.length.toLocaleString('en')} customers in line were lost. ` : '';
         if (!on) queue.splice(0).forEach(() => tape.push({ ms: 40, kind: LOST }));
         explain();
         settle();
     }
     layer.addEventListener('click', () => { touched = true; flip(!on); });
-    outage.addEventListener('click', () => { touched = true; sent = left = 0; outage.toggleAttribute('data-on'); explain(); settle(); });
+    outage.addEventListener('click', () => { touched = true; batch = null; outage.toggleAttribute('data-on'); before = dead() ? '' : 'The AI works again. '; explain(); settle(); });
     crowd.addEventListener('click', () => {
         touched = true;
-        if (!left) sent = saved = 0;
-        sent += CROWD; left += CROWD;
-        for (let i = 0; i < CROWD; i++) arrive(true);
+        before = '';
+        if (!batch || !batch.left) batch = { sent: 0, left: 0, saved: 0 };
+        batch.sent += CROWD; batch.left += CROWD;
+        for (let i = 0; i < CROWD; i++) arrive(batch);
         explain();
         settle();
     });
