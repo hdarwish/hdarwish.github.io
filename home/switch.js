@@ -7,11 +7,11 @@
     const rate = $('#rate'), mood = $('.mood'), word = $('#mood'), gist = $('#gist');
     const g = canvas.getContext('2d');
     const OK = 0, SAVED = 1, LOST = 2;
-    const STEP = 9, BAR = 6, WINDOW = 100;
+    const STEP = 9, BAR = 6, CAP = 12, WINDOW = 100;
     const MAIN_FAILS = 0.16, SECOND_FAILS = 0.05;
     const FLIPS_ITSELF_AFTER = 5000;
 
-    let on = true, touched = false, clock = 0, due = 0, busy = [], queue = [], tape = [], shown = 0, W = 0, H = 0, sinceText = 0, open = 0, fail = -1, ink = '';
+    let on = true, touched = false, clock = 0, due = 0, busy = [], queue = [], tape = [], shown = 0, W = 0, H = 0, sinceText = 0, open = 0, fail = -1, ink = '', pale = '', mark = '';
     const crowded = () => 'on' in crowd.dataset, dead = () => 'on' in outage.dataset;
     const workers = () => (on ? (crowded() ? 70 : 24) : 15);
 
@@ -29,7 +29,7 @@
             ms += 60 * tries + r.ms;
             tries++;
         }
-        return { ends: clock + ms - waited, ms, kind: r.fails ? LOST : tries > 1 || waited > 40 ? SAVED : OK };
+        return { ends: clock + ms - waited, ms, lit: on, kind: r.fails ? LOST : tries > 1 || waited > 40 ? SAVED : OK };
     }
     function step(dt) {
         clock += dt;
@@ -64,6 +64,8 @@
             const r = tape[i];
             if (!r) continue;
             const h = Math.max(10, Math.min(base - 4, r.ms / 1500 * base));
+            // What was answered while the switch was off stays pale, so turning it on sweeps in from the right.
+            g.fillStyle = r.lit ? ink : pale;
             if (r.kind === LOST) {
                 g.beginPath();
                 g.moveTo(x, base - BAR - 3); g.lineTo(x + BAR, base - 3);
@@ -71,6 +73,8 @@
                 g.stroke();
             } else if (r.kind === SAVED) {
                 g.strokeRect(x + 0.75, base - h, BAR - 1.5, h);
+                g.fillStyle = mark;
+                g.fillRect(x, base - h - 1, BAR, CAP);
             } else {
                 g.fillRect(x, base - h, BAR, h);
             }
@@ -81,8 +85,10 @@
         if (f !== fail || now) {
             fail = f;
             stage.style.setProperty('--fail', f);
-            nav.style.setProperty('--fail', f);
-            ink = getComputedStyle(stage).color;
+        }
+        if (now) {
+            const css = getComputedStyle(stage);
+            [ink, pale, mark] = ['--ink', '--pale', '--mark'].map((name) => css.getPropertyValue(name));
         }
         if (!now && sinceText < 350) return;
         sinceText = 0;
