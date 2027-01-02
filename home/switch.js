@@ -50,9 +50,11 @@
         const dpr = Math.min(devicePixelRatio || 1, 2);
         W = canvas.clientWidth; H = canvas.clientHeight;
         canvas.width = W * dpr; canvas.height = H * dpr;
-        g.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     function paint() {
+        // Set on every draw: a browser may reset the canvas when it is short of memory.
+        const scale = canvas.width / W;
+        g.setTransform(scale, 0, 0, scale, 0, 0);
         g.clearRect(0, 0, W, H);
         g.fillStyle = g.strokeStyle = ink;
         g.lineWidth = 1.5;
