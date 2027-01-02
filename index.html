@@ -79,8 +79,8 @@
     .stage { --fail: 0; --tone: color-mix(in srgb, var(--pale) calc(var(--fail) * 100%), var(--ink)); display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); padding-top: clamp(.25rem, 1vw, .8rem); }
     .who { padding: 0 var(--side); font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; } .who b { font-weight: 800; font-size: 1.35em; margin-right: .35em; }
     h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 13.7svh), 13rem); margin: .1em 0 .2em; line-height: calc(var(--rise) + var(--gap)); color: var(--tone); --rise: .724em; --gap: .13em; --bar: .28em; }
-    /* --rise is the height of a d, --bar how far the underline reaches below the line. Its room goes below the words only, so the gaps between the lines stay equal. */
-    #layer { display: inline-block; font: inherit; line-height: calc(var(--rise) + var(--gap) + var(--bar)); margin: calc(var(--bar) / -2) 0 calc(var(--bar) / 2); letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; color: inherit; outline: none; }
+    /* --rise is the height of a d, --bar how far the underline reaches below the line. Its room goes below the words only, so the gaps between the lines stay equal. On a phone the words wrap, and each line needs that room. */
+    #layer { display: block; width: fit-content; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0 0 var(--bar); text-align: left; color: inherit; outline: none; }
     #layer span { --line: currentColor; padding: 0 .03em .07em 0; background: linear-gradient(var(--line), var(--line)) .042em 100% / calc(100% - .062em) .045em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #layer[aria-checked="true"] span { --line: var(--mark); }
     #layer i { display: inline-block; vertical-align: -.015em; margin-right: .13em; position: relative; width: 1.06em; height: .56em; border: .05em solid currentColor; border-radius: 1em; color: var(--ink); }
     #layer i::before { content: 'off'; position: absolute; right: .5em; top: 0; font: 800 .26em/1.72 var(--font); font-stretch: 85%; letter-spacing: 0; }
@@ -147,7 +147,7 @@
         .area { padding-top: 3.5rem; } .area li { scroll-margin-top: min(37svh, 21rem); } .two { grid-template-columns: minmax(0, 1fr); } .reel { grid-template-columns: repeat(3, 1fr); } .reel .video { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
-        h1 { font-size: min(16.2vw, (100vw - 2 * var(--side)) * .178); } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .rate { min-width: 0; } .rate span { max-width: 15rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; } .tape { flex-basis: 5rem; min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
+        h1 { font-size: min(16.2vw, (100vw - 2 * var(--side)) * .178); } #layer { line-height: calc(var(--rise) + var(--gap) + var(--bar)); margin: calc(var(--bar) / -2) 0 calc(var(--bar) / 2); padding: 0; } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .rate { min-width: 0; } .rate span { max-width: 15rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; } .tape { flex-basis: 5rem; min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
         .tools dl div, .jobs summary, .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
