@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your LLM is a compiler, not a chatbot - Hafs Ibrahim</title>
+    <meta name="description" content="Your LLM is a compiler, not a chatbot">
+    <meta property="og:title" content="Your LLM is a compiler, not a chatbot">
+    <meta property="og:description" content="Your LLM is a compiler, not a chatbot">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://hafs.dev/blog/2027-01-02.html">
+    <meta property="og:image" content="https://hafs.dev/og-blog.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your LLM is a compiler, not a chatbot">
+    <meta name="twitter:description" content="Your LLM is a compiler, not a chatbot">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    body.v2-seminar {
+        background: #0e0e11;
+        color: #d9d4cc;
+    }
+
+    /* --- v2 shared: diagrams + progressive enhancement --------------- */
+    .dgm { margin: 0; }
+    .dgm__svg { display: block; }
+    .dgm__mobile { display: none; }
+    @media (max-width: 640px) {
+        .dgm__desktop { display: none; }
+        .dgm__mobile { display: block; }
+    }
+    .dgm-figure { margin: 1.75rem 0; }
+    .dgm-figure figcaption {
+        margin-top: 0.6rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.82rem;
+        letter-spacing: 0.01em;
+        line-height: 1.55;
+    }
+    .kicker {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        html { scroll-behavior: auto !important; }
+    }
+
+    .seminar {
+        max-width: 40rem;              /* narrow reading measure */
+        margin: 0 auto;
+        padding: 1rem 1.25rem 5rem;
+        font-family: 'Lora', Georgia, serif;
+    }
+    .seminar__date {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b5541f;
+        margin: 0 0 0.9rem;
+    }
+    .seminar__title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.9rem, 5vw, 2.7rem);
+        line-height: 1.12;
+        color: #f4f1ea;
+        margin: 0 0 0.9rem;
+        letter-spacing: -0.01em;
+    }
+    .seminar__deck {
+        font-size: 1.15rem;
+        line-height: 1.5;
+        color: #b7b0a4;
+        font-style: italic;
+        margin: 0 0 1.5rem;
+    }
+    .seminar__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.2rem; }
+    .seminar__tags span {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.66rem; letter-spacing: 0.06em;
+        padding: 3px 9px; border: 1px solid #2c2c31; border-radius: 3px; color: #8f887c;
+    }
+    .seminar__premise {
+        border-left: 2px solid #b5541f;
+        padding: 0.1rem 0 0.1rem 1.1rem;
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        line-height: 1.7;
+        color: #e7e2d8;
+    }
+    .seminar__spine {
+        margin: 0 0 2.6rem;
+        font-size: 1.02rem;
+        line-height: 1.6;
+        color: #cfc9bd;
+    }
+    .seminar__spine .kicker { color: #b5541f; margin-right: 0.5rem; }
+    .seminar__section { margin: 0 0 2.6rem; position: relative; }
+    .seminar__section-index {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.1em; color: #6f6a60;
+        border-top: 1px solid #26262b; padding-top: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .seminar h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.55rem; font-weight: 700; color: #f0ece3;
+        margin: 0 0 1rem; line-height: 1.2;
+    }
+    .seminar h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.12rem; color: #e7e2d8; margin: 1.6rem 0 0.6rem;
+    }
+    .seminar p { font-size: 1.05rem; line-height: 1.78; margin: 0 0 1.15rem; }
+    .seminar ul, .seminar ol { margin: 0 0 1.3rem; padding-left: 1.3rem; line-height: 1.7; }
+    .seminar li { margin-bottom: 0.45rem; }
+    .seminar code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.85em; background: #1b1b20; color: #e0b089;
+        padding: 1px 6px; border-radius: 4px;
+    }
+    /* warm-paper diagram card floating on the near-black surface */
+    .seminar .dgm-figure .dgm {
+        --dgm-paper:#f7efe0; --dgm-ink:#2a1d12; --dgm-line:#c6b299;
+        --dgm-box:#fbf5e9; --dgm-box-2:#efe2cd; --dgm-accent:#b5541f; --dgm-muted:#7a6753;
+        background: var(--dgm-paper); border-radius: 10px; padding: 1.1rem 1rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .seminar .dgm-figure figcaption { color: #bdb6a8; }
+    .seminar__aside {
+        border: 1px solid #2b2b31; border-radius: 8px; padding: 1.1rem 1.2rem;
+        margin: 0 0 2rem; background: #141418;
+    }
+    .seminar__turn .kicker, .seminar__aside .kicker { color: #b5541f; margin-bottom: 0.4rem; }
+    .seminar__turn { margin: 0 0 2rem; }
+    .seminar__turn p { font-size: 1.14rem; color: #ece7dd; line-height: 1.7; }
+    .seminar__decision dl { margin: 0.6rem 0 0; }
+    .seminar__decision dt {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem;
+        text-transform: uppercase; letter-spacing: 0.1em; color: #b5541f; margin-top: 0.7rem;
+    }
+    .seminar__decision dd { margin: 0.15rem 0 0; line-height: 1.6; }
+    .seminar__analogy .analogy__limit { color: #b7b0a4; }
+    .seminar__finish {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.32rem; line-height: 1.5; color: #f2eee5;
+        border-top: 1px solid #26262b; padding-top: 1.6rem; margin: 2.4rem 0 2.4rem;
+    }
+    .seminar__sources { border-top: 1px solid #26262b; padding-top: 1.2rem; }
+    .seminar__sources h2 {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.76rem;
+        text-transform: uppercase; letter-spacing: 0.14em; color: #b0a898; margin: 0 0 0.9rem;
+    }
+    .seminar__sources ol { list-style: none; margin: 0; padding: 0; }
+    .seminar__sources li {
+        display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0; font-size: 0.95rem;
+    }
+    .seminar__sources .num {
+        font-family: 'JetBrains Mono', ui-monospace, monospace; color: #cf7a3c; flex-shrink: 0;
+    }
+    .seminar__sources a { color: #ddd7cb; text-decoration: underline; text-decoration-color: #55545c; }
+    .seminar__sources a:hover { color: #f0ece3; }
+    .seminar__sources .kind {
+        margin-left: auto; font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.72rem; letter-spacing: 0.08em; color: #a59d8e; flex-shrink: 0;
+    }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body class="v2-seminar">
+    <div class="post-nav" style="max-width:68rem;margin:0 auto;padding:6rem 1.5rem 0;">
+        <a href="../blog.html" style="display:inline-flex;align-items:center;gap:0.5rem;color:inherit;text-decoration:none;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:0.8rem;opacity:0.75;">← All Posts</a>
+    </div>
+    <main>
+<article class="seminar" data-mode="daily" id="post-2027-01-02">
+<header class="seminar__head"><p class="seminar__date">January 02, 2027</p><h1 class="seminar__title">Your LLM is a compiler, not a chatbot</h1><p class="seminar__deck">The industry is hyping &#x27;agentic AI&#x27; as a new paradigm, but it&#x27;s just the inevitable end-state of treating models as compilers. The real engineering problem isn&#x27;t the model—it&#x27;s the state machine that keeps the loop from exploding.</p></header>
+<div class="seminar__tags"><span>agentic-ai</span><span>llm-infrastructure</span><span>compiler-metaphor</span></div>
+<div class="seminar__premise"><p>Everyone is arguing about whether LLMs are &#x27;smart&#x27; enough to be agents, but the real question is whether our infrastructure is stupid enough to survive them.</p></div>
+<p class="seminar__spine"><span class="kicker">The distinction</span>The distinction is not between &#x27;chatbots&#x27; and &#x27;agents,&#x27; but between a stateless request-response interface and a stateful compiler that drives tools in a loop.</p>
+<section class="seminar__section" id="sec-1-the-compiler-metaphor"><div class="seminar__section-index">01</div><h2>The compiler metaphor</h2><p>In 2024, I complained that everybody had a different definition of what the term &#x27;agent&#x27; even meant. In 2025, I noted that &#x27;an agent runs tools in a loop to achieve a goal&#x27; had emerged as a useful, credible option. In 2026, we got to see how far that pattern could go. Tools running in a loop have flooded the world with new software vulnerabilities, solved the Riemann hypothesis, and may have secretly broken swathes of modern cryptography! Being able to effectively drive tools in a loop, with a goal in mind, over many rounds of conversation, turns out to be the most important capability of any LLM.</p>
+<p>This is what makes agents useful as opposed to error-prone. An agent that loses track of its goal halfway through is far less likely to achieve satisfying results. With hindsight, this is why the models that were released in November 2025—OpenAI’s GPT-5.1 and Anthropic’s Claude Opus 4.5—were such a big deal. I now think of these as the first agent-class models. They could drive their respective coding agent harnesses—Codex and Claude Code—effectively enough to become reliable daily drivers for software engineers.</p>
+<p>The next big upgrade came in June 2026, with the introduction of Claude Fable (and Mythos) 5. At the time, I called Fable relentlessly proactive. If you gave these models a goal and the necessary tools to get there, they could achieve that goal through brute-force. I call these goal-class models. Previously I called them &#x27;Fable-class&#x27;, but I don&#x27;t like tying the category to one vendor&#x27;s naming scheme. Claude Opus 5.5 and GPT-6 Astra fit this category for me as well.</p>
+<p>I think the most recent model releases from November and December justify introducing a third category: Imagination-class models. As 2026 comes to a close, the frontier models that set the standard come from the three leading labs: Claude Opus 5.6 from Anthropic (December 21st), GPT-6.3 Astra from OpenAI (December 11th), and Gemini 4 Neon from Google (November 18th). (If their own benchmarks hold up there’s a chance SpaceX may be joining this group with Grok 5, announced on the 31st of December but not yet generally available.)</p>
+<p>I’ve started to think of these as imagination-class models, defined like this: If you can imagine software, and it’s possible to build, they can build it for you. Putting it this way feels absurd, but I think it’s justified. It’s extremely difficult to find software challenges that these models can’t take on. My backlog of ambitious projects has been falling like dominos.</p></section>
+<section class="seminar__section" id="sec-2-the-state-machine-that-doesn-t-e"><div class="seminar__section-index">02</div><h2>The state machine that doesn&#x27;t explode</h2><p>The interesting engineering problem isn&#x27;t the model, it&#x27;s the state machine that keeps the loop from exploding. A chatbot is a function: input in, output out, stateless. An agent is a compiler: it takes a high-level goal, breaks it into a sequence of tool calls, executes them, observes the results, and iterates. The loop is the unit of work. The state is the context: what has been done, what has failed, what the current hypothesis is.</p>
+<p>When the loop is short, the model can hold the state in its context window. When the loop is long, the context window fills up, the model loses track of its goal, and the agent starts hallucinating its way back to the starting line. This is not a model problem. It is an infrastructure problem. The model is the compiler. The harness is the operating system. The state machine is the process scheduler.</p>
+<p>The metric that matters is not the model&#x27;s benchmark score. It is the loop&#x27;s survival rate: the percentage of multi-step tasks that the agent completes without losing its goal. The consequence is that the most valuable engineering work in 2026 is not training better models. It is building better harnesses: the state machines, the context managers, the error recovery loops that keep the compiler from crashing.</p></section>
+<section class="seminar__section" id="sec-3-the-infrastructure-is-stupid-eno"><div class="seminar__section-index">03</div><h2>The infrastructure is stupid enough</h2><p>Everyone is arguing about whether LLMs are &#x27;smart&#x27; enough to be agents. The real question is whether our infrastructure is stupid enough to survive them. A smart agent in a dumb harness is a time bomb. A smart agent in a smart harness is a force multiplier. The harness has to be smart enough to catch the agent when it falls, but stupid enough to not interfere when it&#x27;s doing well.</p>
+<p>This is why the business model shifted. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition—saying that 95% of your code was written by AI is no longer surprising. The value is not in the model. It is in the loop.</p></section>
+<div class="seminar__turn"><span class="kicker">The turn</span><p>The industry is pretending &#x27;agentic AI&#x27; is a new paradigm, but it&#x27;s just the inevitable end-state of treating LLMs as compilers rather than chatbots. The interesting engineering problem isn&#x27;t the model, it&#x27;s the state machine that keeps the loop from exploding.</p></div>
+<div class="seminar__aside seminar__analogy"><p><span class="kicker">Analogy</span> The model is a compiler. The harness is the operating system. The state machine is the process scheduler.</p><p class="analogy__limit"><span class="kicker">Where it breaks</span> A compiler doesn&#x27;t have a &#x27;goal&#x27; in the way an agent does. It optimizes for correctness, not for achieving a user&#x27;s intent. The agent&#x27;s goal is a first-class object; the compiler&#x27;s goal is a second-order constraint.</p></div>
+<div class="seminar__aside seminar__decision"><span class="kicker">If you're deciding</span><dl><dt>When</dt><dd>You are building an agent that drives tools in a loop</dd><dt>Prefer</dt><dd>Invest in the harness: the state machine, the context manager, the error recovery loop</dd><dt>Avoid</dt><dd>Treating the model as the whole system; ignoring the loop&#x27;s survival rate</dd></dl></div>
+<p class="seminar__finish">The loop is the unit of work. The state is the context. The harness is the operating system. The model is just the compiler.</p>
+<footer class="seminar__sources"><h2>Sources</h2><ol><li id="src-1"><span class="num">[1]</span><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms" target="_blank" rel="noopener">2026 in LLMs: The year of tools in a loop</a><span class="kind">ARTICLE</span></li></ol></footer>
+</article>
+    </main>
+</body>
+</html>

@@ -1,5 +1,25 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "Your LLM is a compiler, not a chatbot",
+    "category": null,
+    "tags": [
+      "agentic-ai",
+      "llm-infrastructure",
+      "compiler-metaphor"
+    ],
+    "excerpt": "The industry is hyping 'agentic AI' as a new paradigm, but it's just the inevitable end-state of treating models as compilers. The real engineering problem isn't the model—it's the state machine that keeps the loop from exploding.",
+    "hn_refs": [],
+    "further_reading": [],
+    "source_attribution": null,
+    "share_description": "Your LLM is a compiler, not a chatbot",
+    "social_teasers": {
+      "linkedin": "Your LLM is a compiler, not a chatbot\n\nYour LLM is a compiler, not a chatbot\n\nhttps://hafs.dev/blog/2027-01-02.html\n\n#agentic-ai #llm-infrastructure #compiler-metaphor",
+      "x": "Your LLM is a compiler, not a chatbot\nhttps://hafs.dev/blog/2027-01-02.html"
+    },
+    "canonical_url": "https://hafs.dev/blog/2027-01-02.html"
+  },
+  {
     "date": "2027-01-01",
     "title": "Grok 5 isn't a chatbot; it's a contractor",
     "category": null,
