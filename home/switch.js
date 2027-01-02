@@ -8,7 +8,7 @@
     const g = canvas.getContext('2d');
     const OK = 0, SAVED = 1, LOST = 2;
     const STEP = 9, BAR = 6, CAP = 12, WINDOW = 100;
-    const MAIN_FAILS = 0.08, MAIN_SLOW = 0.08, SECOND_FAILS = 0.05, TOO_SLOW = 900;
+    const MAIN_FAILS = 0.12, MAIN_SLOW = 0.12, SECOND_FAILS = 0.05, TOO_SLOW = 900;
     const CROWD = 500;
     const FLIPS_ITSELF_AFTER = 7000;
 

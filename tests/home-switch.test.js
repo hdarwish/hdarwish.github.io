@@ -111,8 +111,8 @@ test('with the switch off, only slow or failed questions are lost', () => {
   page.press('layer'); page.press('layer');
   let sum = 0;
   for (let i = 0; i < 80; i++) { page.wait(5000); sum += page.rate(); }
-  // 8% fail and 8% of the rest are too slow.
-  assert.ok(Math.abs(sum / 80 - 84.6) < 1.5, (sum / 80).toFixed(1));
+  // 12% fail and 12% of the rest are too slow.
+  assert.ok(Math.abs(sum / 80 - 77.4) < 1.5, (sum / 80).toFixed(1));
 });
 
 console.log(`\n${passed} passed, ${failures.length} failed`);
