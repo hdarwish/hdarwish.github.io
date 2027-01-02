@@ -67,6 +67,16 @@ test('the files the page loads and the pages it links to exist', () => {
   for (const f of local) assert.ok(tracked.has(f), f);
 });
 
+test('the home page and the blog list take their blue from accent.css', () => {
+  const blues = fs.readFileSync(path.join(root, 'accent.css'), 'utf8').match(/#[0-9a-f]{6}/gi);
+  assert.strictEqual(blues.length, 2);
+  for (const file of ['index.html', 'blog.html', 'v2.css']) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8').toLowerCase();
+    for (const blue of blues) assert.ok(!text.includes(blue.toLowerCase()), file + ' repeats ' + blue);
+    if (file.endsWith('.html')) assert.ok(text.includes('href="accent.css"'), file + ' does not load accent.css');
+  }
+});
+
 test('search engines may list the page', () => assert.ok(!/noindex/.test(html)));
 
 test('home/videos.json has enough to fill the page', () => {

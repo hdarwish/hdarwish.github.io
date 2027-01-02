@@ -30,6 +30,7 @@
         document.documentElement.dataset.mode = modes[t] || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
     </script>
+    <link rel="stylesheet" href="accent.css">
     <link rel="preload" href="home/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <noscript><style>
     #mode, .nav-toggle, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; text-decoration: none; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
@@ -41,14 +42,14 @@
     :root {
         color-scheme: light;
         --bg: #fefdfb; --ink: #191917; --soft: #5f5e58; --line: #d5d0c5; --raised: #f3efe5;
-        --pale: #8b8a83; --mark: #ff5b1f; --mark-ink: #191917;
+        --pale: #8b8a83; --mark: var(--blue); --mark-ink: #fefdfb;
         --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
         --side: clamp(1.1rem, 3.2vw, 3.5rem); --nav: 3.25rem; --rule: 2px solid var(--ink);
     }
     [data-mode="dark"] {
         color-scheme: dark;
         --bg: #191a1c; --ink: #f5f3ee; --soft: #b3b2ac; --line: #3a3b40; --raised: #25262a;
-        --pale: #7b7b7c; --mark: #ff5b1f; --mark-ink: #191917;
+        --pale: #7b7b7c; --mark: var(--blue-dark); --mark-ink: #191a1c;
     }
     *, ::before, ::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -59,7 +60,7 @@
     h3 { font-weight: 800; font-stretch: 78%; font-size: clamp(2.1rem, 3.6vw, 3.4rem); line-height: .95; letter-spacing: -.015em; }
     h4 { font-weight: 800; font-stretch: 78%; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.05; }
     a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; } a:hover { text-decoration-thickness: 4px; }
-    :focus-visible { outline: 4px solid currentColor; outline-offset: 4px; }
+    :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
     button { font: inherit; color: inherit; cursor: pointer; } b { font-weight: 700; }
     img, svg, video { display: block; max-width: 100%; height: auto; }
     .soft, time { color: var(--soft); font-size: 1rem; } .big { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.36; max-width: 44rem; }

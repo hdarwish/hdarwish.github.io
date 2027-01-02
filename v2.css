@@ -484,14 +484,14 @@
   --ink-strong:  #191917;   /* headings */
   --ink-soft:    #686761;   /* secondary / muted */
   --ink-faint:   #686761;   /* tertiary / labels */
-  --accent:      #224fe4;   /* the sole interactive blue */
-  --accent-soft: rgba(34, 79, 228, 0.08);
+  --accent:      var(--blue);   /* the sole interactive blue */
+  --accent-soft: color-mix(in srgb, var(--blue) 8%, transparent);
   --btn-fg:      #fefdfb;
   --line:        #e4e0d6;   /* hairlines, dividers */
   --line-strong: #d5d0c5;   /* interactive borders */
-  --kicker:      #224fe4;   /* mono kicker labels */
+  --kicker:      var(--blue);   /* mono kicker labels */
   --code-bg:     #f0ece2;
-  --code-ink:    #224fe4;
+  --code-ink:    var(--blue);
   /* flat surfaces — editorial has no card shadows */
   --card-shadow: none;
 
@@ -510,7 +510,7 @@
   --section-gap: 4rem;
 
   /* status badges: accent blue for live, muted grays otherwise */
-  --st-live:      #224fe4;
+  --st-live:      var(--blue);
   --st-oss:       #4a5568;
   --st-building:  #5f5e58;
   --st-offer:     #4a5568;
@@ -529,14 +529,14 @@
   --ink-strong:  #f5f3ee;   /* headings */
   --ink-soft:    #b3b2ac;   /* secondary / muted */
   --ink-faint:   #94938d;   /* tertiary / labels */
-  --accent:      #8eadff;   /* periwinkle interactive */
-  --accent-soft: rgba(142, 173, 255, 0.14);
+  --accent:      var(--blue-dark);   /* periwinkle interactive */
+  --accent-soft: color-mix(in srgb, var(--blue-dark) 14%, transparent);
   --btn-fg:      #191a1c;
   --line:        #2c2d31;   /* hairlines */
   --line-strong: #3a3b40;   /* interactive borders */
-  --kicker:      #8eadff;   /* mono kicker labels */
+  --kicker:      var(--blue-dark);   /* mono kicker labels */
   --code-bg:     #202125;
-  --code-ink:    #8eadff;
+  --code-ink:    var(--blue-dark);
   --card-shadow: none;
 
   --font-display: 'Newsreader', Georgia, serif;
@@ -551,7 +551,7 @@
   --body-lh:    1.5789;
   --section-gap: 4rem;
 
-  --st-live:      #8eadff;
+  --st-live:      var(--blue-dark);
   --st-oss:       #9aa3b2;
   --st-building:  #b3b2ac;
   --st-offer:     #9aa3b2;
