@@ -1,0 +1,56 @@
+[
+ {
+  "id": "ABxCc9cmON0",
+  "date": "2026-09-18",
+  "title": "Policy Gradients and REINFORCE",
+  "kind": "video"
+ },
+ {
+  "id": "twOcSumoNZo",
+  "date": "2026-09-17",
+  "title": "Flame Graphs: Finding the Slow Line Instead of Guessing It",
+  "kind": "video"
+ },
+ {
+  "id": "wBqFUvGuZ_s",
+  "date": "2026-09-17",
+  "title": "The Outbox Pattern: Why Writing to a Database and a Queue Loses Data",
+  "kind": "video"
+ },
+ {
+  "id": "-T5fwrtniLE",
+  "date": "2026-12-28",
+  "title": "Browser-Native LLMs: When the Page Itself Generates the Text",
+  "kind": "short"
+ },
+ {
+  "id": "OT7oK1XK8lc",
+  "date": "2026-12-26",
+  "title": "Why Giant Files Get Split Into Chunks",
+  "kind": "short"
+ },
+ {
+  "id": "omJjzMJFevY",
+  "date": "2026-12-25",
+  "title": "What Pixels Survive: The Image Encoder Trades Detail for Cost",
+  "kind": "short"
+ },
+ {
+  "id": "-lDoVgJTm7k",
+  "date": "2026-12-24",
+  "title": "A2A Tasks: Partial Artifacts Deliver Value Before the Final Reconciliation",
+  "kind": "short"
+ },
+ {
+  "id": "pWdkTmkUDR0",
+  "date": "2026-12-23",
+  "title": "Why Dynamic Batching Helps GPU Inference",
+  "kind": "short"
+ },
+ {
+  "id": "Z5cJNGvF7L8",
+  "date": "2026-12-22",
+  "title": "Tell Me About Yourself: Compress Your History Into a Fit Argument",
+  "kind": "short"
+ }
+]
