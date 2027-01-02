@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="accent.css">
     <link rel="preload" href="home/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <noscript><style>
-    #mode, .nav-toggle, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; text-decoration: none; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
+    #mode, .nav-toggle, .scene, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; } html #layer span { background: none; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
     html .nav { position: static; flex-wrap: wrap; } html .nav-links { position: static; display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding: 0; border: 0; } html .nav-links a { padding: .6rem 0; font-size: 1.0625rem; }
     </style></noscript>
     <style>
@@ -78,23 +78,25 @@
     /* ---- the switch ---- */
     .stage { --fail: 0; --tone: color-mix(in srgb, var(--pale) calc(var(--fail) * 100%), var(--ink)); display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); padding-top: clamp(.25rem, 1vw, .8rem); }
     .who { padding: 0 var(--side); font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; } .who b { font-weight: 800; font-size: 1.35em; margin-right: .35em; }
-    h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 15.6svh), 13rem); margin: .1em 0 .12em; line-height: .88; color: var(--tone); }
-    #layer { display: inline; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; color: inherit; } #layer[aria-checked="true"] { text-decoration-color: var(--mark); }
+    h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 13.7svh), 13rem); margin: .1em 0 .2em; line-height: calc(var(--rise) + var(--gap)); color: var(--tone); --rise: .724em; --gap: .13em; --bar: .28em; }
+    /* --rise is the height of a d, --bar how far the underline reaches below the line. Its room goes below the words only, so the gaps between the lines stay equal. */
+    #layer { display: inline-block; font: inherit; line-height: calc(var(--rise) + var(--gap) + var(--bar)); margin: calc(var(--bar) / -2) 0 calc(var(--bar) / 2); letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; color: inherit; outline: none; }
+    #layer span { --line: currentColor; padding: 0 .03em .07em 0; background: linear-gradient(var(--line), var(--line)) .042em 100% / calc(100% - .062em) .045em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; } #layer[aria-checked="true"] span { --line: var(--mark); }
     #layer i { display: inline-block; vertical-align: -.015em; margin-right: .13em; position: relative; width: 1.06em; height: .56em; border: .05em solid currentColor; border-radius: 1em; color: var(--ink); }
     #layer i::before { content: 'off'; position: absolute; right: .5em; top: 0; font: 800 .26em/1.72 var(--font); font-stretch: 85%; letter-spacing: 0; }
     #layer i::after { content: ''; position: absolute; top: .07em; left: .07em; width: .32em; height: .32em; border-radius: 50%; border: .06em solid currentColor; transition: transform .25s cubic-bezier(.3, 1.4, .6, 1); }
     #layer[aria-checked="true"] i { background: var(--mark); border-color: var(--mark); } #layer[aria-checked="true"] i::before { content: 'on'; color: var(--mark-ink); right: auto; left: .5em; }
     #layer[aria-checked="true"] i::after { transform: translateX(.5em); background: var(--mark-ink); border-color: var(--mark-ink); }
-    #layer:hover i { box-shadow: 0 0 0 .04em var(--bg), 0 0 0 .08em currentColor; }
+    #layer:focus-visible:not([data-pointed]) i { outline: max(3px, .03em) solid var(--ink); outline-offset: max(3px, .03em); }
+    .scene { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding: 0 var(--side) .6rem; line-height: 1.4; }
     .tape { flex: 1 1 7rem; min-height: 6rem; max-height: 20rem; width: 100%; height: 0; display: block; }
     .board { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem clamp(1.5rem, 4vw, 4rem); padding: .9rem var(--side) 1rem; align-items: center; }
-    .rate { display: flex; align-items: center; gap: .9rem; line-height: 1.2; } .rate strong { font-size: clamp(3rem, 5.6vw, 5.8rem); font-weight: 850; font-stretch: 72%; line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 2.3em; white-space: nowrap; color: var(--tone); }
-    .mood { display: flex; align-items: center; gap: .4rem; font-weight: 800; max-width: 11.5rem; line-height: 1.15; } .mood svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 3; } .mood path { display: none; } .mood[data-mood="good"] .good, .mood[data-mood="busy"] .busy, .mood[data-mood="bad"] .bad { display: block; }
-    .gist { max-width: 32rem; min-height: 4.5em; display: flex; align-items: center; }
-    .break { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 27rem; } .break button { min-height: 3rem; padding: 0 1.1rem; border: 2px solid currentColor; background: none; font-weight: 700; } .break button:hover, .break [data-on] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .key { font-size: 1rem; line-height: 1.4; } .key span { white-space: nowrap; } .key svg { display: inline-block; width: .8em; height: 1em; vertical-align: -.1em; margin: 0 .3em 0 .1em; fill: none; stroke: currentColor; stroke-width: 2; } .key .full { fill: currentColor; } .key .saved { stroke: var(--mark); stroke-width: 4; }
+    .rate { --size: clamp(3rem, 5.6vw, 5.8rem); display: flex; align-items: center; gap: .8rem; min-width: calc(1.45 * var(--size) + 11.3rem); font-weight: 700; line-height: 1.2; } .rate strong { font-size: var(--size); font-weight: 850; font-stretch: 72%; line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--tone); } .rate span { max-width: 10.5rem; }
+    .gist { max-width: 34rem; min-height: 4.5em; } .gist b { font-weight: 800; }
+    .break { display: flex; flex-direction: column; gap: .6rem; } .break button { min-height: 3rem; padding: 0 1.1rem; border: 2px solid currentColor; background: none; font-weight: 700; } .break button:hover, .break [data-on] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .key { display: flex; flex-wrap: wrap; gap: 0 1.1rem; } .key svg { display: inline-block; width: .8em; height: 1em; vertical-align: -.1em; margin: 0 .3em 0 .1em; fill: none; stroke: currentColor; stroke-width: 2; } .key .full { fill: var(--tone); stroke: var(--tone); } .key .saved { stroke: var(--mark); stroke-width: 4; }
     .paths { display: flex; flex-wrap: wrap; gap: .2rem clamp(1.2rem, 3vw, 2.6rem); padding: .55rem var(--side) .9rem; border-top: 2px solid currentColor; font-weight: 700; } .paths a { padding: .45rem 0; }
-    .stage:not(.live) :is(.tape, .board) { visibility: hidden; }
+    .stage:not(.live) :is(.scene, .tape, .board) { visibility: hidden; }
 
     main > section, footer { padding: clamp(4rem, 8vw, 7.5rem) var(--side) 0; }
 
@@ -145,7 +147,7 @@
         .area { padding-top: 3.5rem; } .area li { scroll-margin-top: min(37svh, 21rem); } .two { grid-template-columns: minmax(0, 1fr); } .reel { grid-template-columns: repeat(3, 1fr); } .reel .video { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
-        h1 { font-size: 16.2vw; } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; align-items: start; } .break button { flex: 1 1 auto; padding: 0 .7rem; } .tape { min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
+        h1 { font-size: min(16.2vw, (100vw - 2 * var(--side)) * .178); } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .rate { min-width: 0; } .rate span { max-width: 15rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; } .tape { flex-basis: 5rem; min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
         .tools dl div, .jobs summary, .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -175,17 +177,16 @@
 
 <header class="stage" id="top">
     <p class="who"><b>Hafs Ibrahim</b> Lead AI Engineer in Abu Dhabi</p>
-    <h1>I build the <button type="button" role="switch" aria-checked="true" id="layer" aria-describedby="gist"><i aria-hidden="true"></i>production layer</button> of AI products.</h1>
+    <h1>I build the <button type="button" role="switch" aria-checked="true" id="layer" aria-describedby="gist"><i aria-hidden="true"></i><span>production layer</span></button> of AI products.</h1>
+    <div class="scene">
+        <p><b>A pretend shop chatbot.</b> Every bar is one customer’s question. Taller means slower.</p>
+        <p class="key"><span><svg viewBox="0 0 8 10" aria-hidden="true"><path class="full" d="M1 1h6v8H1z"/></svg>answered</span> <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1h6v8H1z"/><path class="saved" d="M1 2h6"/></svg>saved by my part</span> <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 1l8 8M8 1L0 9"/></svg>lost</span></p>
+    </div>
     <canvas class="tape" aria-hidden="true"></canvas>
     <div class="board">
-        <div class="rate"><strong id="rate">100%</strong>
-            <p class="mood" data-mood="good"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="good" d="M3 11l5 5L17 5"/><path class="busy" d="M10 3a7 7 0 1 1-7 7M10 6v5h4"/><path class="bad" d="M4 4l12 12M16 4L4 16"/></svg> <span id="mood">got an answer</span></p>
-        </div>
-        <p class="gist" id="gist" role="status">Switch on. A slow answer gets a second try, a broken one gets a stand-in, and a crowd gets a line to wait in.</p>
-        <div class="break">
-            <button type="button" id="crowd">Send a crowd</button><button type="button" id="outage">Unplug the AI</button>
-            <p class="key">Every bar is one question: <span><svg viewBox="0 0 8 10" aria-hidden="true"><path class="full" d="M1 1h6v8H1z"/></svg>answered</span>, <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1h6v8H1z"/><path class="saved" d="M1 2h6"/></svg>rescued</span>, <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 1l8 8M8 1L0 9"/></svg>lost</span>. A toy that lives in this page, so break it all you like.</p>
-        </div>
+        <p class="rate"><strong id="rate">100</strong> <span>of the last 100 customers got an answer</span></p>
+        <p class="gist" id="gist" role="status"><b>My part, the production layer: on.</b> If the AI is slow, we ask again. If it fails, a backup answers. If everyone comes at once, they wait in line.</p>
+        <div class="break"><button type="button" id="crowd">Send 500 customers at once</button><button type="button" id="outage">Break the AI</button></div>
     </div>
     <p class="paths"><a href="#projects">See what I made</a> <a href="#notes">Read the newest note</a> <a href="#videos">Watch something</a> <a href="#contact">Say hello</a></p>
 </header>

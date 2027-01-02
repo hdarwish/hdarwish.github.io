@@ -77,6 +77,14 @@ test('the home page and the blog list take their blue from accent.css', () => {
   }
 });
 
+test('the toy says what its code does', () => {
+  const code = fs.readFileSync(path.join(root, 'home/switch.js'), 'utf8');
+  const number = (name) => code.match(new RegExp(name + ' = (\\d+)'))[1];
+  assert.ok(page.includes(`Send ${number('CROWD')} customers at once`));
+  assert.ok(page.includes(`of the last ${number('WINDOW')} customers got an answer`));
+  assert.ok(code.includes(page.match(/<b>My part, the production layer: on\.<\/b> ([^<]+)</)[1]), 'the first words differ from the ones home/switch.js writes');
+});
+
 test('search engines may list the page', () => assert.ok(!/noindex/.test(html)));
 
 test('home/videos.json has enough to fill the page', () => {
