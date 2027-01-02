@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="lumen">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,10 +19,12 @@
     <meta name="twitter:image" content="https://hafs.dev/og-image.png">
     <script>
     /* Theme bootstrap — runs before first paint: no flash of wrong theme.
-       Explicit ?theme= param wins (themed visit / preview links); else localStorage. */
+       Slim mirror of the boot in theme.js (shared source of truth).
+       Explicit ?theme= param wins (themed visit / preview links); else
+       localStorage; else the default. Full cycle list lives in theme.js. */
     (function () {
         var T = 'portfolio-theme';
-        var valid = ['swiss', 'paper', 'blueprint', 'seminar'];
+        var valid = ['lumen','lumen-ink','seminar','swiss','paper','blueprint','dark','light','eink','xterm','drunk'];
         var q = null, t = null;
         try {
             q = new URLSearchParams(location.search).get('theme');
@@ -33,14 +35,15 @@
                 t = localStorage.getItem(T);
             }
         } catch (e) {}
-        if (valid.indexOf(t) === -1) t = 'paper';
+        if (valid.indexOf(t) === -1) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'lumen-ink' : 'lumen';
         document.documentElement.setAttribute('data-theme', t);
     })();
     </script>
+    <script src="theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="v2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="v2.css?v=lumen">
     <style>
     /* ============================================================
        PORTFOLIO — v2 editorial restyle
@@ -71,7 +74,7 @@
         color: var(--kicker);
     }
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
-    .section { padding: var(--section-gap) 0; scroll-margin-top: calc(var(--nav-h) + var(--bar-h) + 1rem); }
+    .section { padding: var(--section-gap) 0; scroll-margin-top: calc(var(--nav-h) + 1rem); }
     .section-title {
         font-family: var(--font-display);
         font-weight: 700;
@@ -113,6 +116,7 @@
         padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
     }
     .nav-links a:hover { color: var(--accent); }
+    @media (min-width: 761px) and (max-width: 800px) { .nav-links { gap: 1rem; } }
     .nav-toggle {
         display: none; background: none; border: 0; cursor: pointer; padding: 0.5rem;
         flex-direction: column; gap: 5px;
@@ -121,17 +125,21 @@
         display: block; width: 22px; height: 2px; background: var(--ink);
         transition: transform 0.25s ease, opacity 0.2s ease;
     }
-    /* theme-cycle (kept from v14 markup; re-skinned, still cycles themes) */
+    /* theme-cycle: the single top-right theme switcher (theme.js drives it).
+       Tap target ≥44px; name collapses to icon at ≤980px but the box stays
+       a full square on mobile so the hit area never shrinks below 44px. */
     .theme-cycle {
         display: inline-flex; align-items: center; gap: 0.45rem;
         font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
         color: var(--ink-soft); background: transparent; border: 1px solid var(--line-strong);
         border-radius: 4px; padding: 0.35rem 0.7rem; cursor: pointer;
+        min-height: 44px; min-width: 44px;
         transition: color 0.2s, border-color 0.2s;
     }
     .theme-cycle:hover { color: var(--accent); border-color: var(--accent); }
-    .theme-cycle .theme-icon { font-size: 0.9rem; line-height: 1; }
+    .theme-cycle .theme-icon { font-size: 0.95rem; line-height: 1; }
     @media (max-width: 980px) { .theme-cycle .theme-name { display: none; } }
+    @media (max-width: 760px) { .theme-cycle { padding: 0; justify-content: center; } }
     @media (max-width: 760px) {
         .nav-toggle { display: flex; }
         .nav-links {
@@ -144,42 +152,6 @@
         .nav-links li { width: 100%; }
         .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.8rem; border-bottom: 1px solid var(--line); }
     }
-
-    /* ---- theme bar (Swiss / Paper / Blueprint / Seminar) -------- */
-    .themebar {
-        position: sticky; top: var(--nav-h); z-index: 49;
-        background: color-mix(in srgb, var(--nav-bg) 86%, transparent);
-        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-    }
-    .themebar-inner {
-        max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; height: var(--bar-h);
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .themebar-index {
-        font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500;
-        text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint);
-        white-space: nowrap;
-    }
-    .themebar-index b { color: var(--accent); font-weight: 600; }
-    .themebar-controls { display: flex; gap: 6px; }
-    .thm {
-        display: inline-flex; align-items: center; gap: 7px;
-        background: transparent; border: 1px solid var(--line-strong); color: var(--ink-soft);
-        font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500;
-        text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 4px;
-        cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s;
-    }
-    .thm:hover { color: var(--ink); border-color: var(--ink-soft); }
-    .thm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .thm[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--btn-fg); }
-    .thm-sw { width: 9px; height: 9px; display: inline-block; flex: none; border-radius: 2px; }
-    .thm[data-theme-btn="swiss"] .thm-sw     { background: #0a0a0a; border: 1px solid #b4ff39; }
-    .thm[data-theme-btn="paper"] .thm-sw     { background: #efe6d3; border: 1px solid #b5541f; }
-    .thm[data-theme-btn="blueprint"] .thm-sw { background: #0a1b30; border: 1px solid #8ab4e8; }
-    .thm[data-theme-btn="seminar"] .thm-sw   { background: #161009; border: 1px solid #e08b4e; }
-    .thm[aria-pressed="true"] .thm-sw { border-color: var(--btn-fg); }
-    @media (max-width: 560px) { .themebar-index { display: none; } }
 
     /* ---- hero -------------------------------------------------- */
     .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line); }
@@ -239,40 +211,47 @@
     .journey-landmass { stroke: var(--line-strong); }
     .journey-flight-path, .journey-flight-seg { stroke: var(--accent); }
     .journey-dot, .journey-dot-glow, .journey-dot-pulse { fill: var(--accent); }
+    .journey-city { cursor: pointer; outline: none; }
+    .journey-city:focus-visible .journey-dot { stroke: var(--ink-strong); stroke-width: 2.5; }
+    /* Abu Dhabi's glow lies over Dubai's dot. */
+    .journey-city-current .journey-dot-glow { pointer-events: none; }
+    /* Where a press counts. Abu Dhabi's is small so that it stays off Dubai's dot. */
+    .journey-hit { fill: none; pointer-events: all; }
     .journey-label {
         fill: var(--ink-soft); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em;
     }
     @media (max-width: 760px) { .journey-map-wrap { display: none; } }
     .journey-card-overlay {
-        position: absolute; inset: 0; display: none; pointer-events: none;
+        position: absolute; inset: 0; pointer-events: none;
     }
     .journey-card {
-        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-        width: min(26rem, 92%); max-height: 86%; overflow: auto;
+        display: none; position: absolute; top: 50%; right: 4%; transform: translateY(-50%);
+        width: min(28rem, 50%); max-height: min(90%, calc(100vh - 6.5rem)); overflow: auto;
+        scroll-margin: 5rem 0 1rem;
         background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 6px;
-        box-shadow: 0 18px 50px rgba(0,0,0,0.45); padding: 1.4rem 1.5rem; pointer-events: auto;
+        box-shadow: var(--card-shadow); padding: 1.4rem 1.5rem; pointer-events: auto;
     }
-    .journey-card[data-open="true"] { display: block; }
+    .journey-card.visible { display: block; }
     .journey-card-close {
-        position: absolute; top: 0.6rem; right: 0.8rem; background: none; border: 0;
-        color: var(--ink-soft); font-size: 1.4rem; line-height: 1; cursor: pointer;
+        position: absolute; top: 0.2rem; right: 0.4rem; background: none; border: 0;
+        color: var(--ink-soft); font-size: 1.4rem; line-height: 1; padding: 0.4rem 0.7rem; cursor: pointer;
     }
     .journey-card-close:hover { color: var(--accent); }
     .journey-card-header {
         display: flex; align-items: baseline; justify-content: space-between;
-        border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 1rem;
+        border-bottom: 1px solid var(--line); padding: 0 1.6rem 0.7rem 0; margin-bottom: 1rem;
     }
     .journey-card-city { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--ink-strong); }
-    .journey-card-years { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--kicker); }
+    .journey-card-years { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); }
     .journey-card-role { margin-bottom: 1.3rem; }
     .journey-card-role h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 0.2rem; }
     .journey-card-company { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); display: block; }
-    .journey-card-period { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-faint); display: block; margin: 0.2rem 0 0.5rem; }
+    .journey-card-period { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); display: block; margin: 0.2rem 0 0.5rem; }
     .journey-card-role p { font-size: 0.92rem; color: var(--ink-soft); margin: 0.4rem 0 0; line-height: 1.6; }
     .journey-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
     .journey-card-tags span {
         font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
-        padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-faint); background: var(--bg-raised);
+        padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-soft); background: var(--bg-raised);
     }
     /* mobile journey */
     .journey-mobile { display: none; }
@@ -288,10 +267,10 @@
     .journey-mobile-current { border-color: var(--accent); }
     .journey-mobile-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-bottom: 0.7rem; }
     .journey-mobile-city { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink-strong); }
-    .journey-mobile-period { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--kicker); display: block; margin: 0.15rem 0 0.8rem; }
+    .journey-mobile-period { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); display: block; margin: 0.15rem 0 0.8rem; }
     .journey-mobile-role { margin-bottom: 0.9rem; }
     .journey-mobile-role strong { font-family: var(--font-display); font-weight: 700; color: var(--ink-strong); display: block; }
-    .journey-mobile-role span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-faint); display: block; margin: 0.1rem 0 0.35rem; }
+    .journey-mobile-role span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-soft); display: block; margin: 0.1rem 0 0.35rem; }
     .journey-mobile-role p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; line-height: 1.55; }
     .journey-mobile-connector { flex: 0 0 24px; align-self: center; height: 1px; background: var(--line-strong); }
 
@@ -453,9 +432,6 @@
         letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);
     }
 
-    /* no-js fallback: keep page readable (theme defaults to paper via :root) */
-    .no-js .themebar { display: none; }
-
     /* ---- scroll fade-in (safe: only hidden when .pre is present) -------- */
     .fade-in.pre { opacity: 0; transform: translateY(14px); }
     .fade-in { transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -472,7 +448,7 @@
 <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="#" class="nav-logo">H<span class="accent">.</span>I</a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="nav-links">
@@ -487,24 +463,11 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <button class="theme-cycle" id="theme-cycle" aria-label="Switch theme" title="Switch theme">
-                <span class="theme-icon">🌑</span>
-                <span class="theme-name">dark</span>
+                <span class="theme-icon">📜</span>
+                <span class="theme-name">LUMEN</span>
             </button>
         </div>
     </nav>
-
-    <div class="themebar" id="themebar" role="region" aria-label="Theme switcher">
-        <div class="themebar-inner">
-            <span class="themebar-index" id="themebar-index"><b>01</b> / 04 — PAPER</span>
-            <div class="themebar-controls">
-                <button type="button" class="thm" data-theme-btn="swiss" aria-pressed="false"><span class="thm-sw"></span>Swiss</button>
-                <button type="button" class="thm" data-theme-btn="paper" aria-pressed="true"><span class="thm-sw"></span>Paper</button>
-                <button type="button" class="thm" data-theme-btn="blueprint" aria-pressed="false"><span class="thm-sw"></span>Blueprint</button>
-                <button type="button" class="thm" data-theme-btn="seminar" aria-pressed="false"><span class="thm-sw"></span>Seminar</button>
-            </div>
-        </div>
-    </div>
-
 
     <header class="hero">
         <div class="hero-bg"></div>
@@ -565,7 +528,7 @@
 
         <!-- Desktop: Interactive SVG Map -->
         <div class="journey-map-wrap" id="journey-map-wrap">
-            <svg id="journey-map" class="journey-map" viewBox="0 0 1000 556" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map showing career journey from Cairo to London to Dubai to Abu Dhabi">
+            <svg id="journey-map" class="journey-map" viewBox="0 0 1000 556" preserveAspectRatio="xMidYMid meet" role="group" aria-label="World map showing career journey from Cairo to London to Dubai to Abu Dhabi">
                 <defs>
                     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                         <feGaussianBlur stdDeviation="4" result="blur"/>
@@ -680,6 +643,7 @@
                         <circle class="journey-dot-glow" cx="569" cy="334" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="569" cy="334" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="569" cy="334" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="569" cy="334" r="12"/>
                         <text class="journey-label" x="569" y="360" text-anchor="middle">Cairo</text>
                     </g>
                     <!-- London -->
@@ -687,6 +651,7 @@
                         <circle class="journey-dot-glow" cx="221" cy="95" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="221" cy="95" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="221" cy="95" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="221" cy="95" r="12"/>
                         <text class="journey-label" x="221" y="78" text-anchor="middle">London</text>
                     </g>
                     <!-- Dubai -->
@@ -694,6 +659,7 @@
                         <circle class="journey-dot-glow" cx="837" cy="387" r="12" fill="var(--accent)" opacity="0.15"/>
                         <circle class="journey-dot-pulse" cx="837" cy="387" r="8" fill="var(--accent)" opacity="0.3"/>
                         <circle class="journey-dot" cx="837" cy="387" r="5" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="837" cy="387" r="12"/>
                         <text class="journey-label" x="837" y="378" text-anchor="middle">Dubai</text>
                     </g>
                     <!-- Abu Dhabi -->
@@ -701,6 +667,7 @@
                         <circle class="journey-dot-glow" cx="827" cy="395" r="14" fill="var(--accent)" opacity="0.2"/>
                         <circle class="journey-dot-pulse" cx="827" cy="395" r="9" fill="var(--accent)" opacity="0.35"/>
                         <circle class="journey-dot" cx="827" cy="395" r="6" fill="var(--accent)"/>
+                        <circle class="journey-hit" cx="827" cy="395" r="6.8"/>
                         <text class="journey-label" x="827" y="420" text-anchor="middle">Abu Dhabi</text>
                     </g>
                 </g>
@@ -708,7 +675,7 @@
 
             <!-- Experience cards overlay -->
             <div class="journey-card-overlay" id="journey-card-overlay">
-                <div class="journey-card" id="journey-card-cairo" data-city="cairo">
+                <div class="journey-card" id="journey-card-cairo" data-city="cairo" role="dialog" aria-label="Cairo">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Cairo</span>
@@ -734,7 +701,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-london" data-city="london">
+                <div class="journey-card" id="journey-card-london" data-city="london" role="dialog" aria-label="London">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">London</span>
@@ -751,7 +718,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-dubai" data-city="dubai">
+                <div class="journey-card" id="journey-card-dubai" data-city="dubai" role="dialog" aria-label="Dubai">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Dubai</span>
@@ -777,7 +744,7 @@
                     </div>
                 </div>
 
-                <div class="journey-card" id="journey-card-abudhabi" data-city="abudhabi">
+                <div class="journey-card" id="journey-card-abudhabi" data-city="abudhabi" role="dialog" aria-label="Abu Dhabi">
                     <button class="journey-card-close" aria-label="Close card">&times;</button>
                     <div class="journey-card-header">
                         <span class="journey-card-city">Abu Dhabi</span>
@@ -787,7 +754,7 @@
                         <h3>Lead AI Engineer</h3>
                         <span class="journey-card-company">Shory &mdash; First Tech</span>
                         <span class="journey-card-period">May 2025 &ndash; Present</span>
-                        <p>Lead AI engineer across the AI org &mdash; part architect, part builder, part the person who makes sure things actually deploy. <strong>AIDA:</strong> multi-agent insurance assistant that infers specialties from symptoms, finds in-network providers, and books appointments. <strong>Nexes-ADE:</strong> document extraction pipeline where OCR meets LLMs to process insurance documents at scale. <strong>Quote Compare:</strong> LangGraph-powered policy comparison engine. Also designed the GitOps foundation from scratch &mdash; ArgoCD app-of-apps, shared Helm charts, AWS EKS + Azure AKS, full LGTM observability stack (Prometheus, Grafana, Loki, Tempo, OpenTelemetry).</p>
+                        <p>Lead AI engineer across the AI org &mdash; part architect, part builder, part the person who makes sure things actually deploy. <strong>Insurance assistant:</strong> multi-agent system that helps people find a healthcare provider and book an appointment. <strong>Document extraction:</strong> OCR meets LLMs to process insurance documents at scale. <strong>Quote comparison:</strong> LangGraph-powered policy comparison engine. Also designed the GitOps foundation from scratch &mdash; ArgoCD, shared Helm charts, AWS EKS + Azure AKS, and the observability stack (Prometheus, Grafana, Loki, Tempo, OpenTelemetry).</p>
                         <div class="journey-card-tags">
                             <span>Multi-Agent</span><span>LangGraph</span><span>LLMs</span><span>EKS</span><span>Terraform</span><span>GitOps</span><span>Observability</span>
                         </div>
@@ -865,7 +832,7 @@
                         <div class="journey-mobile-role">
                             <strong>Lead AI Engineer</strong>
                             <span>Shory &mdash; First Tech &middot; 2025&ndash;Present</span>
-                            <p>Lead AI engineer across the AI org. AIDA multi-agent insurance assistant (symptoms &rarr; provider booking). Nexes-ADE document extraction at scale (OCR + LLMs). LangGraph-powered Quote Compare engine. Designed GitOps foundation with ArgoCD, Helm, AWS EKS + Azure AKS, and full LGTM observability stack.</p>
+                            <p>Lead AI engineer across the AI org. Multi-agent insurance assistant (provider search and booking). Document extraction at scale (OCR + LLMs). LangGraph-powered quote comparison. Designed GitOps foundation with ArgoCD, Helm, AWS EKS + Azure AKS, and the observability stack.</p>
                         </div>
                     </div>
                     <div class="journey-card-tags">
@@ -935,10 +902,10 @@
                         </div>
                         <ul class="timeline-details">
                             <li>Lead AI engineer across the AI org &mdash; part architect, part builder, part the person who makes sure things actually deploy and stay up. I bring both the AI and the DevOps lens, which turns out to be a rare and useful combination in a fast-moving insurtech.</li>
-                            <li><strong>AIDA:</strong> The core AI insurance assistant &mdash; multi-agent system with a booking agent that infers specialties from symptoms, finds in-network providers, and books appointments via browser automation. Also owns the ETL pipeline that keeps the data fresh from legacy MSSQL sources.</li>
-                            <li><strong>Nexes-ADE:</strong> Automated document extraction &mdash; OCR meets LLMs to process insurance documents at scale. Async HTTP clients, connection pool tuning, audit logging on every <code>/extract</code> call. The unglamorous reliability work that makes throughput real.</li>
-                            <li><strong>Quote Compare:</strong> LangGraph-powered insurance quote comparison engine that helps users make sense of competing policies. The kind of product where AI needs to be accurate, not just fast.</li>
-                            <li><strong>Platform Engineering:</strong> Designed the GitOps foundation from scratch &mdash; app-of-apps ArgoCD pattern, shared Helm base charts, multi-env/multi-cloud directory layout (AWS EKS + Azure AKS). Terraform IaC modules for everything: clusters, Key Vaults, workload identity, managed databases. Built the full LGTM observability stack &mdash; Prometheus, Grafana, Loki, Tempo, OpenTelemetry &mdash; instrumented across all services. Engineers commit a YAML file and push; ArgoCD reconciles within 3 minutes. No kubectl apply, no scripts.</li>
+                            <li><strong>Insurance assistant:</strong> Multi-agent system that helps people find a healthcare provider and book an appointment. Also owns the pipeline that keeps its data fresh.</li>
+                            <li><strong>Document extraction:</strong> OCR meets LLMs to process insurance documents at scale. Plus the unglamorous reliability work that makes throughput real.</li>
+                            <li><strong>Quote comparison:</strong> LangGraph-powered insurance quote comparison engine that helps users make sense of competing policies. The kind of product where AI needs to be accurate, not just fast.</li>
+                            <li><strong>Platform Engineering:</strong> Designed the GitOps foundation from scratch with ArgoCD, shared Helm charts and Terraform, across AWS EKS and Azure AKS. Built the observability stack &mdash; Prometheus, Grafana, Loki, Tempo, OpenTelemetry. Engineers commit and push; ArgoCD does the rest.</li>
                         </ul>
                     </div>
                 </div>
@@ -1070,7 +1037,7 @@
             </h3>
             <div class="projects-grid featured-grid">
 
-                <div class="project-card featured">
+                <div class="project-card featured c1">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1088,7 +1055,7 @@
                     </div>
                 </div>
 
-                <div class="project-card featured">
+                <div class="project-card featured c5">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1116,7 +1083,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener" class="project-card">
+                <a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1134,7 +1101,7 @@
                     </div>
                 </a>
 
-                <a href="https://herald.hafs.dev/" target="_blank" rel="noopener" class="project-card">
+                <a href="https://herald.hafs.dev/" target="_blank" rel="noopener" class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1159,7 +1126,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="services/index.html" class="project-card">
+                <a href="services/index.html" class="project-card c3">
                     <div class="project-status">
                         <span class="status-badge status-offer">Offer</span>
                     </div>
@@ -1177,7 +1144,7 @@
                     </div>
                 </a>
 
-                <a href="dataaudit/index.html" class="project-card">
+                <a href="dataaudit/index.html" class="project-card c1">
                     <div class="project-status">
                         <span class="status-badge status-offer">Offer</span>
                     </div>
@@ -1202,7 +1169,7 @@
             </h3>
             <div class="projects-grid">
 
-                <a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener" class="project-card">
+                <a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener" class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1217,7 +1184,7 @@
                     </div>
                 </a>
 
-                <a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener" class="project-card">
+                <a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-oss">Open Source</span>
                     </div>
@@ -1232,7 +1199,7 @@
                     </div>
                 </a>
 
-                <div class="project-card">
+                <div class="project-card c5">
                     <div class="project-status">
                         <span class="status-badge status-wip">Building</span>
                     </div>
@@ -1250,7 +1217,7 @@
                     </div>
                 </div>
 
-                <a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener" class="project-card">
+                <a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener" class="project-card c3">
                     <div class="project-status">
                         <span class="status-badge status-live">Live</span>
                     </div>
@@ -1268,7 +1235,7 @@
                     </div>
                 </a>
 
-                <a href="codereview/index.html" class="project-card">
+                <a href="codereview/index.html" class="project-card c2">
                     <div class="project-status">
                         <span class="status-badge status-waitlist">Waitlist</span>
                     </div>
@@ -1286,7 +1253,7 @@
                     </div>
                 </a>
 
-                <div class="project-card">
+                <div class="project-card c4">
                     <div class="project-status">
                         <span class="status-badge status-wip">Building</span>
                     </div>
@@ -1484,7 +1451,8 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <script src="script.js?v=lumen"></script>
+    <script src="lively.js?v=lumen"></script>
 
     <!--
       Zero-infra YouTube inquiry attribution. No cookie, no localStorage, no pixel,
@@ -1575,82 +1543,6 @@
         })();
     </script>
 
-    <script>
-    /* ============================================
-       THEME SWITCHER — one attribute swap re-skins
-       everything. CSS custom properties per theme,
-       zero content re-render, no flash of wrong theme.
-       ============================================ */
-    (function () {
-        var T = 'portfolio-theme';
-        var ORDER = ['swiss', 'paper', 'blueprint', 'seminar'];
-        var NAMES = { swiss: 'SWISS', paper: 'PAPER', blueprint: 'BLUEPRINT', seminar: 'SEMINAR' };
-        var ICONS = { swiss: '◼', paper: '▤', blueprint: '▦', seminar: '◑' };
-
-        function current() {
-            return document.documentElement.getAttribute('data-theme') || 'paper';
-        }
-        function render() {
-            var t = current();
-            var btns = document.querySelectorAll('.thm');
-            btns.forEach(function (b) {
-                b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === t));
-            });
-            var idx = ORDER.indexOf(t) + 1;
-            var el = document.getElementById('themebar-index');
-            if (el) el.innerHTML = '<b>0' + idx + '</b> / 0' + ORDER.length + ' — ' + NAMES[t];
-            // keep the nav cycle button in sync too
-            var cyc = document.getElementById('theme-cycle');
-            if (cyc) {
-                var icon = cyc.querySelector('.theme-icon');
-                var name = cyc.querySelector('.theme-name');
-                if (icon) icon.textContent = ICONS[t] || '◑';
-                if (name) name.textContent = t;
-            }
-        }
-        function setTheme(t) {
-            if (ORDER.indexOf(t) === -1 || t === current()) return;
-            document.documentElement.setAttribute('data-theme', t);
-            try { localStorage.setItem(T, t); } catch (e) {}
-            render();
-        }
-        // expose for the nav cycle button
-        window.__setTheme = setTheme;
-
-        document.querySelectorAll('.thm').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                setTheme(btn.getAttribute('data-theme-btn'));
-            });
-        });
-        // nav cycle button: advance to next theme
-        var cycle = document.getElementById('theme-cycle');
-        if (cycle) {
-            cycle.addEventListener('click', function () {
-                var cur = current();
-                var next = ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length];
-                setTheme(next);
-            });
-        }
-        render();
-    })();
-
-    /* Mobile nav toggle */
-    (function () {
-        var toggle = document.getElementById('nav-toggle');
-        var links = document.getElementById('nav-links');
-        if (!toggle || !links) return;
-        toggle.addEventListener('click', function () {
-            var open = links.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(open));
-        });
-        links.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () {
-                links.classList.remove('open');
-                toggle.setAttribute('aria-expanded', 'false');
-            });
-        });
-    })();
-    </script>
 
 
 </body>

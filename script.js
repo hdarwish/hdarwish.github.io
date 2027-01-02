@@ -8,18 +8,16 @@ window.addEventListener('scroll', () => {
 const toggle = document.getElementById('nav-toggle');
 const links = document.getElementById('nav-links');
 
-toggle.addEventListener('click', () => {
-    toggle.classList.toggle('open');
-    links.classList.toggle('open');
-});
+function setMenu(open) {
+    toggle.classList.toggle('open', open);
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+}
+
+toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
 
 // Close mobile nav on link click
-links.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        toggle.classList.remove('open');
-        links.classList.remove('open');
-    });
-});
+links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 
 // Scroll animations
 const observer = new IntersectionObserver((entries) => {
@@ -55,6 +53,7 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     const flightPath = document.getElementById('flight-path');
     let activeCity = null;
     let animationTriggered = false;
+    let zoomRun = 0;
 
     // City center coordinates in SVG space
     const cityCoords = {
@@ -134,17 +133,25 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
             }
         });
 
-        // Smooth viewBox zoom
+        const card = document.getElementById('journey-card-' + cityId);
+        card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        card.querySelector('.journey-card-close').focus({ preventScroll: true });
+
+        // Smooth viewBox zoom, with the city to the left of its card
         const coords = cityCoords[cityId];
         if (coords) {
-            const zoomW = 400, zoomH = 250;
-            const vx = Math.max(0, Math.min(coords.x - zoomW / 2, 1000 - zoomW));
+            const zoomW = 400, zoomH = 222.4;
+            const vx = coords.x - zoomW * 0.25;
             const vy = Math.max(0, Math.min(coords.y - zoomH / 2, 556 - zoomH));
             animateViewBox(svg, vx, vy, zoomW, zoomH, 500);
         }
     }
 
     function zoomOut() {
+        const card = document.getElementById('journey-card-' + activeCity);
+        if (card.contains(document.activeElement)) {
+            svg.querySelector('[data-city="' + activeCity + '"]').focus({ preventScroll: true });
+        }
         activeCity = null;
         mapWrap.classList.remove('zoomed');
 
@@ -164,8 +171,10 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
         const vb = svgEl.viewBox.baseVal;
         const sx = vb.x, sy = vb.y, sw = vb.width, sh = vb.height;
         const start = performance.now();
+        const run = ++zoomRun;
 
         function tick(now) {
+            if (run !== zoomRun) return;
             const t = Math.min((now - start) / duration, 1);
             const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; // easeInOut
             vb.x = sx + (tx - sx) * ease;
@@ -181,6 +190,7 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     cities.forEach(city => {
         city.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (e.detail > 1) return; // a double-click would close it again
             zoomToCity(city.getAttribute('data-city'));
         });
         city.addEventListener('keydown', (e) => {
@@ -202,15 +212,21 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
         }
     });
 
-    // Click on SVG background to zoom out
-    svg.addEventListener('click', (e) => {
-        if (activeCity && !e.target.closest('.journey-city')) {
-            zoomOut();
-        }
-    });
+    // Click outside the card to zoom out. The map needs its own listener:
+    // iOS does not pass a tap on it up to the document. Dragging a selection
+    // out of the card, or double-clicking a city, also ends in a click outside.
+    let pressedInCard = false;
+    document.addEventListener('pointerdown', (e) => { pressedInCard = !!e.target.closest('.journey-card'); });
+    function closeOutside(e) {
+        if (!activeCity || pressedInCard || e.detail > 1 || e.target.closest('.journey-city, .journey-card')) return;
+        zoomOut();
+    }
+    svg.addEventListener('click', closeOutside);
+    document.addEventListener('click', closeOutside);
 
     // Escape key
     document.addEventListener('keydown', (e) => {
+        pressedInCard = false;
         if (e.key === 'Escape' && activeCity) zoomOut();
     });
 
@@ -225,17 +241,11 @@ document.querySelectorAll('.timeline-item, .project-card, .skill-group, .stat, .
     }
 })();
 
-// Theme cycle — single button that rotates through themes.
-//
-// v2 portfolio themes (swiss/paper/blueprint/seminar) are owned by the
-// inline switcher on index.html, which persists under the 'portfolio-theme'
-// key and re-renders the nav button from there. To keep the two from
-// fighting over data-theme, this block only acts on pages that still use the
-// legacy single-button cycler (i.e. pages WITHOUT the v2 switcher). On the
-// restyled index.html the switcher has already set data-theme, so we skip.
+// Theme button for pages without theme.js: /hire, /services and the other
+// side pages, plus older posts. They keep their choice under 'theme'.
 (function() {
-    // If the v2 switcher is present, it owns the theme — do nothing.
-    if (document.querySelector('.thm') || window.__setTheme) return;
+    // .thm: the previous home page, which a browser can still have cached.
+    if (window.__theme || document.querySelector('.thm')) return;
 
     var themes = [
         { id: 'dark',  icon: '🌑', name: 'dark' },
