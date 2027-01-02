@@ -42,14 +42,14 @@
     :root {
         color-scheme: light;
         --bg: #fefdfb; --ink: #191917; --soft: #5f5e58; --line: #d5d0c5; --raised: #f3efe5;
-        --pale: #8b8a83; --mark: var(--blue); --mark-ink: #fefdfb;
+        --pale: #8b8a83; --mark: var(--blue, var(--ink)); --mark-ink: #fefdfb;
         --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
         --side: clamp(1.1rem, 3.2vw, 3.5rem); --nav: 3.25rem; --rule: 2px solid var(--ink);
     }
     [data-mode="dark"] {
         color-scheme: dark;
         --bg: #191a1c; --ink: #f5f3ee; --soft: #b3b2ac; --line: #3a3b40; --raised: #25262a;
-        --pale: #7b7b7c; --mark: var(--blue-dark); --mark-ink: #191a1c;
+        --pale: #7b7b7c; --mark: var(--blue-dark, var(--ink)); --mark-ink: #191a1c;
     }
     *, ::before, ::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

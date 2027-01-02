@@ -129,6 +129,7 @@
     layer.addEventListener('click', () => { touched = true; flip(!on); });
     [crowd, outage].forEach((b) => b.addEventListener('click', () => { touched = true; b.toggleAttribute('data-on'); explain(); settle(); }));
     new ResizeObserver(() => { size(); paint(); }).observe(canvas);
+    canvas.addEventListener('contextrestored', paint);
     addEventListener('modechange', () => { tell(true); paint(); });
     new IntersectionObserver(([e]) => nav.classList.toggle('plain', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(stage);
 
