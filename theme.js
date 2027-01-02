@@ -1,14 +1,14 @@
 /* ============================================================
    theme.js — the single source of truth for the v2 theme system
    ============================================================
-   Shared by index.html, blog.html, and every generated blog post
+   Shared by blog.html and every generated blog post
    (herald/blog/render_v2.py). A page never carries its own copy of
    the theme list, the boot, or the switcher logic — this file is
    the "layout parent" for theming on a static site.
 
    Responsibilities:
      1. Boot (no-FOUC): read the persisted choice and set
-        data-theme on <html> as early as possible. index.html keeps
+        data-theme on <html> as early as possible. blog.html keeps
         a tiny inline head script for the very-first-paint case; this
         boot is the shared, authoritative one and is idempotent.
      2. Switcher: the top-right nav button (#theme-cycle) is the ONLY
@@ -22,7 +22,8 @@
      - An explicit ?theme= query param wins and is persisted, so
        themed preview links work.
    Default: 'lumen', or 'lumen-ink' when the system is dark. The inline
-   head scripts in index.html and blog.html must pick the same default.
+   head script in blog.html must pick the same default. index.html has
+   one light and one dark look, and reads and writes the same key.
    ============================================================ */
 (function () {
     'use strict';

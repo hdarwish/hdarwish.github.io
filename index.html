@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js" data-theme="lumen">
+<html lang="en" data-mode="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hafs Ibrahim — Engineer, Builder, Thinker</title>
-    <meta name="description" content="Lead AI Engineer with 10+ years of building things that work — from government systems in Cairo to AI-powered insurtech at Shory in Abu Dhabi. Biomedical engineer turned software builder.">
-    <meta name="keywords" content="Software Engineer, AI, LLM, Python, Node.js, TypeScript, React, AWS, LangGraph, FastAPI">
+    <meta name="description" content="Hafs Ibrahim, Lead AI Engineer in Abu Dhabi. I build the production layer of AI products. Flip the switch, poke the projects, read today’s note.">
+    <link rel="canonical" href="https://hafs.dev/">
     <meta property="og:title" content="Hafs Ibrahim — Engineer, Builder, Thinker">
-    <meta property="og:description" content="Lead AI Engineer — 10+ years building multi-agent systems, document extraction engines & ML pipelines across BBC, Careem, Talabat & Shory.">
+    <meta property="og:description" content="Lead AI Engineer in Abu Dhabi. I build the production layer of AI products.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://hafs.dev">
     <meta property="og:image" content="https://hafs.dev/og-image.png">
@@ -15,1444 +15,377 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hafs Ibrahim — Engineer, Builder, Thinker">
-    <meta name="twitter:description" content="Lead AI Engineer — 10+ years building multi-agent systems, document extraction engines & ML pipelines across BBC, Careem, Talabat & Shory.">
+    <meta name="twitter:description" content="Lead AI Engineer in Abu Dhabi. I build the production layer of AI products.">
     <meta name="twitter:image" content="https://hafs.dev/og-image.png">
+    <link rel="icon" href="data:,">
     <script>
-    /* Theme bootstrap — runs before first paint: no flash of wrong theme.
-       Slim mirror of the boot in theme.js (shared source of truth).
-       Explicit ?theme= param wins (themed visit / preview links); else
-       localStorage; else the default. Full cycle list lives in theme.js. */
+    // Light or dark before the first paint, from the key the blog list uses.
     (function () {
-        var T = 'portfolio-theme';
-        var valid = ['lumen','lumen-ink','seminar','swiss','paper','blueprint','dark','light','eink','xterm','drunk'];
-        var q = null, t = null;
+        var modes = { lumen: 'light', paper: 'light', light: 'light', eink: 'light', 'lumen-ink': 'dark', seminar: 'dark', swiss: 'dark', blueprint: 'dark', dark: 'dark', xterm: 'dark', drunk: 'dark' }, t = null;
         try {
-            q = new URLSearchParams(location.search).get('theme');
-            if (q && valid.indexOf(q) !== -1) {
-                t = q;
-                try { localStorage.setItem(T, t); } catch (e) {}
-            } else {
-                t = localStorage.getItem(T);
-            }
+            t = new URLSearchParams(location.search).get('theme');
+            if (modes[t]) localStorage.setItem('portfolio-theme', t);
+            else t = localStorage.getItem('portfolio-theme');
         } catch (e) {}
-        if (valid.indexOf(t) === -1) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'lumen-ink' : 'lumen';
-        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.dataset.mode = modes[t] || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
     </script>
-    <script src="theme.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="v2.css?v=lumen">
+    <link rel="stylesheet" href="accent.css">
+    <link rel="preload" href="home/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <noscript><style>
+    #mode, .nav-toggle, .tape, .board, .stand, .trip, #journey > .big, #layer i { display: none !important; } html #layer { pointer-events: none; text-decoration: none; } html .stage, html .intro { min-height: 0; } html .stage { padding-bottom: 1.5rem; } html .walk { display: block; }
+    html .nav { position: static; flex-wrap: wrap; } html .nav-links { position: static; display: flex; flex-wrap: wrap; gap: 0 1.2rem; padding: 0; border: 0; } html .nav-links a { padding: .6rem 0; font-size: 1.0625rem; }
+    </style></noscript>
     <style>
-    /* ============================================================
-       PORTFOLIO — v2 editorial restyle
-       Structure is unchanged from v14 (same section ids, same
-       nav anchors, same content). Only the visual language is
-       replaced with the v2 editorial tokens from v2.css.
-       ============================================================ */
+    /* Ink on paper, one accent: it marks what is on, rescued or chosen. What fails goes pale. */
+    @font-face { font-family: 'Archivo'; src: url(home/fonts/archivo.woff2) format('woff2'); font-weight: 400 850; font-stretch: 62% 110%; font-display: swap; }
+    :root {
+        color-scheme: light;
+        --bg: #fefdfb; --ink: #191917; --soft: #5f5e58; --line: #d5d0c5; --raised: #f3efe5;
+        --pale: #8b8a83; --mark: var(--blue, var(--ink)); --mark-ink: #fefdfb;
+        --font: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+        --side: clamp(1.1rem, 3.2vw, 3.5rem); --nav: 3.25rem; --rule: 2px solid var(--ink);
+    }
+    [data-mode="dark"] {
+        color-scheme: dark;
+        --bg: #191a1c; --ink: #f5f3ee; --soft: #b3b2ac; --line: #3a3b40; --raised: #25262a;
+        --pale: #7b7b7c; --mark: var(--blue-dark, var(--ink)); --mark-ink: #191a1c;
+    }
+    *, ::before, ::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.5 var(--font); overflow-wrap: break-word; }
+    h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; padding: 0; } ol, ul { list-style: none; }
+    h1, h2 { font-weight: 850; font-stretch: 72%; letter-spacing: -.02em; line-height: .9; text-wrap: balance; }
+    h2 { font-size: clamp(3.1rem, 9vw, 9rem); margin-bottom: clamp(1.5rem, 3.5vw, 3rem); }
+    h3 { font-weight: 800; font-stretch: 78%; font-size: clamp(2.1rem, 3.6vw, 3.4rem); line-height: .95; letter-spacing: -.015em; }
+    h4 { font-weight: 800; font-stretch: 78%; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.05; }
+    a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 2px; } a:hover { text-decoration-thickness: 4px; }
+    :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
+    button { font: inherit; color: inherit; cursor: pointer; } b { font-weight: 700; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    .soft, time { color: var(--soft); font-size: 1rem; } .big { font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.36; max-width: 44rem; }
+    .go { font-weight: 700; display: inline-block; padding: .3rem 0; }
+    .btn { display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 700; padding: .85rem 1.5rem; } .btn:hover { background: var(--mark); color: var(--mark-ink); }
+    .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--bg); padding: .5rem 1rem; }
 
-    html { scroll-behavior: smooth; }
-    body {
-        margin: 0;
-        font-family: var(--font-body);
-        font-size: var(--body-size);
-        line-height: var(--body-lh);
-        -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
-    }
-    * { box-sizing: border-box; }
-    a { color: inherit; }
+    .nav { background: var(--bg); position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 1.2rem; min-height: var(--nav); padding: 0 var(--side); font-size: 1.0625rem; font-weight: 600; }
+    .nav.plain { border-bottom: 1px solid var(--line); }
+    .nav a { text-decoration: none; padding: .6rem 0; white-space: nowrap; } .nav a:hover { text-decoration: underline; } .nav-logo { font-weight: 800; }
+    .nav-links { display: flex; gap: 1.2rem; margin-left: auto; }
+    .nav button { background: none; border: 0; padding: 0; min-height: 2.75rem; min-width: 3rem; font-weight: 600; } .nav button:hover { text-decoration: underline; }
+    .nav-toggle { display: none; }
 
-    /* ---- shared primitives ------------------------------------ */
-    .kicker {
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        display: inline-block;
-        color: var(--kicker);
-    }
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
-    .section { padding: var(--section-gap) 0; scroll-margin-top: calc(var(--nav-h) + 1rem); }
-    .section-title {
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: var(--title-size);
-        line-height: 1.1;
-        letter-spacing: -0.01em;
-        color: var(--ink-strong);
-        margin: 0 0 0.4rem;
-    }
-    .section-idx {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
-        color: var(--kicker);
-        display: block;
-        margin-bottom: 0.9rem;
-    }
+    /* ---- the switch ---- */
+    .stage { --fail: 0; --tone: color-mix(in srgb, var(--pale) calc(var(--fail) * 100%), var(--ink)); display: flex; flex-direction: column; min-height: calc(100svh - var(--nav)); padding-top: clamp(.25rem, 1vw, .8rem); }
+    .who { padding: 0 var(--side); font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; } .who b { font-weight: 800; font-size: 1.35em; margin-right: .35em; }
+    h1 { padding: 0 var(--side); font-size: clamp(3.55rem, min(11.6vw, 15.6svh), 13rem); margin: .1em 0 .12em; line-height: .88; color: var(--tone); }
+    #layer { display: inline; font: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .09em; color: inherit; } #layer[aria-checked="true"] { text-decoration-color: var(--mark); }
+    #layer i { display: inline-block; vertical-align: -.015em; margin-right: .13em; position: relative; width: 1.06em; height: .56em; border: .05em solid currentColor; border-radius: 1em; color: var(--ink); }
+    #layer i::before { content: 'off'; position: absolute; right: .5em; top: 0; font: 800 .26em/1.72 var(--font); font-stretch: 85%; letter-spacing: 0; }
+    #layer i::after { content: ''; position: absolute; top: .07em; left: .07em; width: .32em; height: .32em; border-radius: 50%; border: .06em solid currentColor; transition: transform .25s cubic-bezier(.3, 1.4, .6, 1); }
+    #layer[aria-checked="true"] i { background: var(--mark); border-color: var(--mark); } #layer[aria-checked="true"] i::before { content: 'on'; color: var(--mark-ink); right: auto; left: .5em; }
+    #layer[aria-checked="true"] i::after { transform: translateX(.5em); background: var(--mark-ink); border-color: var(--mark-ink); }
+    #layer:hover i { box-shadow: 0 0 0 .04em var(--bg), 0 0 0 .08em currentColor; }
+    .tape { flex: 1 1 7rem; min-height: 6rem; max-height: 20rem; width: 100%; height: 0; display: block; }
+    .board { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem clamp(1.5rem, 4vw, 4rem); padding: .9rem var(--side) 1rem; align-items: center; }
+    .rate { display: flex; align-items: center; gap: .9rem; line-height: 1.2; } .rate strong { font-size: clamp(3rem, 5.6vw, 5.8rem); font-weight: 850; font-stretch: 72%; line-height: .85; letter-spacing: -.02em; font-variant-numeric: tabular-nums; min-width: 2.3em; white-space: nowrap; color: var(--tone); }
+    .mood { display: flex; align-items: center; gap: .4rem; font-weight: 800; max-width: 11.5rem; line-height: 1.15; } .mood svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 3; } .mood path { display: none; } .mood[data-mood="good"] .good, .mood[data-mood="busy"] .busy, .mood[data-mood="bad"] .bad { display: block; }
+    .gist { max-width: 32rem; min-height: 4.5em; display: flex; align-items: center; }
+    .break { display: flex; flex-wrap: wrap; gap: .6rem; max-width: 27rem; } .break button { min-height: 3rem; padding: 0 1.1rem; border: 2px solid currentColor; background: none; font-weight: 700; } .break button:hover, .break [data-on] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .key { font-size: 1rem; line-height: 1.4; } .key span { white-space: nowrap; } .key svg { display: inline-block; width: .8em; height: 1em; vertical-align: -.1em; margin: 0 .3em 0 .1em; fill: none; stroke: currentColor; stroke-width: 2; } .key .full { fill: currentColor; } .key .saved { stroke: var(--mark); stroke-width: 4; }
+    .paths { display: flex; flex-wrap: wrap; gap: .2rem clamp(1.2rem, 3vw, 2.6rem); padding: .55rem var(--side) .9rem; border-top: 2px solid currentColor; font-weight: 700; } .paths a { padding: .45rem 0; }
+    .stage:not(.live) :is(.tape, .board) { visibility: hidden; }
 
-    /* ---- nav (sticky, above the theme bar) --------------------- */
-    .nav {
-        position: sticky; top: 0; z-index: 50;
-        background: color-mix(in srgb, var(--nav-bg) 86%, transparent);
-        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-        border-bottom: 1px solid var(--line);
-    }
-    .nav-inner {
-        max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem;
-        height: var(--nav-h); display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-        font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
-        color: var(--ink-strong); text-decoration: none; letter-spacing: -0.01em;
-    }
-    .nav-logo .accent { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-    .nav-links a {
-        font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase;
-        letter-spacing: 0.1em; color: var(--ink-soft); text-decoration: none;
-        padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    @media (min-width: 761px) and (max-width: 800px) { .nav-links { gap: 1rem; } }
-    .nav-toggle {
-        display: none; background: none; border: 0; cursor: pointer; padding: 0.5rem;
-        flex-direction: column; gap: 5px;
-    }
-    .nav-toggle span {
-        display: block; width: 22px; height: 2px; background: var(--ink);
-        transition: transform 0.25s ease, opacity 0.2s ease;
-    }
-    /* theme-cycle: the single top-right theme switcher (theme.js drives it).
-       Tap target ≥44px; name collapses to icon at ≤980px but the box stays
-       a full square on mobile so the hit area never shrinks below 44px. */
-    .theme-cycle {
-        display: inline-flex; align-items: center; gap: 0.45rem;
-        font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
-        color: var(--ink-soft); background: transparent; border: 1px solid var(--line-strong);
-        border-radius: 4px; padding: 0.35rem 0.7rem; cursor: pointer;
-        min-height: 44px; min-width: 44px;
-        transition: color 0.2s, border-color 0.2s;
-    }
-    .theme-cycle:hover { color: var(--accent); border-color: var(--accent); }
-    .theme-cycle .theme-icon { font-size: 0.95rem; line-height: 1; }
-    @media (max-width: 980px) { .theme-cycle .theme-name { display: none; } }
-    @media (max-width: 760px) { .theme-cycle { padding: 0; justify-content: center; } }
-    @media (max-width: 760px) {
-        .nav-toggle { display: flex; }
-        .nav-links {
-            position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; align-items: flex-start;
-            gap: 0; background: var(--nav-bg); border-bottom: 1px solid var(--line);
-            padding: 0.5rem 1.25rem 1rem; transform: translateY(-8px); opacity: 0;
-            pointer-events: none; transition: transform 0.25s ease, opacity 0.2s ease;
-        }
-        .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-        .nav-links li { width: 100%; }
-        .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.8rem; border-bottom: 1px solid var(--line); }
-    }
+    main > section, footer { padding: clamp(4rem, 8vw, 7.5rem) var(--side) 0; }
 
-    /* ---- hero -------------------------------------------------- */
-    .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--line); }
-    .hero-artifact { display: none; } /* decorative v1 glyphs retired — no orphan neon artifacts */
-    .hero-content { max-width: var(--measure); }
-    .hero-kicker { margin-bottom: 1.3rem; }
-    .hero-name {
-        font-family: var(--font-display); font-weight: 700;
-        font-size: var(--hero-size); line-height: var(--hero-lh); letter-spacing: var(--hero-ls);
-        color: var(--ink-strong); margin: 0 0 1.1rem;
-    }
-    .hero-name .accent { color: var(--accent); }
-    .hero-label { margin: 0 0 0.5rem; }
-    .hero-definition {
-        font-family: var(--font-body); font-size: 1.22rem; line-height: 1.6;
-        color: var(--ink-soft); margin: 0 0 1.6rem; max-width: 40rem;
-    }
-    .hero-definition .hl { color: var(--ink-strong); font-weight: 600; font-style: italic; }
-    .hero-definition .hl-amber, .hero-definition .hl-rose,
-    .hero-definition .hl-green, .hero-definition .hl-blue,
-    .hero-definition .hl-purple { color: var(--accent); font-style: italic; }
-    .broadcast-feed { margin: 2.2rem 0 0; border-top: 1px solid var(--line); padding-top: 1.4rem; }
-    .broadcast-label {
-        display: flex; align-items: center; gap: 0.6rem;
-        font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em;
-        text-transform: uppercase; color: var(--kicker); margin-bottom: 0.9rem;
-    }
-    .broadcast-label .broadcast-icon { color: var(--accent); letter-spacing: -0.2em; }
-    .broadcast-ticker {
-        overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    }
-    .ticker-track {
-        display: inline-flex; white-space: nowrap; will-change: transform;
-        animation: v2-ticker 38s linear infinite;
-    }
-    .ticker-text {
-        font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em;
-        color: var(--ink-soft); padding-right: 3rem;
-    }
-    @keyframes v2-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .hero-links { display: flex; gap: 1rem; margin-top: 1.8rem; }
-    .hero-links a {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 4px;
-        color: var(--ink-soft); transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-    }
-    .hero-links a:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+    /* ---- the floor ---- */
+    main > #projects { padding-top: 0; scroll-margin-top: -1rem; }
+    .walk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); column-gap: clamp(1.5rem, 3vw, 3rem); }
+    .walk > .stand { grid-column: 2; grid-row: 1 / span 40; position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); align-self: start; display: flex; flex-direction: column; padding-bottom: 1.25rem; }
+    .stand:not(.live) { visibility: hidden; } .view { flex: 1 1 0; min-height: 0; } #plan { width: 100%; height: 100%; }
+    .intro { min-height: calc(74svh - var(--nav)); padding-top: clamp(2rem, 11svh, 7rem); } .intro h2 { font-size: clamp(3.1rem, 7vw, 7rem); }
+    .panel { flex: none; align-self: center; width: 100%; max-width: 42rem; border: var(--rule); background: var(--bg); padding: .8rem 1.1rem; }
+    .typed { min-height: 4.5em; white-space: pre-line; } .typed :is(.bad, .good) { font-weight: 700; } .heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .act { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center; } .act a { font-weight: 700; padding: .4rem 0; } .act button { margin-left: auto; background: none; border: var(--rule); min-height: 2.9rem; padding: 0 1rem; font-weight: 700; } .act button:hover:not([aria-disabled]) { background: var(--ink); color: var(--bg); } .act [aria-disabled] { color: var(--soft); border-color: var(--line); cursor: default; }
+    .area { grid-column: 1; padding-top: clamp(4.5rem, 20svh, 12rem); } .area:last-child { padding-bottom: clamp(3rem, 12svh, 8rem); } .area h3 { margin-bottom: 1.2rem; }
+    .area li { border-top: var(--rule); padding: .9rem 0 1.6rem; } .area li.here { border-color: var(--mark); box-shadow: inset 0 3px 0 var(--mark); } .area li b { display: block; margin: .35rem 0 .1rem; } .area .soft { margin-top: .35rem; }
+    .area img, .area video { margin-top: 1rem; background: var(--raised); } .area .icon { border-radius: 23%; } .area video { width: 11rem; }
 
-    /* ---- journey (map + cards) --------------------------------- */
-    .journey-map-wrap { position: relative; margin-top: 2rem; }
-    .journey-map {
-        width: 100%; height: auto; display: block;
-        background: var(--bg-card); border: 1px solid var(--line); border-radius: 6px;
-        box-shadow: var(--card-shadow); padding: 0.5rem;
-    }
-    .journey-landmass { stroke: var(--line-strong); }
-    .journey-flight-path, .journey-flight-seg { stroke: var(--accent); }
-    .journey-dot, .journey-dot-glow, .journey-dot-pulse { fill: var(--accent); }
-    .journey-city { cursor: pointer; outline: none; }
-    .journey-city:focus-visible .journey-dot { stroke: var(--ink-strong); stroke-width: 2.5; }
-    /* Abu Dhabi's glow lies over Dubai's dot. */
-    .journey-city-current .journey-dot-glow { pointer-events: none; }
-    /* Where a press counts. Abu Dhabi's is small so that it stays off Dubai's dot. */
-    .journey-hit { fill: none; pointer-events: all; }
-    .journey-label {
-        fill: var(--ink-soft); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em;
-    }
-    @media (max-width: 760px) { .journey-map-wrap { display: none; } }
-    .journey-card-overlay {
-        position: absolute; inset: 0; pointer-events: none;
-    }
-    .journey-card {
-        display: none; position: absolute; top: 50%; right: 4%; transform: translateY(-50%);
-        width: min(28rem, 50%); max-height: min(90%, calc(100vh - 6.5rem)); overflow: auto;
-        scroll-margin: 5rem 0 1rem;
-        background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 6px;
-        box-shadow: var(--card-shadow); padding: 1.4rem 1.5rem; pointer-events: auto;
-    }
-    .journey-card.visible { display: block; }
-    .journey-card-close {
-        position: absolute; top: 0.2rem; right: 0.4rem; background: none; border: 0;
-        color: var(--ink-soft); font-size: 1.4rem; line-height: 1; padding: 0.4rem 0.7rem; cursor: pointer;
-    }
-    .journey-card-close:hover { color: var(--accent); }
-    .journey-card-header {
-        display: flex; align-items: baseline; justify-content: space-between;
-        border-bottom: 1px solid var(--line); padding: 0 1.6rem 0.7rem 0; margin-bottom: 1rem;
-    }
-    .journey-card-city { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; color: var(--ink-strong); }
-    .journey-card-years { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); }
-    .journey-card-role { margin-bottom: 1.3rem; }
-    .journey-card-role h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--ink-strong); margin: 0 0 0.2rem; }
-    .journey-card-company { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); display: block; }
-    .journey-card-period { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); display: block; margin: 0.2rem 0 0.5rem; }
-    .journey-card-role p { font-size: 0.92rem; color: var(--ink-soft); margin: 0.4rem 0 0; line-height: 1.6; }
-    .journey-card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
-    .journey-card-tags span {
-        font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
-        padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-soft); background: var(--bg-raised);
-    }
-    /* mobile journey */
-    .journey-mobile { display: none; }
-    @media (max-width: 760px) { .journey-mobile { display: block; margin-top: 2rem; } }
-    .journey-mobile-track {
-        display: flex; gap: 1rem; overflow-x: auto; padding: 0.4rem 0.2rem 1rem;
-        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    }
-    .journey-mobile-card {
-        flex: 0 0 82%; max-width: 320px; scroll-snap-align: start;
-        background: var(--bg-card); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem;
-    }
-    .journey-mobile-current { border-color: var(--accent); }
-    .journey-mobile-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-bottom: 0.7rem; }
-    .journey-mobile-city { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink-strong); }
-    .journey-mobile-period { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--accent); display: block; margin: 0.15rem 0 0.8rem; }
-    .journey-mobile-role { margin-bottom: 0.9rem; }
-    .journey-mobile-role strong { font-family: var(--font-display); font-weight: 700; color: var(--ink-strong); display: block; }
-    .journey-mobile-role span { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-soft); display: block; margin: 0.1rem 0 0.35rem; }
-    .journey-mobile-role p { font-size: 0.85rem; color: var(--ink-soft); margin: 0; line-height: 1.55; }
-    .journey-mobile-connector { flex: 0 0 24px; align-self: center; height: 1px; background: var(--line-strong); }
+    .ink path { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; stroke: var(--ink); stroke-width: 1.6; fill: none; }
+    .ink .roof { fill: var(--bg); } .ink .side { fill: var(--raised); } .ink .r { fill: url(#hatch); } .ink .plate .roof { fill: var(--raised); } .ink .edge { fill: var(--ink); } #hatch path { stroke-width: 1; opacity: .4; }
+    .plate text { font: 800 calc(18px * var(--u, 1)) var(--font); font-stretch: 78%; fill: var(--ink); }
+    .ink .wire { stroke: var(--soft); stroke-width: 1.4; stroke-dasharray: 4 5; } .wires { pointer-events: none; transition: transform .28s cubic-bezier(.3, 1.3, .5, 1); } .wires:has(.on) { transform: translateY(-20px); } .wires:has(.on, .cut) .wire:not(.on, .cut) { opacity: 0; } .ink .wire.on { stroke: var(--mark); stroke-width: 3; stroke-dasharray: none; } .ink .wire.cut { stroke: var(--pale); stroke-dasharray: 2 7; }
+    .box { outline: none; cursor: pointer; } .box, .word { --face: var(--bg); } .ink .box .roof { fill: var(--face); } .box .body, .word { transition: transform .28s cubic-bezier(.3, 1.3, .5, 1), opacity .3s; }
+    .word { font: 700 calc(var(--px, 15px) * var(--u, 1)) var(--font); font-stretch: 85%; fill: var(--ink); stroke: var(--face); stroke-width: calc(3px * var(--u, 1)); stroke-linejoin: round; paint-order: stroke; pointer-events: none; } .far { --px: 13px; }
+    .ink .ghost, .ink .gone { opacity: 0; stroke-dasharray: 5 5; stroke-width: 2; } .ink .gone { stroke: var(--ink); stroke-dasharray: none; stroke-width: 3; }
+    .box.on .body, .box.tied .body, .word.on, .word.tied { transform: translateY(-20px); } .box.on, .word.on { --face: var(--mark); } .word.on { fill: var(--mark-ink); } .box.tied, .word.tied { --face: color-mix(in srgb, var(--mark) 14%, var(--raised)); } .box.on .ghost { opacity: 1; } .box:focus-visible .roof { stroke-width: 4; }
+    .box.hit, .word.hit { --face: var(--line); } .word.hit { fill: var(--ink); } .box.down .body, .word.down { transform: translate(46px, 90px) rotate(13deg); opacity: 0; transition: transform .7s cubic-bezier(.5, 0, .9, .5), opacity .7s .15s; } .box.down .gone { opacity: 1; } .box.planned .gone { opacity: 0; } .box.above .body, .word.above { transform: translateY(-150px); opacity: 0; transition: none; }
+    .build .box .body, .build .word { animation: land .5s calc(.1s + var(--n) * .1s) cubic-bezier(.3, 1.25, .5, 1) backwards; } .build .wires { animation: rise .6s 1.5s backwards; }
+    @keyframes land { from { transform: translateY(-110px); opacity: 0; } } @keyframes rise { from { opacity: 0; } }
 
-    /* ---- about ------------------------------------------------- */
-    .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
-    @media (min-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1fr) 15rem; gap: 3rem; } }
-    .about-text p { font-size: 1.05rem; line-height: 1.8; color: var(--ink-soft); margin: 0 0 1.2rem; }
-    .about-text strong { color: var(--ink-strong); font-weight: 600; }
-    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; align-content: start; }
-    .about-stats .stat:nth-child(3) { grid-column: 1; }
-    .about-stats .stat:nth-child(4) { grid-column: 2; }
-    .stat { background: var(--bg-card); padding: 1.1rem 1rem; }
-    .stat-number { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; color: var(--accent); display: block; line-height: 1; }
-    .stat-label { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); display: block; margin-top: 0.4rem; }
+    .quiz { background: var(--raised); padding: 1.1rem 1.2rem; margin-top: 1rem; } .series { font-weight: 800; font-stretch: 78%; font-size: clamp(1.9rem, 2.9vw, 2.6rem); line-height: 1; margin: .5rem 0 1.1rem; font-variant-numeric: tabular-nums; } .opts { display: flex; flex-wrap: wrap; gap: .5rem; } .opts button { min-width: 4rem; min-height: 3rem; border: 2px solid currentColor; background: none; font-weight: 700; padding: 0 .9rem; } .opts button:hover:enabled, .opts [data-right]:disabled { background: var(--ink); color: var(--bg); border-color: var(--ink); } .opts button:disabled { cursor: default; } .opts [data-wrong]:disabled { text-decoration: line-through; color: var(--soft); } .say { min-height: 3em; margin-top: .8rem; } .quiz:not(.live) { display: none; }
 
-    /* ---- experience (timeline) --------------------------------- */
-    .timeline { position: relative; margin-top: 1rem; padding-left: 1.6rem; }
-    .timeline::before {
-        content: ''; position: absolute; left: 5px; top: 0.4rem; bottom: 0.4rem; width: 2px;
-        background: var(--line);
-    }
-    .timeline-item { position: relative; padding-bottom: 2.4rem; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-marker {
-        position: absolute; left: -1.6rem; top: 0.4rem; width: 12px; height: 12px;
-        border-radius: 50%; background: var(--bg); border: 2px solid var(--accent);
-    }
-    .timeline-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.6rem; }
-    .timeline-header h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink-strong); margin: 0; }
-    .timeline-header .company { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); display: block; margin-top: 0.15rem; }
-    .timeline-header .date { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--ink-faint); white-space: nowrap; }
-    .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
-    .timeline-tags .tag {
-        font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.04em;
-        padding: 2px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-faint); background: var(--bg-card);
-    }
-    .timeline-details { list-style: none; margin: 0; padding: 0; }
-    .timeline-details li {
-        position: relative; padding-left: 1.2rem; margin-bottom: 0.55rem;
-        font-size: 0.98rem; line-height: 1.7; color: var(--ink-soft);
-    }
-    .timeline-details li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
-    .timeline-details strong { color: var(--ink-strong); font-weight: 600; }
-    .timeline-details code {
-        font-family: var(--font-mono); font-size: 0.85em; background: var(--code-bg);
-        color: var(--code-ink); padding: 1px 6px; border-radius: 4px;
-    }
+    /* ---- new, journey, about ---- */
+    .log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; border-top: var(--rule); padding: .8rem 0; } .log a { text-decoration: none; font-weight: 700; font-stretch: 85%; font-size: clamp(1.3rem, 2.4vw, 2.1rem); line-height: 1.1; } .log li:first-child a { font-size: clamp(2.1rem, 5vw, 4.8rem); font-weight: 800; font-stretch: 78%; line-height: .96; letter-spacing: -.015em; } .log a:hover { text-decoration: underline; text-decoration-thickness: 3px; } .all { border-top: var(--rule); padding-top: .8rem; }
+    .reel { display: grid; grid-template-columns: 3.16fr 1fr 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; align-items: start; } .reel a { text-decoration: none; line-height: 1.25; } .reel a:hover span { text-decoration: underline; } .reel img { width: 100%; object-fit: cover; margin-bottom: .6rem; background: var(--raised); } .reel .video img { aspect-ratio: 16 / 9; } .reel .short img { aspect-ratio: 9 / 16; } .reel span { display: block; font-weight: 600; } .reel .video span { font-size: 1.6rem; font-weight: 800; font-stretch: 78%; line-height: 1.05; }
+    .trip { aspect-ratio: 133 / 56; max-width: 70rem; margin: 1.5rem auto 2.5rem; } .trip svg { width: 100%; height: 100%; } .trip text { font: 800 34px var(--font); fill: var(--ink); } .trip:empty { display: none; }
+    .jobs li { border-top: var(--rule); } .jobs summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; padding: .8rem 0 1rem; cursor: pointer; list-style: none; align-items: baseline; } .jobs summary::-webkit-details-marker { display: none; } .jobs h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); } .jobs h3::after { content: ' +'; color: var(--soft); } .jobs [open] h3::after { content: ' \2212'; } .jobs summary p { grid-column: 1 / -1; } .jobs summary:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; } .more { max-width: 44rem; padding-bottom: 1.6rem; } .more p + p { margin-top: .6rem; }
+    .two { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); } .two p + p { margin-top: 1rem; } .count dd { font-weight: 850; font-stretch: 72%; font-size: clamp(3.5rem, 7vw, 6.5rem); line-height: .9; } .count div { display: flex; align-items: baseline; gap: .8rem; }
+    .tools { margin-top: clamp(3rem, 6vw, 5rem); } .tools h3 { margin-bottom: 1rem; } .tools summary { cursor: pointer; font-weight: 700; padding: .8rem 0; } .tools dl div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .2rem 1.5rem; padding: .7rem 0; border-top: 1px solid var(--line); } .tools dt { font-weight: 700; }
+    #consulting p + p { margin-top: 1.1rem; } footer { padding-bottom: 4rem; } .ways { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin: 1.8rem 0; font-weight: 700; }
 
-    /* ---- projects ---------------------------------------------- */
-    .projects-category {
-        font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-        text-transform: uppercase; letter-spacing: 0.14em; color: var(--kicker);
-        margin: 2.6rem 0 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+    @media (max-width: 1080px) {
+        .nav-links { margin-left: auto; } .nav-toggle { display: block; } .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: .5rem var(--side) 1.2rem; background: var(--bg); color: var(--ink); border-bottom: var(--rule); } .nav-links.open { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; } .nav-links a { display: block; font-size: 1.35rem; font-weight: 800; font-stretch: 78%; } .nav-logo { margin-right: auto; }
+        .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gist { grid-column: 1 / -1; grid-row: 2; min-height: 3em; }
     }
-    .projects-category:first-of-type { margin-top: 1.6rem; }
-    .projects-category .category-icon { color: var(--accent); }
-    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
-    @media (min-width: 760px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
-    .project-card {
-        display: block; text-decoration: none; color: inherit;
-        background: var(--bg-card); border: 1px solid var(--line); border-radius: 6px;
-        padding: 1.5rem; position: relative;
-        transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    /* On a phone the plan stays on top while the projects pass under it. */
+    @media (max-width: 860px) {
+        .walk { display: flex; flex-direction: column; } .intro { min-height: 0; padding-top: 2.5rem; } .walk > .stand { display: contents; } .view { flex: none; position: sticky; z-index: 5; top: var(--nav); height: min(37svh, 21rem); margin: 1rem calc(var(--side) * -1) 0; background: var(--bg); border-bottom: 1px solid var(--line); } .panel { margin-top: 1rem; max-width: none; }
+        .stand:not(.live) > * { display: none; } .panel.dock { position: fixed; z-index: 6; bottom: 0; left: 0; margin: 0; padding: .7rem var(--side) .8rem; border-width: 2px 0 0; } .stand:has(.dock)::after { content: ''; flex: none; height: var(--gap); }
+        .area { padding-top: 3.5rem; } .area li { scroll-margin-top: min(37svh, 21rem); } .two { grid-template-columns: minmax(0, 1fr); } .reel { grid-template-columns: repeat(3, 1fr); } .reel .video { grid-column: 1 / -1; }
     }
-    .project-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--card-shadow); }
-    .project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .project-card.featured { border-color: var(--line-strong); }
-    .project-status { position: absolute; top: 1.2rem; right: 1.2rem; }
-    .status-badge {
-        font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
-        padding: 3px 9px; border-radius: 3px; border: 1px solid var(--line-strong);
+    @media (max-width: 600px) {
+        h1 { font-size: 16.2vw; } .who b { display: block; } .board { grid-template-columns: minmax(0, 1fr); gap: .7rem; } .gist { grid-row: auto; line-height: 1.4; min-height: 4.2em; align-items: start; } .break button { flex: 1 1 auto; padding: 0 .7rem; } .tape { min-height: 5rem; } .reel { gap: .7rem; } .reel .short { font-size: 1rem; } .trip text { font-size: 50px; }
+        .tools dl div, .jobs summary, .log li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
     }
-    .status-live     { color: var(--st-live);     border-color: var(--st-live);     background: color-mix(in srgb, var(--st-live) 12%, transparent); }
-    .status-oss      { color: var(--st-oss);      border-color: var(--st-oss);      background: color-mix(in srgb, var(--st-oss) 12%, transparent); }
-    .status-wip      { color: var(--st-building); border-color: var(--st-building); background: color-mix(in srgb, var(--st-building) 12%, transparent); }
-    .status-offer    { color: var(--st-offer);    border-color: var(--st-offer);    background: color-mix(in srgb, var(--st-offer) 12%, transparent); }
-    .status-waitlist { color: var(--st-waitlist); border-color: var(--st-waitlist); background: color-mix(in srgb, var(--st-waitlist) 12%, transparent); }
-    .project-icon { color: var(--accent); margin-bottom: 0.8rem; }
-    .project-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink-strong); margin: 0 0 0.3rem; }
-    .project-what { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--accent); margin: 0 0 0.7rem; }
-    .project-card > p:not(.project-what) { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.65; margin: 0 0 0.9rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .project-tags span {
-        font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.04em;
-        padding: 2px 9px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink-faint); background: var(--bg-raised);
-    }
-    .project-links { display: flex; gap: 1rem; align-items: center; }
-    .project-link, .project-link-soon, .project-link-muted {
-        font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em;
-        color: var(--accent); display: inline-flex; align-items: center; gap: 0.35rem;
-    }
-    .project-link-muted { color: var(--ink-faint); }
-    .project-link-soon { color: var(--ink-faint); border: 1px solid var(--line); padding: 3px 10px; border-radius: 3px; }
-    .projects-more { margin-top: 2rem; }
-
-    /* ---- buttons ----------------------------------------------- */
-    .btn {
-        display: inline-flex; align-items: center; gap: 0.5rem;
-        font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
-        text-transform: uppercase; text-decoration: none; cursor: pointer;
-        padding: 0.7rem 1.3rem; border-radius: 4px; border: 1px solid var(--line-strong);
-        transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-    }
-    .btn-primary { background: var(--accent); color: var(--btn-fg); border-color: var(--accent); }
-    .btn-primary:hover { background: var(--accent-soft); color: var(--accent); }
-    .btn-outline { background: transparent; color: var(--ink); }
-    .btn-outline:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* ---- consulting -------------------------------------------- */
-    .consulting-box {
-        background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 8px;
-        padding: 2.4rem; box-shadow: var(--card-shadow);
-        border-top: 3px solid var(--accent);
-    }
-    .consulting-accent-bar { display: none; }
-    .consulting-box h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; color: var(--ink-strong); margin: 0 0 0.4rem; }
-    .consulting-label { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--kicker); margin: 0 0 1.4rem; }
-    .consulting-content p { font-size: 1.05rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 1.4rem; max-width: 52rem; }
-    .consulting-services { display: grid; gap: 0.7rem; margin-bottom: 1.8rem; }
-    @media (min-width: 760px) { .consulting-services { grid-template-columns: repeat(3, 1fr); } }
-    .consulting-service {
-        display: flex; align-items: flex-start; gap: 0.6rem;
-        font-size: 0.92rem; color: var(--ink-strong); line-height: 1.5;
-        border: 1px solid var(--line); border-radius: 5px; padding: 0.8rem 0.9rem; background: var(--bg-raised);
-    }
-    .consulting-service .service-icon { color: var(--accent); }
-    .consulting-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-    .consulting-note { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); }
-
-    /* ---- skills ------------------------------------------------ */
-    .skills-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
-    @media (min-width: 640px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 980px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
-    .skill-group { border-top: 2px solid var(--line-strong); padding-top: 0.9rem; }
-    .skill-group h3 {
-        font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-        text-transform: uppercase; letter-spacing: 0.12em; color: var(--kicker); margin: 0 0 0.8rem;
-    }
-    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .skill-pills span {
-        font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.03em;
-        padding: 4px 10px; border: 1px solid var(--line); border-radius: 3px;
-        color: var(--ink-soft); background: var(--bg-card);
-    }
-
-    /* ---- contact ----------------------------------------------- */
-    .contact-box { text-align: left; }
-    .contact-box h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--title-size); color: var(--ink-strong); margin: 0 0 0.8rem; }
-    .contact-box > p { font-size: 1.05rem; line-height: 1.7; color: var(--ink-soft); max-width: 52rem; margin: 0 0 1.6rem; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-
-    /* ---- footer ------------------------------------------------ */
-    .footer {
-        border-top: 1px solid var(--line); padding: 2rem 0 3rem;
-    }
-    .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; }
-    .footer p {
-        margin: 0; font-family: var(--font-mono); font-size: 0.7rem;
-        letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint);
-    }
-
-    /* ---- scroll fade-in (safe: only hidden when .pre is present) -------- */
-    .fade-in.pre { opacity: 0; transform: translateY(14px); }
-    .fade-in { transition: opacity 0.6s ease, transform 0.6s ease; }
-    .fade-in.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-        .fade-in.pre { opacity: 1; transform: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
     </style>
     <script defer src="/analytics.js"></script>
 </head>
 
 <body>
-    <script>document.documentElement.classList.remove('no-js');</script>
-<nav class="nav" id="nav">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo">H<span class="accent">.</span>I</a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#journey">Journey</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#consulting">Consulting</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="services/index.html">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme-cycle" id="theme-cycle" aria-label="Switch theme" title="Switch theme">
-                <span class="theme-icon">📜</span>
-                <span class="theme-name">LUMEN</span>
-            </button>
-        </div>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
+    <a class="nav-logo" href="#top" aria-label="H.I, top of the page">H.I</a>
+    <div class="nav-links" id="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#notes">Notes</a>
+        <a href="#videos">Videos</a>
+        <a href="#journey">Journey</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#consulting">Hire me</a>
+        <a href="services/index.html">Services</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Contact</a>
+    </div>
+    <button type="button" id="mode">Dark</button>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+</nav>
 
-    <header class="hero">
-        <div class="hero-bg"></div>
-            <span class="hero-artifact hero-artifact-1">⚡</span>
-            <span class="hero-artifact hero-artifact-2">◆</span>
-            <span class="hero-artifact hero-artifact-3">⬡</span>
-            <span class="hero-artifact hero-artifact-4">✦</span>
-            <span class="hero-artifact hero-artifact-5">◈</span>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-accent-bar">
-                    <span class="bar-seg bar-amber"></span>
-                    <span class="bar-seg bar-green"></span>
-                    <span class="bar-seg bar-blue"></span>
-                    <span class="bar-seg bar-dark"></span>
-                </div>
-                <h1 class="hero-name">Hafs Ibrahim<span class="accent">.</span></h1>
-                <p class="hero-label">DEFINITION</p>
-                <p class="hero-definition">
-                    Engineer who builds the <span class="hl hl-amber">production layer</span> of
-                    <span class="hl hl-rose">AI products</span> &mdash; turning model capabilities into
-                    <span class="hl hl-green">reliable</span>, <span class="hl hl-blue">observable</span>,
-                    <span class="hl hl-purple">actually useful</span> systems.
-                </p>
-                <div class="broadcast-feed">
-                    <div class="broadcast-divider"></div>
-                    <div class="broadcast-label">
-                        <span class="broadcast-icon">((◉))</span>
-                        <span>SIGNAL FEED</span>
-                    </div>
-                    <div class="broadcast-ticker">
-                        <div class="ticker-track">
-                            <span class="ticker-text">10+ YEARS /// BIOMEDICAL ENG → SOFTWARE → AI /// MCIT → VODAFONE → BBC → TALABAT → CAREEM → SHORY /// LEAD AI ENGINEER — ABU DHABI /// MULTI-AGENT SYSTEMS /// PRODUCTION RELIABILITY /// 6 INDUSTRIES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10+ YEARS /// BIOMEDICAL ENG → SOFTWARE → AI /// MCIT → VODAFONE → BBC → TALABAT → CAREEM → SHORY /// LEAD AI ENGINEER — ABU DHABI /// MULTI-AGENT SYSTEMS /// PRODUCTION RELIABILITY /// 6 INDUSTRIES</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-links">
-                    <a href="https://github.com/hdarwish" target="_blank" rel="noopener" aria-label="GitHub">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                    </a>
-                    <a href="https://linkedin.com/in/hafs-ibrahim-33645ba3" target="_blank" rel="noopener" aria-label="LinkedIn">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </a>
-                    <a href="mailto:hafs.darwish@gmail.com" aria-label="Email">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                </div>
-            </div>
+<header class="stage" id="top">
+    <p class="who"><b>Hafs Ibrahim</b> Lead AI Engineer in Abu Dhabi</p>
+    <h1>I build the <button type="button" role="switch" aria-checked="true" id="layer" aria-describedby="gist"><i aria-hidden="true"></i>production layer</button> of AI products.</h1>
+    <canvas class="tape" aria-hidden="true"></canvas>
+    <div class="board">
+        <div class="rate"><strong id="rate">100%</strong>
+            <p class="mood" data-mood="good"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="good" d="M3 11l5 5L17 5"/><path class="busy" d="M10 3a7 7 0 1 1-7 7M10 6v5h4"/><path class="bad" d="M4 4l12 12M16 4L4 16"/></svg> <span id="mood">got an answer</span></p>
         </div>
+        <p class="gist" id="gist" role="status">Switch on. A slow answer gets a second try, a broken one gets a stand-in, and a crowd gets a line to wait in.</p>
+        <div class="break">
+            <button type="button" id="crowd">Send a crowd</button><button type="button" id="outage">Unplug the AI</button>
+            <p class="key">Every bar is one question: <span><svg viewBox="0 0 8 10" aria-hidden="true"><path class="full" d="M1 1h6v8H1z"/></svg>answered</span>, <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M1 1h6v8H1z"/><path class="saved" d="M1 2h6"/></svg>rescued</span>, <span><svg viewBox="0 0 8 10" aria-hidden="true"><path d="M0 1l8 8M8 1L0 9"/></svg>lost</span>. A toy that lives in this page, so break it all you like.</p>
+        </div>
+    </div>
+    <p class="paths"><a href="#projects">See what I made</a> <a href="#notes">Read the newest note</a> <a href="#videos">Watch something</a> <a href="#contact">Say hello</a></p>
+</header>
+
+<main id="main">
+<section id="projects" aria-labelledby="h-projects">
+<div class="walk">
+    <header class="intro" data-area="all">
+        <h2 id="h-projects">Things I made. Poke one.</h2>
+        <p class="big">Twelve of them, on one floor. Each box opens the real thing.</p>
     </header>
-
-    <!-- Journey Map -->
-    <section class="section section-alt" id="journey" aria-label="Career journey across cities">
-        <div class="container">
-            <span class="section-idx">01 / 07</span>
-            <h2 class="section-title">The Journey</h2>
-        </div>
-
-        <!-- Desktop: Interactive SVG Map -->
-        <div class="journey-map-wrap" id="journey-map-wrap">
-            <svg id="journey-map" class="journey-map" viewBox="0 0 1000 556" preserveAspectRatio="xMidYMid meet" role="group" aria-label="World map showing career journey from Cairo to London to Dubai to Abu Dhabi">
-                <defs>
-                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                        <feGaussianBlur stdDeviation="4" result="blur"/>
-                        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                    </filter>
-                    <filter id="glow-strong" x="-50%" y="-50%" width="200%" height="200%">
-                        <feGaussianBlur stdDeviation="8" result="blur"/>
-                        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-                    </filter>
-                    <radialGradient id="radar-grad" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.4"/>
-                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
-                    </radialGradient>
-                </defs>
-
-                <!-- Simplified continent outlines -->
-                <g class="journey-landmass" fill="none" stroke="var(--border)" stroke-width="0.8" opacity="0.5">
-                    <!-- North America -->
-                    <path d="M30,50 L45,42 L60,38 L80,35 L95,30 L110,28 L120,32 L130,28 L142,25 L155,30 L162,38 L158,48 L148,55 L140,52 L132,56 L125,65 L118,72 L108,78 L100,85 L95,95 L88,108 L82,118 L78,130 L72,145 L68,155 L60,168 L55,178 L50,188 L48,198 L52,208 L58,215 L65,222 L72,228 L80,232 L88,238 L95,245 L100,252 L108,258 L115,262 L120,268 L118,275 L112,280 L105,282 L98,278 L90,272 L82,268 L72,265 L62,262 L55,258 L48,252 L42,245 L38,238 L32,228 L28,218 L25,208 L22,195 L20,182 L18,168 L20,155 L22,142 L25,128 L28,115 L30,100 L30,85 L28,72 L30,58 Z"/>
-                    <!-- Alaska -->
-                    <path d="M18,40 L25,32 L35,28 L42,22 L35,18 L28,15 L18,18 L10,25 L8,35 L12,42 Z"/>
-                    <!-- Greenland -->
-                    <path d="M155,10 L168,6 L182,4 L195,8 L205,15 L210,25 L205,35 L195,42 L185,45 L175,42 L165,35 L158,25 L155,15 Z"/>
-                    <!-- Central America -->
-                    <path d="M100,252 L108,258 L112,265 L108,272 L102,278 L95,282 L90,288 L88,295 L92,302 L98,308 L105,312 L110,318 L108,325 L102,330 L96,332"/>
-                    <!-- South America -->
-                    <path d="M96,332 L102,338 L110,342 L118,348 L125,355 L130,365 L135,378 L138,392 L140,408 L142,422 L140,438 L136,452 L130,465 L122,478 L115,488 L110,498 L108,508 L112,518 L118,526 L120,535 L115,542 L108,548 L100,552 L92,548 L86,540 L82,528 L80,515 L78,502 L76,488 L72,475 L68,462 L66,448 L65,435 L66,422 L68,408 L72,395 L76,382 L80,370 L85,358 L90,348 L94,338 Z"/>
-                    <!-- British Isles -->
-                    <path d="M210,72 L218,65 L226,58 L232,52 L228,42 L220,36 L212,42 L208,52 L202,60 L198,68 L194,78 L196,88 L202,92 L210,88 L216,82 Z"/>
-                    <path d="M186,72 L192,64 L196,72 L192,80 L184,82 Z"/>
-                    <!-- Iberian Peninsula -->
-                    <path d="M178,208 L195,198 L215,194 L235,196 L248,202 L252,214 L242,228 L225,238 L205,242 L185,244 L168,240 L162,230 L168,218 Z"/>
-                    <!-- France -->
-                    <path d="M210,88 L220,82 L232,80 L248,84 L262,90 L275,100 L285,112 L292,128 L298,148 L302,165 L295,178 L282,188 L268,195 L252,200 L248,202 L235,196 L222,192 L212,185 L204,175 L200,162 L202,148 L200,132 L202,118 L206,104 Z"/>
-                    <!-- Italy -->
-                    <path d="M295,178 L310,172 L325,168 L340,170 L350,178 L354,192 L350,206 L342,220 L334,234 L328,244 L324,236 L322,226 L328,216 L332,206 L324,198 L316,190 L308,184 Z"/>
-                    <path d="M320,252 L332,248 L342,250 L346,258 L338,264 L326,262 Z"/>
-                    <!-- Scandinavia -->
-                    <path d="M275,8 L288,4 L302,2 L315,6 L326,14 L332,24 L330,38 L322,48 L312,42 L302,36 L290,38 L280,46 L272,56 L266,68 L262,78 L258,70 L262,56 L268,42 L275,28 L278,18 Z"/>
-                    <!-- Central/Eastern Europe -->
-                    <path d="M262,90 L278,86 L296,80 L316,78 L336,78 L356,82 L376,86 L396,88 L416,84 L436,80 L456,76 L476,74 L496,76 L516,80 L536,78 L550,75"/>
-                    <path d="M376,86 L380,98 L384,112 L386,128 L382,142 L376,155 L368,170"/>
-                    <!-- Turkey -->
-                    <path d="M382,182 L400,178 L418,176 L438,178 L458,182 L478,186 L498,190 L518,195 L538,200 L554,208 L566,216 L572,226 L568,236 L556,240 L540,236 L524,230 L508,226 L492,224 L476,226 L460,222 L444,218 L428,214 L412,210 L398,204 L388,195 Z"/>
-                    <!-- North Africa coast -->
-                    <path d="M162,244 L185,244 L205,242 L225,238 L242,228 L260,240 L280,248 L300,252 L320,252 L340,256 L360,260 L380,264 L400,268 L420,274 L440,278 L460,284 L480,290 L500,298 L520,306 L540,314 L556,322 L566,330"/>
-                    <!-- Africa -->
-                    <path d="M162,244 L155,260 L150,278 L148,298 L150,318 L155,338 L160,358 L165,378 L168,398 L165,418 L160,438 L158,458 L162,478 L170,496 L180,510 L192,520 L205,524 L218,520 L228,510"/>
-                    <path d="M566,330 L575,342 L580,358 L578,375 L572,392 L566,408 L562,425 L560,442 L564,458 L570,472 L580,484 L592,492 L605,496 L618,494 L628,486 L635,475 L638,462 L636,448 L630,435 L622,422 L615,408 L610,395 L608,380 L610,365 L615,352"/>
-                    <path d="M228,510 L248,514 L268,516 L290,514 L312,510 L335,504 L358,496 L380,490 L400,486 L420,484 L440,486 L460,490 L478,496 L495,504 L510,514 L522,524 L530,536 L535,548"/>
-                    <path d="M615,352 L622,342 L630,335 L640,330 L652,328 L665,328 L678,332 L690,338"/>
-                    <!-- Arabian Peninsula -->
-                    <path d="M615,352 L628,342 L642,336 L658,332 L672,330 L690,338 L708,348 L724,360 L736,374 L744,390 L746,408 L742,426 L734,444 L722,460 L708,472 L692,480 L676,482 L660,478 L646,470 L634,458 L626,445 L620,430 L616,415 L614,400 L614,385 L616,370 Z"/>
-                    <!-- Persian Gulf -->
-                    <path d="M690,338 L702,328 L718,320 L734,316 L750,318 L764,324 L776,334 L784,346 L788,360 L786,374 L778,386 L768,394 L755,396 L744,390"/>
-                    <!-- Iran -->
-                    <path d="M572,226 L590,220 L608,218 L628,220 L648,226 L668,234 L688,242 L708,252 L728,264 L744,278 L756,294 L764,310 L764,318 L750,318 L734,316 L718,320 L702,328 L690,338 L672,330 L658,332 L642,336 L628,342 L615,352 L608,342 L598,334 L580,328 L566,318 L564,302 L566,286 L570,268 L574,250 L574,238 Z"/>
-                    <!-- India -->
-                    <path d="M750,218 L770,222 L788,230 L802,242 L812,258 L818,278 L820,298 L816,318 L808,338 L798,355 L786,370 L778,386 L770,398 L762,412 L755,425 L750,438 L748,448 L752,455 L760,458 L768,452 L775,440 L780,425 L785,412 L792,400 L798,392"/>
-                    <path d="M750,218 L738,228 L728,240 L720,255 L714,268 L712,282 L716,295 L724,308 L734,318 L742,330 L748,342 L750,355 L748,368 L742,382 L738,395 L736,410 L738,425 L742,438 L748,448"/>
-                    <!-- Southeast Asia -->
-                    <path d="M820,298 L835,295 L848,290 L860,282 L872,278 L882,280 L890,288 L895,298 L898,312 L896,325 L890,338 L882,348 L872,355 L860,358 L850,355 L842,348 L838,340 L836,330 L838,320 L842,310 L840,302 Z"/>
-                    <!-- China/East Asia -->
-                    <path d="M750,218 L765,210 L780,200 L798,192 L818,186 L838,182 L858,180 L878,182 L898,186 L915,192 L928,200 L938,212 L944,226 L946,242 L942,258 L935,272 L925,284 L912,292 L898,298 L898,312 L892,295 L882,280 L872,278 L860,282 L848,290 L835,295 L820,298"/>
-                    <!-- Japan -->
-                    <path d="M948,198 L955,188 L962,180 L968,175 L972,182 L970,192 L965,202 L958,210 L952,215 L948,208 Z"/>
-                    <path d="M955,215 L960,210 L966,208 L970,215 L966,222 L958,225 Z"/>
-                    <!-- Russia/Siberia (northern outline) -->
-                    <path d="M550,75 L570,70 L592,65 L615,60 L640,55 L665,50 L690,46 L718,42 L745,38 L770,36 L798,35 L825,36 L850,40 L875,45 L900,52 L920,60 L938,72 L950,85 L956,100 L955,118 L948,135 L938,152 L928,168 L920,180 L915,192"/>
-                    <!-- Australia -->
-                    <path d="M870,420 L885,415 L902,412 L920,414 L936,418 L950,426 L960,436 L966,448 L968,462 L964,476 L956,488 L944,496 L930,502 L914,504 L898,502 L882,496 L870,488 L862,476 L858,462 L858,448 L862,435 Z"/>
-                    <!-- Tasmania -->
-                    <path d="M930,510 L938,508 L944,512 L942,520 L935,522 L930,518 Z"/>
-                    <!-- New Zealand -->
-                    <path d="M978,478 L982,470 L988,465 L992,472 L990,482 L985,490 L980,488 Z"/>
-                    <path d="M982,495 L988,490 L992,496 L988,504 L982,502 Z"/>
-                    <!-- Indonesia/Malaysian archipelago -->
-                    <path d="M860,358 L872,362 L885,365 L898,368 L910,372 L922,370 L932,365 L940,360 L948,358"/>
-                    <path d="M898,372 L905,380 L908,390 L904,398 L896,402 L888,398 L885,390 L888,382 Z"/>
-                    <path d="M920,375 L930,378 L938,384 L942,392 L938,400 L930,404 L922,400 L920,392 L918,384 Z"/>
-                    <!-- East Africa coast -->
-                    <path d="M605,496 L618,502 L632,508 L648,516 L662,526 L674,538 L682,550 L685,556"/>
-                </g>
-
-                <!-- Flight path (animated dashed line) -->
-                <path id="flight-path" class="journey-flight-path" 
-                      d="M569,334 Q400,140 221,95 Q120,220 569,334 Q620,320 837,387 Q845,392 827,395"
-                      fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.6"/>
-
-                <!-- Path segments for draw animation -->
-                <path id="flight-seg-1" class="journey-flight-seg" 
-                      d="M569,334 C480,220 340,120 221,95"
-                      fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.7"/>
-                <path id="flight-seg-2" class="journey-flight-seg" 
-                      d="M221,95 C340,180 480,280 569,334"
-                      fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.7"/>
-                <path id="flight-seg-3" class="journey-flight-seg" 
-                      d="M569,334 C620,340 750,370 837,387"
-                      fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.7"/>
-                <path id="flight-seg-4" class="journey-flight-seg" 
-                      d="M837,387 C834,390 830,393 827,395"
-                      fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.7"/>
-
-                <!-- Abu Dhabi radar pulse -->
-                <circle class="journey-radar" cx="827" cy="395" r="0" fill="url(#radar-grad)"/>
-                <circle class="journey-radar journey-radar-2" cx="827" cy="395" r="0" fill="url(#radar-grad)"/>
-
-                <!-- City dots -->
-                <g class="journey-cities">
-                    <!-- Cairo -->
-                    <g class="journey-city" data-city="cairo" tabindex="0" role="button" aria-label="Cairo: 2010 to 2018, Ministry of Communications and IT Egypt and Vodafone">
-                        <circle class="journey-dot-glow" cx="569" cy="334" r="12" fill="var(--accent)" opacity="0.15"/>
-                        <circle class="journey-dot-pulse" cx="569" cy="334" r="8" fill="var(--accent)" opacity="0.3"/>
-                        <circle class="journey-dot" cx="569" cy="334" r="5" fill="var(--accent)"/>
-                        <circle class="journey-hit" cx="569" cy="334" r="12"/>
-                        <text class="journey-label" x="569" y="360" text-anchor="middle">Cairo</text>
-                    </g>
-                    <!-- London -->
-                    <g class="journey-city" data-city="london" tabindex="0" role="button" aria-label="London: 2019 to 2021, BBC">
-                        <circle class="journey-dot-glow" cx="221" cy="95" r="12" fill="var(--accent)" opacity="0.15"/>
-                        <circle class="journey-dot-pulse" cx="221" cy="95" r="8" fill="var(--accent)" opacity="0.3"/>
-                        <circle class="journey-dot" cx="221" cy="95" r="5" fill="var(--accent)"/>
-                        <circle class="journey-hit" cx="221" cy="95" r="12"/>
-                        <text class="journey-label" x="221" y="78" text-anchor="middle">London</text>
-                    </g>
-                    <!-- Dubai -->
-                    <g class="journey-city" data-city="dubai" tabindex="0" role="button" aria-label="Dubai: 2021 to 2025, Talabat and Careem">
-                        <circle class="journey-dot-glow" cx="837" cy="387" r="12" fill="var(--accent)" opacity="0.15"/>
-                        <circle class="journey-dot-pulse" cx="837" cy="387" r="8" fill="var(--accent)" opacity="0.3"/>
-                        <circle class="journey-dot" cx="837" cy="387" r="5" fill="var(--accent)"/>
-                        <circle class="journey-hit" cx="837" cy="387" r="12"/>
-                        <text class="journey-label" x="837" y="378" text-anchor="middle">Dubai</text>
-                    </g>
-                    <!-- Abu Dhabi -->
-                    <g class="journey-city journey-city-current" data-city="abudhabi" tabindex="0" role="button" aria-label="Abu Dhabi: 2025 to Present, Shory — First Tech">
-                        <circle class="journey-dot-glow" cx="827" cy="395" r="14" fill="var(--accent)" opacity="0.2"/>
-                        <circle class="journey-dot-pulse" cx="827" cy="395" r="9" fill="var(--accent)" opacity="0.35"/>
-                        <circle class="journey-dot" cx="827" cy="395" r="6" fill="var(--accent)"/>
-                        <circle class="journey-hit" cx="827" cy="395" r="6.8"/>
-                        <text class="journey-label" x="827" y="420" text-anchor="middle">Abu Dhabi</text>
-                    </g>
-                </g>
-            </svg>
-
-            <!-- Experience cards overlay -->
-            <div class="journey-card-overlay" id="journey-card-overlay">
-                <div class="journey-card" id="journey-card-cairo" data-city="cairo" role="dialog" aria-label="Cairo">
-                    <button class="journey-card-close" aria-label="Close card">&times;</button>
-                    <div class="journey-card-header">
-                        <span class="journey-card-city">Cairo</span>
-                        <span class="journey-card-years">2010 &ndash; 2018</span>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Software Engineer</h3>
-                        <span class="journey-card-company">Ministry of Communications and IT, Egypt</span>
-                        <span class="journey-card-period">Mar 2010 &ndash; Nov 2016</span>
-                        <p>Led a team of 4 engineers building an automated project management system used across multiple ministries. Also built alazharmemory.eg &mdash; a digital archive for the Al-Azhar library collection, launched at the Cairo ICT international fair.</p>
-                        <div class="journey-card-tags">
-                            <span>Full Stack</span><span>Team Lead</span><span>Digital Transformation</span>
-                        </div>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Senior Software Engineer</h3>
-                        <span class="journey-card-company">Vodafone</span>
-                        <span class="journey-card-period">Nov 2016 &ndash; Dec 2018</span>
-                        <p>Led a team of 3 engineers building Vodafone's Remote SIM Provisioning platform &mdash; eSIM management for 20,000+ users worldwide. Early eSIM days: half the challenge was figuring out the spec while building the product.</p>
-                        <div class="journey-card-tags">
-                            <span>eSIM</span><span>API Design</span><span>Team Lead</span><span>Predictive Analytics</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="journey-card" id="journey-card-london" data-city="london" role="dialog" aria-label="London">
-                    <button class="journey-card-close" aria-label="Close card">&times;</button>
-                    <div class="journey-card-header">
-                        <span class="journey-card-city">London</span>
-                        <span class="journey-card-years">2019 &ndash; 2021</span>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Senior Software Engineer</h3>
-                        <span class="journey-card-company">BBC</span>
-                        <span class="journey-card-period">Jan 2019 &ndash; May 2021</span>
-                        <p>Built data pipelines connecting disparate media content systems into graph representations &mdash; giving journalists tools to find connections across stories they wouldn't have seen otherwise. Designed cloud analytics solutions for content performance at BBC scale.</p>
-                        <div class="journey-card-tags">
-                            <span>Graph Data</span><span>Analytics</span><span>Cloud</span><span>Data Pipelines</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="journey-card" id="journey-card-dubai" data-city="dubai" role="dialog" aria-label="Dubai">
-                    <button class="journey-card-close" aria-label="Close card">&times;</button>
-                    <div class="journey-card-header">
-                        <span class="journey-card-city">Dubai</span>
-                        <span class="journey-card-years">2021 &ndash; 2025</span>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Senior Software Engineer</h3>
-                        <span class="journey-card-company">Talabat &mdash; Delivery Hero</span>
-                        <span class="journey-card-period">May 2021 &ndash; May 2023</span>
-                        <p>Inherited a critical Order Transmission Engine, refactored it to Grade A code quality, and brought data quality incidents down to zero. Not "near zero." Zero. Built a cloud-native data integration pipeline with auto-generated stream services, bringing data consistency to 100% between core streams.</p>
-                        <div class="journey-card-tags">
-                            <span>Data Pipelines</span><span>ETL</span><span>Microservices</span><span>IaC</span>
-                        </div>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Senior Software Engineer</h3>
-                        <span class="journey-card-company">Careem</span>
-                        <span class="journey-card-period">May 2023 &ndash; May 2025</span>
-                        <p>Worked on the rider-driver matching engine &mdash; real-time location, dynamic supply-demand balancing across Gulf traffic. Partnered with data scientists to analyze ride patterns and improve dispatch efficiency.</p>
-                        <div class="journey-card-tags">
-                            <span>Algorithms</span><span>Real-time</span><span>Location</span><span>Data Science</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="journey-card" id="journey-card-abudhabi" data-city="abudhabi" role="dialog" aria-label="Abu Dhabi">
-                    <button class="journey-card-close" aria-label="Close card">&times;</button>
-                    <div class="journey-card-header">
-                        <span class="journey-card-city">Abu Dhabi</span>
-                        <span class="journey-card-years">2025 &ndash; Present</span>
-                    </div>
-                    <div class="journey-card-role">
-                        <h3>Lead AI Engineer</h3>
-                        <span class="journey-card-company">Shory &mdash; First Tech</span>
-                        <span class="journey-card-period">May 2025 &ndash; Present</span>
-                        <p>Lead AI engineer across the AI org &mdash; part architect, part builder, part the person who makes sure things actually deploy. <strong>Insurance assistant:</strong> multi-agent system that helps people find a healthcare provider and book an appointment. <strong>Document extraction:</strong> OCR meets LLMs to process insurance documents at scale. <strong>Quote comparison:</strong> LangGraph-powered policy comparison engine. Also designed the GitOps foundation from scratch &mdash; ArgoCD, shared Helm charts, AWS EKS + Azure AKS, and the observability stack (Prometheus, Grafana, Loki, Tempo, OpenTelemetry).</p>
-                        <div class="journey-card-tags">
-                            <span>Multi-Agent</span><span>LangGraph</span><span>LLMs</span><span>EKS</span><span>Terraform</span><span>GitOps</span><span>Observability</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile: Horizontal scroll cards -->
-        <div class="journey-mobile" id="journey-mobile">
-            <div class="journey-mobile-track">
-                <div class="journey-mobile-card" data-city="cairo">
-                    <div class="journey-mobile-dot"></div>
-                    <span class="journey-mobile-city">Cairo</span>
-                    <span class="journey-mobile-period">2010 &ndash; 2018</span>
-                    <div class="journey-mobile-roles">
-                        <div class="journey-mobile-role">
-                            <strong>Software Engineer</strong>
-                            <span>Ministry of Communications and IT, Egypt &middot; 2010&ndash;2016</span>
-                            <p>Led a team of 4 engineers building automated project management for multiple ministries. Built alazharmemory.eg &mdash; a digital archive for the Al-Azhar library, launched at the Cairo ICT international fair.</p>
-                        </div>
-                        <div class="journey-mobile-role">
-                            <strong>Senior Software Engineer</strong>
-                            <span>Vodafone &middot; 2016&ndash;2018</span>
-                            <p>Led a team of 3 on Vodafone's Remote SIM Provisioning platform &mdash; eSIM management for 20,000+ users worldwide. Early eSIM days: building the spec while building the product.</p>
-                        </div>
-                    </div>
-                    <div class="journey-card-tags">
-                        <span>Full Stack</span><span>eSIM</span><span>Team Lead</span><span>Digital Transformation</span>
-                    </div>
-                </div>
-                <div class="journey-mobile-connector"></div>
-                <div class="journey-mobile-card" data-city="london">
-                    <div class="journey-mobile-dot"></div>
-                    <span class="journey-mobile-city">London</span>
-                    <span class="journey-mobile-period">2019 &ndash; 2021</span>
-                    <div class="journey-mobile-roles">
-                        <div class="journey-mobile-role">
-                            <strong>Senior Software Engineer</strong>
-                            <span>BBC &middot; 2019&ndash;2021</span>
-                            <p>Built data pipelines connecting media content into graph representations &mdash; giving journalists tools to surface connections across stories they wouldn't have seen otherwise. Cloud analytics for content performance at BBC scale.</p>
-                        </div>
-                    </div>
-                    <div class="journey-card-tags">
-                        <span>Graph Data</span><span>Cloud</span><span>Analytics</span><span>Data Pipelines</span>
-                    </div>
-                </div>
-                <div class="journey-mobile-connector"></div>
-                <div class="journey-mobile-card" data-city="dubai">
-                    <div class="journey-mobile-dot"></div>
-                    <span class="journey-mobile-city">Dubai</span>
-                    <span class="journey-mobile-period">2021 &ndash; 2025</span>
-                    <div class="journey-mobile-roles">
-                        <div class="journey-mobile-role">
-                            <strong>Senior Software Engineer</strong>
-                            <span>Talabat &mdash; Delivery Hero &middot; 2021&ndash;2023</span>
-                            <p>Refactored the Order Transmission Engine to Grade A and brought data quality incidents to zero. Built cloud-native data integration pipeline with 100% consistency between core streams.</p>
-                        </div>
-                        <div class="journey-mobile-role">
-                            <strong>Senior Software Engineer</strong>
-                            <span>Careem &middot; 2023&ndash;2025</span>
-                            <p>Rider-driver matching engine &mdash; real-time location, supply-demand balancing across Gulf traffic. Partnered with data scientists to improve dispatch efficiency.</p>
-                        </div>
-                    </div>
-                    <div class="journey-card-tags">
-                        <span>Algorithms</span><span>Real-time</span><span>ETL</span><span>Data Science</span>
-                    </div>
-                </div>
-                <div class="journey-mobile-connector"></div>
-                <div class="journey-mobile-card journey-mobile-current" data-city="abudhabi">
-                    <div class="journey-mobile-dot"></div>
-                    <span class="journey-mobile-city">Abu Dhabi</span>
-                    <span class="journey-mobile-period">2025 &ndash; Present</span>
-                    <div class="journey-mobile-roles">
-                        <div class="journey-mobile-role">
-                            <strong>Lead AI Engineer</strong>
-                            <span>Shory &mdash; First Tech &middot; 2025&ndash;Present</span>
-                            <p>Lead AI engineer across the AI org. Multi-agent insurance assistant (provider search and booking). Document extraction at scale (OCR + LLMs). LangGraph-powered quote comparison. Designed GitOps foundation with ArgoCD, Helm, AWS EKS + Azure AKS, and the observability stack.</p>
-                        </div>
-                    </div>
-                    <div class="journey-card-tags">
-                        <span>Multi-Agent</span><span>LangGraph</span><span>LLMs</span><span>EKS</span><span>GitOps</span><span>Observability</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="stand">
+        <div class="view"></div>
+        <div class="panel"><p class="typed" aria-hidden="true"></p><p class="heard" role="status"></p><p class="act"><a id="open" href="#projects" rel="noopener" hidden>Open it</a><button type="button" id="knock">Knock a box out</button></p></div>
+    </div>
+    <!-- The floor is drawn from these lists. A new project is a new <li data-box>; an area holds up to four. -->
+    <section class="area" data-area="apps" data-plate="Apps" aria-labelledby="h-apps">
+        <h3 id="h-apps">Apps to play with</h3>
+        <ul>
+            <li data-box="ccat" data-label="CCAT|Guru" data-with="wellpulse" data-why="the same engine runs under both">
+                <h4><a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener">CCAT Guru</a></h4>
+                <p><b>Practice for the CCAT aptitude test.</b> Race the clock, then find out why each answer was the right one.</p>
+                <p class="soft">Live, free to start</p>
+                <div class="quiz"><p>What comes next?</p><p class="series"></p><div class="opts"></div><p class="say" role="status"></p></div>
+            </li>
+            <li data-box="tinytell" data-label="TinyTell" data-with="voga" data-why="two phone apps made from the same kit">
+                <h4><a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener">TinyTell</a></h4>
+                <p><b>Listens to a baby cry and tells you what it might mean.</b> Hungry, tired or just uncomfortable? The recording is never kept.</p>
+                <p class="soft">Live, free on the App Store</p>
+                <img class="icon" src="home/img/tinytell-icon.webp" width="112" height="112" alt="TinyTell app icon" loading="lazy">
+            </li>
+            <li data-box="voga" data-label="Voga">
+                <h4><a href="voga/index.html">Voga</a></h4>
+                <p><b>Picks an outfit from clothes you already own.</b> Photograph your wardrobe and it suggests what goes together.</p>
+                <p class="soft">Still being built</p>
+            </li>
+        </ul>
     </section>
-
-    <section class="section" id="about">
-        <div class="container">
-            <span class="section-idx">02 / 07</span>
-            <h2 class="section-title">About Me</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>I studied biomedical engineering at Helwan University in Cairo. People sometimes call that a "non-traditional path" into software, but honestly, it's the best thing that happened to my career. When you've modeled biological systems, you develop an instinct for <strong>complexity, feedback loops, and things that fail gracefully</strong> &mdash; which is basically what good software is.</p>
-                    <p>My journey started at the Egyptian MCIT, then wound through <strong>Vodafone, BBC, Talabat, and Careem</strong> before landing at Shory, where I now build AI-powered products for insurance in Abu Dhabi. Along the way, the stack evolved &mdash; JavaScript, TypeScript, Python &mdash; but the obsession stayed the same: <strong>making systems that are reliable, observable, and actually useful</strong> to real people.</p>
-                    <p>I'm the kind of engineer who'll compare programming paradigms to Mozart vs. Beethoven in a team chat, share five AI papers before lunch, and then spend the afternoon making sure the monitoring dashboards are right. I believe a 99.9% success rate tells you more than 100% ever could.</p>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <span class="stat-number">10+</span>
-                        <span class="stat-label">Years Building</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">6</span>
-                        <span class="stat-label">Industries</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">30+</span>
-                        <span class="stat-label">GitHub Repos</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">6</span>
-                        <span class="stat-label">Companies</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="area" data-area="helpers" data-plate="Helpers" aria-labelledby="h-helpers">
+        <h3 id="h-helpers">AI with a job to do</h3>
+        <ul>
+            <li data-box="shelfmind" data-label="ShelfMind" data-with="herald" data-why="both borrow their brains from OpenAI">
+                <h4><a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener">ShelfMind</a></h4>
+                <p><b>A shop search that understands a sentence.</b> Type “I need a modern blue sofa under $900” and it goes looking for exactly that.</p>
+                <p class="soft">The code is public</p>
+            </li>
+            <li data-box="codereview" data-label="Code|Review">
+                <h4><a href="codereview/index.html">CodeReview Bot</a></h4>
+                <p><b>Reads your code before your colleagues do.</b> It leaves comments right on GitHub, on bugs, security holes and style.</p>
+                <p class="soft">Not open yet, there is a waitlist</p>
+            </li>
+            <li data-box="mediaflow" data-label="Media|Flow" data-with="herald" data-why="Herald’s lessons become its films">
+                <h4><a href="media-flow/index.html">Media Flow</a></h4>
+                <p><b>Give it a topic, get back a finished short film.</b> It writes the script, does the voice, draws the pictures and adds the captions.</p>
+                <p class="soft">See the examples</p>
+                <video controls preload="none" playsinline width="400" height="711" poster="home/img/media-flow.webp" aria-label="Wrong Word, Wrong Flight, a 33-second Short made by Media Flow"><source src="media-flow/assets/media-flow-creative-v2-airport.mp4" type="video/mp4"></video>
+            </li>
+        </ul>
     </section>
-
-    <section class="section section-alt" id="experience">
-        <div class="container">
-            <span class="section-idx">03 / 07</span>
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Lead AI Engineer</h3>
-                                <span class="company">Shory &mdash; First Tech</span>
-                            </div>
-                            <span class="date">May 2025 &mdash; Present</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">LLMs</span>
-                            <span class="tag">Multi-Agent Systems</span>
-                            <span class="tag">LangGraph</span>
-                            <span class="tag">GitOps</span>
-                            <span class="tag">AWS &amp; Azure</span>
-                            <span class="tag">Terraform</span>
-                            <span class="tag">Observability</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Lead AI engineer across the AI org &mdash; part architect, part builder, part the person who makes sure things actually deploy and stay up. I bring both the AI and the DevOps lens, which turns out to be a rare and useful combination in a fast-moving insurtech.</li>
-                            <li><strong>Insurance assistant:</strong> Multi-agent system that helps people find a healthcare provider and book an appointment. Also owns the pipeline that keeps its data fresh.</li>
-                            <li><strong>Document extraction:</strong> OCR meets LLMs to process insurance documents at scale. Plus the unglamorous reliability work that makes throughput real.</li>
-                            <li><strong>Quote comparison:</strong> LangGraph-powered insurance quote comparison engine that helps users make sense of competing policies. The kind of product where AI needs to be accurate, not just fast.</li>
-                            <li><strong>Platform Engineering:</strong> Designed the GitOps foundation from scratch with ArgoCD, shared Helm charts and Terraform, across AWS EKS and Azure AKS. Built the observability stack &mdash; Prometheus, Grafana, Loki, Tempo, OpenTelemetry. Engineers commit and push; ArgoCD does the rest.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Senior Software Engineer</h3>
-                                <span class="company">Careem</span>
-                            </div>
-                            <span class="date">May 2023 &mdash; May 2025</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">Algorithms</span>
-                            <span class="tag">Real-time Systems</span>
-                            <span class="tag">Location Tracking</span>
-                            <span class="tag">Data Science</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Worked on the rider-driver matching engine &mdash; the kind of system where a few milliseconds of optimization directly translate to someone getting home faster. Real-time location, dynamic supply-demand balancing, and the beautiful chaos of Gulf traffic.</li>
-                            <li>Partnered with data scientists to analyze ride patterns and improve dispatch efficiency. The kind of problem where the math is elegant but the edge cases are very, very human.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Senior Software Engineer</h3>
-                                <span class="company">Talabat &mdash; Delivery Hero</span>
-                            </div>
-                            <span class="date">May 2021 &mdash; May 2023</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">Data Pipelines</span>
-                            <span class="tag">ETL</span>
-                            <span class="tag">Microservices</span>
-                            <span class="tag">IaC</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li><strong>Order Transmission Engine:</strong> Inherited a critical order pipeline, refactored it to Grade A code quality, and &mdash; the part I'm proudest of &mdash; brought data quality incidents down to zero. Not "near zero." Zero.</li>
-                            <li><strong>Data Integration Pipeline:</strong> Built a cloud-native data pipeline that centralized collection across services. Created auto-generated stream services that brought data consistency to 100% between core streams. When your food delivery depends on data flowing correctly, you care about every byte.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Senior Software Engineer</h3>
-                                <span class="company">BBC</span>
-                            </div>
-                            <span class="date">Jan 2019 &mdash; May 2021</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">Graph Data</span>
-                            <span class="tag">Analytics</span>
-                            <span class="tag">Cloud</span>
-                            <span class="tag">Data Pipelines</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Built data pipelines that connected disparate media content systems into graph representations &mdash; giving BBC journalists tools to find connections across stories they wouldn't have seen otherwise. The kind of work where you're quietly helping good journalism happen.</li>
-                            <li>Designed cloud analytics solutions for content performance. Learning how millions of people consume media changes how you think about scale.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Senior Software Engineer</h3>
-                                <span class="company">Vodafone</span>
-                            </div>
-                            <span class="date">Nov 2016 &mdash; Dec 2018</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">eSIM</span>
-                            <span class="tag">API Design</span>
-                            <span class="tag">Team Lead</span>
-                            <span class="tag">Predictive Analytics</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Led a team of 3 engineers building Vodafone's Remote SIM Provisioning platform &mdash; eSIM management for consumer devices, used by 20,000+ people worldwide. This was early eSIM days, so half the challenge was figuring out the spec while building the product.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <div>
-                                <h3>Software Engineer</h3>
-                                <span class="company">Ministry of Communications and IT, Egypt</span>
-                            </div>
-                            <span class="date">Mar 2010 &mdash; Nov 2016</span>
-                        </div>
-                        <div class="timeline-tags">
-                            <span class="tag">Full Stack</span>
-                            <span class="tag">Digital Transformation</span>
-                            <span class="tag">Team Lead</span>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Where it all started. Led a team of 4 building an automated project management system used across multiple ministries. Government software taught me patience, stakeholder management, and that "simple" is never simple.</li>
-                            <li>Helped build alazharmemory.eg &mdash; a digital archive for the Al-Azhar library collection, launched at the Cairo ICT international fair. Preserving centuries of knowledge with code felt meaningful in a way I still think about.</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <section class="area" data-area="numbers" data-plate="Numbers" aria-labelledby="h-numbers">
+        <h3 id="h-numbers">Numbers, and a hand with yours</h3>
+        <ul>
+            <li data-box="wellpulse" data-label="WellPulse" data-with="shelfmind" data-why="both have their code out in the open">
+                <h4><a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener">WellPulse</a></h4>
+                <p><b>Oil and gas wells on a map you can question.</b> Filter by date, place or well, or ask the chatbot what you are looking at.</p>
+                <p class="soft">The code is public</p>
+            </li>
+            <li data-box="audit" data-label="Data|Audit" data-with="services" data-why="one price, agreed before I start">
+                <h4><a href="dataaudit/index.html">Data Story Audit</a></h4>
+                <p><b>Send a spreadsheet, get its story back in 48 hours.</b> You get one dashboard and three things to do next. A person does it, not a button.</p>
+                <p class="soft">From $500, three places a month</p>
+            </li>
+            <li data-box="services" data-label="Services">
+                <h4><a href="services/index.html">Services</a></h4>
+                <p><b>Four jobs, each with a fixed price.</b> Hand over a chore to AI, get a dashboard, launch a first version, or rescue a cloud gone wrong. What I make is yours.</p>
+                <p class="soft">An email starts it</p>
+            </li>
+        </ul>
     </section>
-
-    <section class="section" id="projects">
-        <div class="container">
-            <span class="section-idx">04 / 07</span>
-            <h2 class="section-title">Work</h2>
-
-            <h3 class="projects-category">
-                <span class="category-icon">&#9670;</span> Featured &mdash; What I Build at Scale
-            </h3>
-            <div class="projects-grid featured-grid">
-
-                <div class="project-card featured c1">
-                    <div class="project-status">
-                        <span class="status-badge status-oss">Open Source</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                    </div>
-                    <h3>CareNex AI</h3>
-                    <p class="project-what">Self-improving healthcare AI agent platform</p>
-                    <p>Multi-agent diagnostic consultation where a Patient, Doctor, Examiner, and Medical Director collaborate on cases. Dynamic specialty assignment &mdash; the case determines which 3 specialists participate. Evolutionary learning engine (SEAL) builds a case base from successes and validated failure lessons, with RAG retrieval for continuous improvement.</p>
-                    <div class="project-tags">
-                        <span>Multi-Agent</span><span>Healthcare AI</span><span>RAG</span><span>FastAPI</span><span>WebSocket</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link-soon">Building</span>
-                    </div>
-                </div>
-
-                <div class="project-card featured c5">
-                    <div class="project-status">
-                        <span class="status-badge status-live">Live</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </div>
-                    <h3>DocForge</h3>
-                    <p class="project-what">AI document extraction platform</p>
-                    <p>Define document profiles with field schemas, upload files, get structured JSON back. Multi-engine OCR (PaddleOCR, Claude Vision, GPT Vision, Gemini) paired with LLM extraction pipelines. Full admin UI with audit logs, user auth, and real-time extraction stats.</p>
-                    <div class="project-tags">
-                        <span>Document AI</span><span>OCR</span><span>FastAPI</span><span>Next.js</span><span>LLMs</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link-muted">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                            Proprietary
-                        </span>
-                    </div>
-                </div>
-
-            </div>
-
-            <h3 class="projects-category">
-                <span class="category-icon">&#9671;</span> Live / Public Systems
-            </h3>
-            <div class="projects-grid">
-
-                <a href="https://ccat-guru.hafs.dev/" target="_blank" rel="noopener" class="project-card c2">
-                    <div class="project-status">
-                        <span class="status-badge status-live">Live</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <h3>CCAT Guru</h3>
-                    <p class="project-what">Cognitive aptitude test prep platform</p>
-                    <p>Practice app for the Criteria Cognitive Aptitude Test (CCAT). Timed test simulations, detailed answer explanations, and performance analytics. FastAPI backend with Next.js frontend, full auth, admin panel, and progress tracking across sessions.</p>
-                    <div class="project-tags">
-                        <span>Aptitude Prep</span><span>FastAPI</span><span>Next.js</span><span>Postgres</span><span>Auth</span><span>Analytics</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">→ Try it live</span>
-                    </div>
-                </a>
-
-                <a href="https://herald.hafs.dev/" target="_blank" rel="noopener" class="project-card c4">
-                    <div class="project-status">
-                        <span class="status-badge status-live">Live</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    </div>
-                    <h3>Herald</h3>
-                    <p class="project-what">Daily AI-generated morning command center</p>
-                    <p>City briefs across 4 cities and 8 news categories, live weather from 12 global cities, 20 daily interview Q&amp;A across full-stack, ML, system design, and algorithms, plus a Hacker News AI digest. Auto-generated at 10 AM Dubai time.</p>
-                    <div class="project-tags">
-                        <span>Morning Brief</span><span>Python</span><span>OpenAI</span><span>Cron</span><span>Static Site</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">→ View live</span>
-                    </div>
-                </a>
-
-            </div>
-
-            <h3 class="projects-category">
-                <span class="category-icon">&#9671;</span> Consulting Offers
-            </h3>
-            <div class="projects-grid">
-
-                <a href="services/index.html" class="project-card c3">
-                    <div class="project-status">
-                        <span class="status-badge status-offer">Offer</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    </div>
-                    <h3>Services</h3>
-                    <p class="project-what">Fixed-scope AI and engineering sprints</p>
-                    <p>Four fixed-scope sprints: AI workflow automation, data &amp; ops dashboards, landing page + MVP build, and infra/cloud rescue. Fixed price, short delivery windows, you own the output. Email to start &mdash; no portal, no retainer.</p>
-                    <div class="project-tags">
-                        <span>AI Automation</span><span>Data Dashboards</span><span>MVP Build</span><span>Cloud Rescue</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">&rarr; See the four sprints</span>
-                    </div>
-                </a>
-
-                <a href="dataaudit/index.html" class="project-card c1">
-                    <div class="project-status">
-                        <span class="status-badge status-offer">Offer</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                    </div>
-                    <h3>AI Data Story Audit</h3>
-                    <p class="project-what">Data-to-dashboard in 48 hours</p>
-                    <p>Send a spreadsheet, get an executive dashboard plus three action items in 48 hours. Done-for-you, human-powered audit for SMB operators. Fixed-price tiers from $500 (one dataset) to $5,000 (pipeline + decision layer). Three slots a month.</p>
-                    <div class="project-tags">
-                        <span>Data Audit</span><span>Consulting</span><span>Executive Dashboards</span><span>SMB</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">&rarr; See tiers</span>
-                    </div>
-                </a>
-
-            </div>
-
-            <h3 class="projects-category">
-                <span class="category-icon">&#9671;</span> Labs / Experiments
-            </h3>
-            <div class="projects-grid">
-
-                <a href="https://github.com/hdarwish/smart-product-assistant" target="_blank" rel="noopener" class="project-card c4">
-                    <div class="project-status">
-                        <span class="status-badge status-oss">Open Source</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </div>
-                    <h3>ShelfMind</h3>
-                    <p class="project-what">Natural language product search</p>
-                    <p>"I need a modern blue sofa under $900" &mdash; GPT parses that into structured MongoDB queries, returns real products. Natural language search that actually understands what you want, not what you type. React + Tailwind frontend, Express + TypeScript backend.</p>
-                    <div class="project-tags">
-                        <span>Natural Language Search</span><span>OpenAI</span><span>MongoDB</span><span>React</span><span>TypeScript</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/hdarwish/og-production-analytics" target="_blank" rel="noopener" class="project-card c2">
-                    <div class="project-status">
-                        <span class="status-badge status-oss">Open Source</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                    </div>
-                    <h3>WellPulse</h3>
-                    <p class="project-what">Oil &amp; gas production analytics dashboard</p>
-                    <p>Interactive charts, regional distribution maps, well location mapping with Leaflet, date/region/well filters, and a built-in chatbot for data guidance. Full-stack with FastAPI backend and Angular 17 frontend.</p>
-                    <div class="project-tags">
-                        <span>Analytics Dashboard</span><span>FastAPI</span><span>Angular</span><span>PostgreSQL</span><span>Leaflet</span>
-                    </div>
-                </a>
-
-                <div class="project-card c5">
-                    <div class="project-status">
-                        <span class="status-badge status-wip">Building</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    </div>
-                    <h3>The Fountain of Life</h3>
-                    <p class="project-what">3D multiplayer social environment</p>
-                    <p>Real-time player synchronization, spatial audio, chat, and a persistent world. Built on PlayCanvas engine with Node.js backend. Currently in security audit and stability phase.</p>
-                    <div class="project-tags">
-                        <span>3D Multiplayer</span><span>PlayCanvas</span><span>Node.js</span><span>WebGL</span><span>WebSocket</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link-soon">Building</span>
-                    </div>
-                </div>
-
-                <a href="https://apps.apple.com/us/app/tinytell/id6771931037" target="_blank" rel="noopener" class="project-card c3">
-                    <div class="project-status">
-                        <span class="status-badge status-live">Live</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-                    </div>
-                    <h3>TinyTell</h3>
-                    <p class="project-what">Private baby cry analyzer for parents and caregivers</p>
-                    <p>iOS app that listens to a baby's cry, classifies what they need (hunger, discomfort, fatigue), and gives actionable care advice. Private inference &mdash; audio is analyzed on a private server and never stored. Expo/React Native, Supabase backend. Free on the App Store.</p>
-                    <div class="project-tags">
-                        <span>Baby Care</span><span>iOS App</span><span>React Native</span><span>Expo</span><span>Supabase</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">→ App Store</span>
-                    </div>
-                </a>
-
-                <a href="codereview/index.html" class="project-card c2">
-                    <div class="project-status">
-                        <span class="status-badge status-waitlist">Waitlist</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    </div>
-                    <h3>CodeReview Bot</h3>
-                    <p class="project-what">Zero-config AI code review GitHub App</p>
-                    <p>Install once, get inline comments on every PR &mdash; catches bugs, security issues, and style problems. Free tier: 5 PRs/month. Pro: unlimited @ $8/month. Launching Q3 2026.</p>
-                    <div class="project-tags">
-                        <span>GitHub App</span><span>Code Review</span><span>AI</span><span>SaaS</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link">→ Join waitlist</span>
-                    </div>
-                </a>
-
-                <div class="project-card c4">
-                    <div class="project-status">
-                        <span class="status-badge status-wip">Building</span>
-                    </div>
-                    <div class="project-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
-                    </div>
-                    <h3>Voga</h3>
-                    <p class="project-what">AI wardrobe stylist app</p>
-                    <p>Photo-based wardrobe cataloging with AI outfit suggestions from your own closet. CLIP embeddings for visual similarity matching, garment lifecycle management with pg_cron. Expo + Supabase with pgvector for semantic search. Phase 1 in progress.</p>
-                    <div class="project-tags">
-                        <span>AI Stylist</span><span>React Native</span><span>Supabase</span><span>pgvector</span><span>CLIP</span>
-                    </div>
-                    <div class="project-links">
-                        <span class="project-link-soon">Building</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="projects-more">
-                <a href="https://github.com/hdarwish?tab=repositories" target="_blank" rel="noopener" class="btn btn-outline">
-                    View All on GitHub
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            </div>
-        </div>
+    <section class="area" data-area="daily" data-plate="Daily" aria-labelledby="h-daily">
+        <h3 id="h-daily">Fresh most mornings</h3>
+        <ul>
+            <li data-box="herald" data-label="Herald">
+                <h4><a href="https://herald.hafs.dev/" target="_blank" rel="noopener">Herald</a></h4>
+                <p><b>A morning paper that writes itself.</b> Weather, city news and what the tech world is arguing about, out at 10 in Dubai.</p>
+                <p class="soft">Live, every day</p>
+                <img src="home/img/herald.webp" width="1000" height="625" alt="Herald on 1 January 2027: Dubai weather, exchange rate and a technology brief" loading="lazy">
+            </li>
+            <li data-box="journal" data-label="Journal" data-with="youtube" data-why="something new on both most days">
+                <h4><a href="blog.html">Journal</a></h4>
+                <p><b>A short note on tech, most mornings.</b> The newest ones are a little further down.</p>
+                <p class="soft">Since April 2026</p>
+            </li>
+            <li data-box="youtube" data-label="YouTube">
+                <h4><a href="https://www.youtube.com/@hafsdeeplearning" target="_blank" rel="noopener">YouTube</a></h4>
+                <p><b>How tech really works, told out loud.</b> Long videos for the sofa, Shorts for the lift.</p>
+                <p class="soft">The newest ones are further down too</p>
+            </li>
+        </ul>
     </section>
+</div>
+</section>
 
-    <section class="section section-consulting" id="consulting">
-        <div class="container">
-            <div class="consulting-box">
-                <div class="consulting-header">
-                    <div class="consulting-accent-bar">
-                        <span class="bar-seg bar-amber"></span>
-                        <span class="bar-seg bar-green"></span>
-                        <span class="bar-seg bar-blue"></span>
-                    </div>
-                    <span class="section-idx">05 / 07</span>
-                    <h2>Available for Select Projects</h2>
-                    <p class="consulting-label">CONSULTING &amp; CONTRACTS</p>
-                </div>
-                <div class="consulting-content">
-                    <p>I work with companies building AI products that need to actually ship. Multi-agent systems, document extraction pipelines, production ML infrastructure &mdash; the kind of work where the demo needs to become a reliable system people trust.</p>
-                    <div class="consulting-services">
-                        <div class="consulting-service">
-                            <span class="service-icon">◆</span>
-                            <span>iOS Development &amp; App Architecture</span>
-                        </div>
-                        <div class="consulting-service">
-                            <span class="service-icon">◆</span>
-                            <span>AI Integration &amp; Multi-Agent Systems</span>
-                        </div>
-                        <div class="consulting-service">
-                            <span class="service-icon">◆</span>
-                            <span>Full-Stack Prototyping &amp; Production Pipelines</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="consulting-cta">
-                    <a id="consulting-cta" href="mailto:hafs.darwish@gmail.com?subject=Consulting%20Inquiry&body=Hi%20Hafs%2C%0A%0AI'm%20interested%20in%20discussing%20a%20project.%0A%0A" class="btn btn-primary">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        Get in Touch
-                    </a>
-                    <span class="consulting-note">Typical engagements: $100-200/hr · 2-12 week projects</span>
-                </div>
-            </div>
+<section id="notes" aria-labelledby="h-notes">
+    <h2 id="h-notes">Newest first</h2>
+    <ol class="log">
+        <li data-post="0"><a href="blog/2027-01-02.html"><span data-t>Your LLM is a compiler, not a chatbot</span></a><time datetime="2027-01-02">2 January</time></li>
+        <li data-post="1"><a href="blog/2027-01-01.html"><span data-t>Grok 5 isn't a chatbot; it's a contractor</span></a><time datetime="2027-01-01">1 January</time></li>
+        <li data-post="2"><a href="blog/2026-12-31.html"><span data-t>The binary on your server is a moving target</span></a><time datetime="2026-12-31">31 December</time></li>
+        <li data-post="3"><a href="blog/2026-12-30.html"><span data-t>The C library is not a bedrock; it is a liability</span></a><time datetime="2026-12-30">30 December</time></li>
+        <li data-post="4"><a href="blog/2026-12-29.html"><span data-t>Your Infrastructure Trusts the Wrong Address</span></a><time datetime="2026-12-29">29 December</time></li>
+        <li data-post="5"><a href="blog/2026-12-28.html"><span data-t>The safety cage has a keyhole</span></a><time datetime="2026-12-28">28 December</time></li>
+    </ol>
+    <p class="all"><a class="go" href="blog.html">All the notes</a></p>
+</section>
+
+<section id="videos" aria-labelledby="h-videos">
+    <h2 id="h-videos">Now showing</h2>
+    <div class="reel">
+        <a class="video" data-video="0" href="https://www.youtube.com/watch?v=ABxCc9cmON0" target="_blank" rel="noopener"><img src="home/img/yt-ABxCc9cmON0.webp" width="640" height="360" alt="" loading="lazy"><span data-t>Policy Gradients and REINFORCE</span><time datetime="2026-09-18">18 September</time></a>
+        <a class="short" data-short="0" href="https://www.youtube.com/shorts/-T5fwrtniLE" target="_blank" rel="noopener"><img src="home/img/yt--T5fwrtniLE.webp" width="320" height="569" alt="" loading="lazy"><span data-t>Browser-Native LLMs: When the Page Itself Generates the Text</span><time datetime="2026-12-28">28 December</time></a>
+        <a class="short" data-short="1" href="https://www.youtube.com/shorts/OT7oK1XK8lc" target="_blank" rel="noopener"><img src="home/img/yt-OT7oK1XK8lc.webp" width="320" height="569" alt="" loading="lazy"><span data-t>Why Giant Files Get Split Into Chunks</span><time datetime="2026-12-26">26 December</time></a>
+        <a class="short" data-short="2" href="https://www.youtube.com/shorts/omJjzMJFevY" target="_blank" rel="noopener"><img src="home/img/yt-omJjzMJFevY.webp" width="320" height="569" alt="" loading="lazy"><span data-t>What Pixels Survive: The Image Encoder Trades Detail for Cost</span><time datetime="2026-12-25">25 December</time></a>
+    </div>
+    <p class="all"><a class="go" href="https://www.youtube.com/@hafsdeeplearning" target="_blank" rel="noopener">The whole channel</a></p>
+</section>
+
+<section id="journey" aria-labelledby="h-journey">
+    <h2 id="h-journey">Four cities, six jobs</h2>
+    <p class="big">One plate for each city, one block for each job. The taller the block, the longer I stayed.</p>
+    <div class="trip"></div>
+    <ol class="jobs" id="experience">
+        <li data-city="Abu Dhabi" data-since="2025-05-01"><details>
+            <summary><h3>Shory, First Tech</h3><span class="soft">May 2025 to now</span><p>An insurance assistant, document reading at scale, quote comparison, and the platform they all stand on.</p></summary>
+            <div class="more"><p><b>Lead AI Engineer, Abu Dhabi</b></p><p>Part architect, part builder, part the person who makes sure things actually deploy and stay up. I bring both the AI and the DevOps side.</p><p><b>Insurance assistant.</b> Several AI agents that together help people find a healthcare provider and book an appointment. I also own the pipeline that keeps its data fresh.</p><p><b>Document extraction.</b> OCR meets LLMs to process insurance documents at scale, plus the unglamorous reliability work that makes throughput real.</p><p><b>Quote comparison.</b> Built on LangGraph, it helps people make sense of competing policies. AI here needs to be accurate, not just fast.</p><p><b>Platform.</b> A foundation designed from scratch with ArgoCD, Helm and Terraform on AWS and Azure, and the dashboards to watch it. Engineers commit and push; ArgoCD does the rest.</p></div>
+        </details></li>
+        <li data-city="Dubai" data-years="2.0"><details>
+            <summary><h3>Careem</h3><span class="soft">May 2023 to May 2025</span><p>The rider and driver matching engine, in real time, across Gulf traffic.</p></summary>
+            <div class="more"><p><b>Senior Software Engineer, Dubai</b></p><p>The kind of system where a few milliseconds of optimization directly translate to someone getting home faster. Real-time location, dynamic supply-demand balancing, and the beautiful chaos of Gulf traffic.</p><p>Partnered with data scientists to analyze ride patterns and improve dispatch efficiency. The math is elegant but the edge cases are very, very human.</p></div>
+        </details></li>
+        <li data-city="Dubai" data-years="2.0"><details>
+            <summary><h3>Talabat, Delivery Hero</h3><span class="soft">May 2021 to May 2023</span><p>Took a critical order pipeline to zero data quality incidents. Not “near zero.” Zero.</p></summary>
+            <div class="more"><p><b>Senior Software Engineer, Dubai</b></p><p><b>Order Transmission Engine.</b> Inherited a critical order pipeline, refactored it to Grade A code quality, and brought data quality incidents down to zero.</p><p><b>Data integration pipeline.</b> A cloud-native pipeline with auto-generated stream services that brought data consistency to 100% between core streams.</p></div>
+        </details></li>
+        <li data-city="London" data-years="2.4"><details>
+            <summary><h3>BBC</h3><span class="soft">January 2019 to May 2021</span><p>Turned scattered media content into a graph journalists could search for connections.</p></summary>
+            <div class="more"><p><b>Senior Software Engineer, London</b></p><p>Built data pipelines that connected disparate media content systems into graph representations, giving BBC journalists tools to find connections across stories they wouldn’t have seen otherwise.</p><p>Designed cloud analytics solutions for content performance. Learning how millions of people consume media changes how you think about scale.</p></div>
+        </details></li>
+        <li data-city="Cairo" data-years="2.1"><details>
+            <summary><h3>Vodafone</h3><span class="soft">November 2016 to December 2018</span><p>Led a team of 3 on remote eSIM management, used by 20,000+ people worldwide.</p></summary>
+            <div class="more"><p><b>Senior Software Engineer, Cairo</b></p><p>Led a team of 3 engineers building Vodafone’s Remote SIM Provisioning platform: eSIM management for consumer devices. This was early eSIM days, so half the challenge was figuring out the spec while building the product.</p></div>
+        </details></li>
+        <li data-city="Cairo" data-years="6.7"><details>
+            <summary><h3>Ministry of Communications and IT, Egypt</h3><span class="soft">March 2010 to November 2016</span><p>Where it all started: systems for several ministries, and a digital archive for the Al-Azhar library.</p></summary>
+            <div class="more"><p><b>Software Engineer, Cairo</b></p><p>Led a team of 4 building an automated project management system used across multiple ministries. Government software taught me patience, stakeholder management, and that “simple” is never simple.</p><p>Helped build alazharmemory.eg, a digital archive for the Al-Azhar library collection, launched at the Cairo ICT international fair. Preserving centuries of knowledge with code felt meaningful in a way I still think about.</p></div>
+        </details></li>
+    </ol>
+</section>
+
+<section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">99.9% tells you more than 100% ever could</h2>
+    <div class="two">
+        <div>
+            <p>I studied biomedical engineering at Helwan University in Cairo. People sometimes call that a “non-traditional path” into software, but it’s the best thing that happened to my career. Once you’ve modeled a living thing, you get a feel for complexity, for feedback, and for <b>things that fail gracefully</b>. That is basically what good software is.</p>
+            <p>I started at Egypt’s Ministry of Communications, then wound through <b>Vodafone, the BBC, Talabat and Careem</b> before landing at Shory, where I build AI products for insurance in Abu Dhabi. The tools kept changing. The obsession didn’t: make it reliable, be able to see inside it, and make sure it’s actually useful to somebody.</p>
+            <p>I’m the kind of engineer who’ll compare programming styles to Mozart vs. Beethoven in a team chat, share five AI papers before lunch, and then spend the afternoon making sure the dashboards are right.</p>
         </div>
-    </section>
+        <dl class="count"><div><dd>10+</dd><dt>years building</dt></div><div><dd>6</dd><dt>industries</dt></div><div><dd>6</dd><dt>companies</dt></div></dl>
+    </div>
+    <div class="tools" id="skills">
+        <h3>What I reach for</h3>
+        <p class="big">Python and TypeScript do most of the talking. LangGraph keeps the AI agents in line, Postgres remembers things, and Terraform and Kubernetes hold it all up. Grafana tells me when they don’t.</p>
+        <details><summary>Empty the whole toolbox</summary>
+            <dl>
+                <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Node.js, Kotlin, C#</dd></div>
+                <div><dt>AI and ML</dt><dd>Multi-agent systems, LangGraph, LangChain, RAG, prompt engineering, OpenAI, Claude / Bedrock, Gemini, OCR pipelines, ONNX Runtime, TensorFlow, browser-use agents</dd></div>
+                <div><dt>Backend</dt><dd>FastAPI, SQLAlchemy, Alembic, WebSockets, REST APIs, GraphQL, PostgreSQL, Redis, ETL and data pipelines</dd></div>
+                <div><dt>Frontend</dt><dd>React, Next.js, Angular, SWR, Leaflet</dd></div>
+                <div><dt>Cloud and platform</dt><dd>AWS (EKS, Lambda, Bedrock), Azure (AKS, Key Vault, App Gateway), Terraform, Docker, Helm, ArgoCD and GitOps, Kubernetes, CI/CD, secrets management, microservices</dd></div>
+                <div><dt>Observability</dt><dd>Prometheus, Grafana, Loki, Tempo, OpenTelemetry</dd></div>
+                <div><dt>Practices</dt><dd>System design, clean architecture, TDD, agile, team leadership, DR planning</dd></div>
+            </dl>
+        </details>
+    </div>
+</section>
 
-    <section class="section section-alt" id="skills">
-        <div class="container">
-            <span class="section-idx">06 / 07</span>
-            <h2 class="section-title">Skills &amp; Technologies</h2>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h3>Languages</h3>
-                    <div class="skill-pills">
-                        <span>Python</span>
-                        <span>TypeScript</span>
-                        <span>JavaScript</span>
-                        <span>Node.js</span>
-                        <span>Kotlin</span>
-                        <span>C#</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>AI &amp; ML</h3>
-                    <div class="skill-pills">
-                        <span>Multi-Agent Systems</span>
-                        <span>LangGraph</span>
-                        <span>LangChain</span>
-                        <span>RAG</span>
-                        <span>Prompt Engineering</span>
-                        <span>OpenAI</span>
-                        <span>Claude / Bedrock</span>
-                        <span>Gemini</span>
-                        <span>OCR Pipelines</span>
-                        <span>ONNX Runtime</span>
-                        <span>TensorFlow</span>
-                        <span>Browser-Use Agents</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Backend</h3>
-                    <div class="skill-pills">
-                        <span>FastAPI</span>
-                        <span>SQLAlchemy</span>
-                        <span>Alembic</span>
-                        <span>WebSockets</span>
-                        <span>REST APIs</span>
-                        <span>GraphQL</span>
-                        <span>PostgreSQL</span>
-                        <span>Redis</span>
-                        <span>ETL / Data Pipelines</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Frontend</h3>
-                    <div class="skill-pills">
-                        <span>React</span>
-                        <span>Next.js</span>
-                        <span>Angular</span>
-                        <span>SWR</span>
-                        <span>Leaflet</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Cloud &amp; Platform</h3>
-                    <div class="skill-pills">
-                        <span>AWS (EKS, Lambda, Bedrock)</span>
-                        <span>Azure (AKS, Key Vault, App Gateway)</span>
-                        <span>Terraform IaC</span>
-                        <span>Docker</span>
-                        <span>Helm</span>
-                        <span>ArgoCD / GitOps</span>
-                        <span>Kubernetes</span>
-                        <span>CI/CD</span>
-                        <span>Secrets Management (CSI + Workload Identity)</span>
-                        <span>Microservices</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Observability</h3>
-                    <div class="skill-pills">
-                        <span>Prometheus</span>
-                        <span>Grafana</span>
-                        <span>Loki</span>
-                        <span>Tempo</span>
-                        <span>OpenTelemetry</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Practices</h3>
-                    <div class="skill-pills">
-                        <span>System Design</span>
-                        <span>Clean Architecture</span>
-                        <span>TDD</span>
-                        <span>Agile</span>
-                        <span>Team Leadership</span>
-                        <span>DR Planning</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section id="consulting" aria-labelledby="h-consulting">
+    <h2 id="h-consulting">Your demo worked. Now what?</h2>
+    <p class="big">I work with companies whose AI has to leave the demo and hold up with real people. I can build the whole thing, from first sketch to running every day, or come in and make yours steady. iOS apps too.</p>
+    <p><a class="btn" id="consulting-cta" href="mailto:hafs.darwish@gmail.com?subject=Consulting%20Inquiry&body=Hi%20Hafs%2C%0A%0AI'm%20interested%20in%20discussing%20a%20project.%0A%0A">Tell me about it</a></p>
+    <p class="soft">Usually $100-200 an hour, for 2 to 12 weeks. Prefer a fixed price? <a href="services/index.html">Pick one of four</a>, or <a href="dataaudit/index.html">send me a spreadsheet</a>.</p>
+</section>
+</main>
 
-    <section class="section" id="contact">
-        <div class="container">
-            <div class="contact-box">
-                <span class="section-idx">07 / 07</span>
-                <h2>Say Hello</h2>
-                <p>Whether it's an interesting AI problem, a collaboration idea, or just a good conversation about why Beethoven's approach to composition mirrors functional programming &mdash; I'd love to hear from you. I'm also happy to share AI papers and articles; fair warning, I send a lot of links.</p>
-                <div class="contact-links">
-                    <a href="mailto:hafs.darwish@gmail.com" class="btn btn-primary">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        hafs.darwish@gmail.com
-                    </a>
-                    <a href="https://linkedin.com/in/hafs-ibrahim-33645ba3" target="_blank" rel="noopener" class="btn btn-outline">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/hdarwish" target="_blank" rel="noopener" class="btn btn-outline">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <p>Built by Hafs Ibrahim &mdash; from Dubai, with love</p>
-        </div>
-    </footer>
-
-
-    <script src="script.js?v=lumen"></script>
-    <script src="lively.js?v=lumen"></script>
+<footer id="contact">
+    <h2>Say hello</h2>
+    <p class="big">An interesting AI problem, an idea to build together, or just a good argument about why Beethoven composed the way functional programmers code: I’d love to hear it. Fair warning, I send a lot of links.</p>
+    <p class="ways"><a class="btn" href="mailto:hafs.darwish@gmail.com">hafs.darwish@gmail.com</a> <a href="https://linkedin.com/in/hafs-ibrahim-33645ba3" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/hdarwish" target="_blank" rel="noopener">GitHub</a> <a href="https://www.youtube.com/@hafsdeeplearning" target="_blank" rel="noopener">YouTube</a></p>
+    <p class="soft">It’s <span id="clock">now</span> in Abu Dhabi. Built by Hafs Ibrahim, from Dubai, with love.</p>
+</footer>
 
     <!--
       Zero-infra YouTube inquiry attribution. No cookie, no localStorage, no pixel,
@@ -1542,8 +475,9 @@
             } catch (e) { /* no-op: attribution is best-effort, never blocks the mailto */ }
         })();
     </script>
-
-
-
+<script defer src="script.js?v=lumen"></script>
+<script defer src="home/home.js?v=1"></script>
+<script defer src="home/switch.js?v=1"></script>
+<script defer src="home/floor.js?v=1"></script>
 </body>
 </html>
